@@ -1,50 +1,50 @@
 {
   "topic": {
-    "zh": "短视频与专注力：谁在偷走我们的注意力？",
-    "en": "Short Videos and the Attention Span",
-    "question": "如果短视频让人越来越难专注，把它当作放松工具还站得住脚吗？"
+    "zh": "付费委托同学代占图书馆固定自习位的行为边界",
+    "en": "The Boundary of Paying Peers to Reserve Fixed Library Study Seats",
+    "question": "在考研备考的高强度需求下，付费委托他人代占图书馆固定自习位的行为，是满足备考者合理需求的务实选择，还是破坏公共资源使用公平的投机行为？"
   },
   "essay": {
-    "en": "Short videos are often blamed for shrinking our attention spans. There is something to this claim: an endless feed is designed to keep us scrolling, and many students admit they open an app for five minutes and look up an hour later. Yet the critics sometimes overlook why the format is so popular. It fits the gaps in a busy day, offers quick relief after a long class, and lets people sample ideas they would never meet otherwise. The real problem, then, is not the video but the default. A reasonable position is to enjoy short videos as a reward rather than a reflex: finish the chapter first, then watch for ten minutes, and stop when the timer rings. Used this way, the feed becomes a small treat instead of a quiet thief.",
-    "zh": "短视频常被指责让我们的注意力变短。这种说法有几分道理：无休止的信息流本来就是设计来让人一直滑下去的，很多学生承认自己打开 App 只打算看五分钟，一抬头已经过了一小时。但批评者有时忽略了这个形式为什么如此受欢迎：它填补了忙碌一天的碎片时间，在长时间上课之后提供快速放松，也让人接触到原本不会遇到的想法。所以真正的问题不是视频本身，而是「默认选项」。一个合理的立场是把短视频当作奖励而不是条件反射：先读完这一章，再看十分钟，闹钟一响就停。这样用，信息流是一份小小的甜头，而不是一个安静的窃贼。"
+    "en": "Nowadays, a heated debate arises on whether college students should pay peers to reserve fixed library study seats for their postgraduate entrance exam preparation. Supporters argue that for students in the final sprint phase of exam preparation, fixed seats save huge time wasted on daily queueing, and paid commission is a fair market exchange that respects both sides’ time. Critics, however, point out that such paid seat reservation turns limited public resources into tradable commodities, locking seats for long hours even when the occupant leaves, which squeezes access to study space for students with tight budgets who cannot afford the extra cost of paid reservation. From my perspective, paid seat reservation is acceptable only when libraries open dedicated paid long-term booking zones, rather than letting unregulated paid transactions erode the equity of shared public resources.",
+    "zh": "如今，关于大学生是否应该付费委托同学预留图书馆固定自习位用于考研备考，已经引发了激烈讨论。支持者认为，对于处于考研冲刺阶段的学生来说，固定座位能节省大量每日排队浪费的时间，而且付费代占本质是尊重双方时间的公平市场交换。但批评者指出，这种付费占座行为将有限的公共资源变成了可交易的商品，即便占座者离开也会长时间锁定座位，压缩了预算紧张、承担不起额外付费成本的学生获取学习空间的机会。在我看来，只有当图书馆开设专门的付费长期预约专区时，付费占座行为才是可接受的，绝不能让不受监管的付费交易侵蚀共享公共资源的公平性。"
   },
   "analysis": {
-    "logic": "先承认批评的合理之处，再指出被忽略的使用场景，最后落到「奖励而非默认」的有条件立场。",
+    "logic": "范文首先抛出图书馆付费代占座的核心争议，分别论证支持方的效率价值逻辑与反对方的公共公平顾虑，最后提出“公共资源配套专属付费预约区是该行为成立的唯一前提”的有条件立场，既不绝对肯定也不全盘否定，避免了和稀泥的模糊判断。",
     "phrases": [
       {
-        "word": "be blamed for",
-        "meaning": "因……而受指责",
-        "example": "Phones are often blamed for poor sleep among students."
+        "word": "save huge time wasted on",
+        "meaning": "节省大量被某类活动无谓消耗的时间",
+        "example": "Making a detailed weekly study to-do list can save huge time wasted on switching randomly between unrelated learning tasks."
       },
       {
-        "word": "a reasonable position is to",
-        "meaning": "一个合理的立场是……",
-        "example": "A reasonable position is to set a time limit before you start."
+        "word": "erode the equity of",
+        "meaning": "逐步侵蚀、损害某一公共机制或资源的公平性",
+        "example": "Allowing unvetted resume padding in campus recruitment will erode the equity of the evaluation process for all applicants."
       }
     ],
     "pattern": {
-      "sentence": "There is something to this claim: ..., yet ...",
-      "meaning": "先承认对方有道理，再用 yet 转出盲区",
-      "replacement": "Critics have a point: ..., but they rarely ask ..."
+      "sentence": "From my perspective, [有争议的行为] is acceptable only when [明确的前置规则落地], rather than letting [失序的负面后果] erode the core value of [公共资源/公共规则].",
+      "meaning": "用于表达有边界的立场判断，既认可行为的合理价值，又明确行为成立的前提，避免绝对化的极端表态",
+      "replacement": "A conditional stance on controversial campus issues can be expressed as: This practice is permissible only when [necessary supporting rules are in place], instead of allowing [unregulated negative outcomes] to undermine the fundamental principle of [fairness/equity of public space]."
     }
   },
   "exercise": {
     "multipleChoice": {
-      "question": "According to the writer, what is the real problem with short videos?",
+      "question": "Which of the following phrases can best replace the underlined expression “erode the equity of” in the essay?",
       "options": [
-        "A. The videos are too short to teach anything.",
-        "B. Watching them has become a default habit.",
-        "C. Students spend too much money on apps.",
-        "D. The content is always low quality."
+        "A. strengthen the fairness of",
+        "B. gradually damage the fairness of",
+        "C. fully balance the utility of",
+        "D. largely improve the accessibility of"
       ],
       "answer": "B",
-      "explanation": "原文明确指出 The real problem is not the video but the default，即「默认选项」才是问题。A、D 是原文没有的评价，C 完全没提。"
+      "explanation": "短语“erode the equity of”的核心语义是“逐步损害某事物的公平性”，B选项语义完全匹配。A选项语义与原短语完全相反，C选项侧重“平衡效用”、D选项侧重“提升可及性”，均与原短语的核心语义不符。"
     },
     "translation": {
-      "zh": "先读完这一章，再看十分钟，闹钟一响就停。",
-      "en": "Finish the chapter first, then watch for ten minutes, and stop when the timer rings.",
-      "explanation": "考查祈使句并列（finish..., then watch..., and stop...）以及 when 引导的时间状语从句。"
+      "zh": "只有在明确校园公共服务规则边界的前提下，我们才可以接受校园内的付费跑腿服务，不能任由无序交易破坏校园公共服务的公益属性。",
+      "en": "We can accept paid errand-running services on campus only when we clarify clear boundaries for campus public service rules, rather than letting unregulated transactions erode the public welfare attribute of campus public services.",
+      "explanation": "本题核心考察今日学习的有条件立场写作句型，需准确使用“only when”引出行为成立的前置前提，结合“erode”的固定搭配表达“破坏/损害公共属性”的语义，贴合日常校园思辨写作的表达逻辑。"
     }
   },
-  "tip": "承认对方有道理时用一个具体让步句，再用 yet / but 把话锋转到被忽略的条件，比直接反驳更有说服力。"
+  "tip": "写作提出立场时，不要非黑即白地全盘支持或反对某一校园争议行为，而是先明确该行为可以被接受的前置规则条件，再点出无规则约束下的负面后果，让观点既有明确立场又具备思辨深度。"
 }
