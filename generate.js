@@ -2,7 +2,7 @@
 
 /**
  * 每日英文作文精读训练生成脚本
- * 由 GitHub Actions 每天北京时间 08:00 触发，也可本地手动运行：
+ * 由 GitHub Actions 每天北京时间 00:00 触发，也可本地手动运行：
  *   DOUBAO_API_KEY=xxx node generate.js
  *
  * 依赖：openai（兼容 Ark / 火山方舟的 OpenAI 协议）
@@ -18,51 +18,58 @@ const DEFAULT_MODEL = 'doubao-seed-2-1-pro-260628';
 const OUT_FILE = path.join(__dirname, 'daily.json');
 const TMP_FILE = path.join(__dirname, '.daily.json.tmp');
 
-const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教练。请为当代大学生生成一份“每日英文作文精读训练”。
+const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教练。请为当代大学生生成一份“每日英文精读”。
 
 要求：
-1. 主题：贴近大学生真实生活（宿舍、内卷、短视频、考研、AI等）。请根据今天的日期随机生成一个，严格去重。
-2. 思辨：范文需体现深度（对立观点->合理性与盲区->有条件立场，禁止和稀泥），中英双语。
-3. 结构与内容：
-   - 范文：150词左右，四级偏上难度。
-   - 精讲：提炼2个核心短语和1个可迁移句型。
-   - 练习：只出 1道单选题（带解析）和 1道汉译英（带参考翻译），必须与今日所学相关。
-   - 结尾：给一句可复用的思辨写作技巧。
-4. 输出限制：必须严格返回纯 JSON 格式，绝对不要包含任何 Markdown 代码块（如 \`\`\`json ），不要输出 JSON 以外的任何解释。
+1. 主题：贴近大学生真实生活与思辨场景（宿舍、内卷、短视频、考研、AI、消费、社交等）。请根据今天的日期随机生成一个，严格去重。
+2. 范文：
+   - 150–170 词，四级偏上难度，不要少于 150 词。
+   - 结构要有真正的辩证交锋：对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场，禁止和稀泥。
+   - 中间要正面回应一次反方观点（“对方会说……，但……”），不能只一句带过。
+   - 必须同时提供英文原文与中文翻译。
+3. 从同一篇范文中提取：
+   - vocabulary：10 个四级核心词汇/短语，必须来自范文。
+     * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
+     * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
+     * meaning 写成“词性 + 中文释义 + 核心搭配”；example 必须脱离原文自造（不要照抄原句），便于课后迁移。
+   - longSentence：从范文中挑 1 个典型长难句，给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
+   - grammar：从范文中提炼 1 个语法点，用一句大白话讲清楚（避免老师腔），例句要换成与原文主题不同的新句子。
+   - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；answer 用 A/B/C/D 字母；explanation 说明为什么对、其他为什么错，并点出常见脑补陷阱。
+   - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
+4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。
 
-必须严格遵循以下 JSON 结构（这就是前端用来渲染的数据格式，缺一不可）：
+必须严格遵循以下 JSON 结构（前端按此渲染，缺一不可）：
 {
-  "topic": {
-    "zh": "今日主题的中文",
-    "en": "今日主题的英文",
-    "question": "一个引发思考的辩证提问"
+  "article": {
+    "topic": { "zh": "今日主题的中文", "en": "今日主题的英文" },
+    "essay": { "en": "150–170 词的英文范文", "zh": "范文的中文翻译" }
   },
-  "essay": {
-    "en": "完整的英文范文",
-    "zh": "范文的中文翻译"
+  "vocabulary": [
+    { "word": "word1", "phonetic": "/.../", "meaning": "adj. 中文释义；核心搭配", "example": "脱离原文自造的例句" }
+  ],
+  "longSentence": {
+    "sentence": "原文中的长难句",
+    "breakdown": { "subject": "主语", "verb": "谓语", "object": "宾语", "rest": "其他成分" },
+    "secondClause": { "subject": "第二分句主语", "verb": "第二分句谓语", "adverbial": "第二分句状语/补充" },
+    "zh": "中文翻译"
   },
-  "analysis": {
-    "logic": "用一两句话拆解范文的论证脉络",
-    "phrases": [
-      { "word": "核心短语1", "meaning": "释义", "example": "例句" },
-      { "word": "核心短语2", "meaning": "释义", "example": "例句" }
-    ],
-    "pattern": { "sentence": "可迁移句型", "meaning": "释义", "replacement": "替换表达" }
+  "grammar": {
+    "point": "语法点名称",
+    "explanation": "一句大白话讲解",
+    "example": "与原文主题不同的新例句"
   },
-  "exercise": {
-    "multipleChoice": {
-      "question": "单选题干",
+  "detailQuestions": [
+    {
+      "question": "针对原文细节的单选题",
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
-      "answer": "正确答案",
-      "explanation": "为什么对，其他为什么错"
-    },
-    "translation": {
-      "zh": "中文句子",
-      "en": "参考英文翻译",
-      "explanation": "考点解析"
+      "answer": "B",
+      "explanation": "为什么对、其他为什么错"
     }
-  },
-  "tip": "今日可复用的思辨写作技巧一句话总结"
+  ],
+  "translation": {
+    "zh": "原文中某一句的中文",
+    "en": "英文参考答案"
+  }
 }`;
 
 function todayInChina() {
@@ -75,8 +82,9 @@ function readPreviousTopic() {
   try {
     if (!fs.existsSync(OUT_FILE)) return '';
     const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
-    const en = prev && prev.topic && prev.topic.en;
-    return typeof en === 'string' ? en : '';
+    const en = prev && prev.article && prev.article.topic && prev.article.topic.en;
+    const legacy = prev && prev.topic && prev.topic.en;
+    return typeof en === 'string' ? en : (typeof legacy === 'string' ? legacy : '');
   } catch (err) {
     return '';
   }
@@ -116,51 +124,66 @@ function validatePayload(data) {
     throw new Error('返回内容不是一个 JSON 对象');
   }
 
-  if (!data.topic || typeof data.topic !== 'object') throw new Error('缺少 topic');
-  assertString(data.topic.zh, 'topic.zh');
-  assertString(data.topic.en, 'topic.en');
-  assertString(data.topic.question, 'topic.question');
+  if (!data.article || typeof data.article !== 'object') throw new Error('缺少 article');
+  if (!data.article.topic || typeof data.article.topic !== 'object') throw new Error('缺少 article.topic');
+  assertString(data.article.topic.zh, 'article.topic.zh');
+  assertString(data.article.topic.en, 'article.topic.en');
+  if (!data.article.essay || typeof data.article.essay !== 'object') throw new Error('缺少 article.essay');
+  assertString(data.article.essay.en, 'article.essay.en');
+  assertString(data.article.essay.zh, 'article.essay.zh');
 
-  if (!data.essay || typeof data.essay !== 'object') throw new Error('缺少 essay');
-  assertString(data.essay.en, 'essay.en');
-  assertString(data.essay.zh, 'essay.zh');
-
-  if (!data.analysis || typeof data.analysis !== 'object') throw new Error('缺少 analysis');
-  assertString(data.analysis.logic, 'analysis.logic');
-  if (!Array.isArray(data.analysis.phrases) || data.analysis.phrases.length < 2) {
-    throw new Error('analysis.phrases 至少需要 2 个短语');
+  if (!Array.isArray(data.vocabulary) || data.vocabulary.length < 10) {
+    throw new Error('vocabulary 至少需要 10 个词汇');
   }
-  data.analysis.phrases.forEach(function (phrase, index) {
-    if (!phrase || typeof phrase !== 'object') throw new Error('analysis.phrases[' + index + '] 不是对象');
-    assertString(phrase.word, 'analysis.phrases[' + index + '].word');
-    assertString(phrase.meaning, 'analysis.phrases[' + index + '].meaning');
-    assertString(phrase.example, 'analysis.phrases[' + index + '].example');
+  data.vocabulary.forEach(function (item, index) {
+    if (!item || typeof item !== 'object') throw new Error('vocabulary[' + index + '] 不是对象');
+    assertString(item.word, 'vocabulary[' + index + '].word');
+    assertString(item.phonetic, 'vocabulary[' + index + '].phonetic');
+    assertString(item.meaning, 'vocabulary[' + index + '].meaning');
+    assertString(item.example, 'vocabulary[' + index + '].example');
   });
-  if (!data.analysis.pattern || typeof data.analysis.pattern !== 'object') {
-    throw new Error('缺少 analysis.pattern');
-  }
-  assertString(data.analysis.pattern.sentence, 'analysis.pattern.sentence');
-  assertString(data.analysis.pattern.meaning, 'analysis.pattern.meaning');
-  assertString(data.analysis.pattern.replacement, 'analysis.pattern.replacement');
 
-  if (!data.exercise || typeof data.exercise !== 'object') throw new Error('缺少 exercise');
-  if (!data.exercise.multipleChoice || typeof data.exercise.multipleChoice !== 'object') {
-    throw new Error('缺少 exercise.multipleChoice');
+  if (!data.longSentence || typeof data.longSentence !== 'object') throw new Error('缺少 longSentence');
+  assertString(data.longSentence.sentence, 'longSentence.sentence');
+  if (!data.longSentence.breakdown || typeof data.longSentence.breakdown !== 'object') {
+    throw new Error('缺少 longSentence.breakdown');
   }
-  const mc = data.exercise.multipleChoice;
-  assertString(mc.question, 'exercise.multipleChoice.question');
-  assertStringArray(mc.options, 'exercise.multipleChoice.options', 4);
-  assertString(mc.answer, 'exercise.multipleChoice.answer');
-  assertString(mc.explanation, 'exercise.multipleChoice.explanation');
-
-  if (!data.exercise.translation || typeof data.exercise.translation !== 'object') {
-    throw new Error('缺少 exercise.translation');
+  assertString(data.longSentence.breakdown.subject, 'longSentence.breakdown.subject');
+  assertString(data.longSentence.breakdown.verb, 'longSentence.breakdown.verb');
+  assertString(data.longSentence.breakdown.object, 'longSentence.breakdown.object');
+  if (data.longSentence.breakdown.rest != null) {
+    assertString(data.longSentence.breakdown.rest, 'longSentence.breakdown.rest');
   }
-  assertString(data.exercise.translation.zh, 'exercise.translation.zh');
-  assertString(data.exercise.translation.en, 'exercise.translation.en');
-  assertString(data.exercise.translation.explanation, 'exercise.translation.explanation');
+  assertString(data.longSentence.zh, 'longSentence.zh');
+  if (data.longSentence.secondClause != null) {
+    const sc = data.longSentence.secondClause;
+    if (typeof sc !== 'object' || Array.isArray(sc)) throw new Error('longSentence.secondClause 不是对象');
+    assertString(sc.subject, 'longSentence.secondClause.subject');
+    assertString(sc.verb, 'longSentence.secondClause.verb');
+    if (sc.adverbial != null) assertString(sc.adverbial, 'longSentence.secondClause.adverbial');
+  }
 
-  assertString(data.tip, 'tip');
+  if (!data.grammar || typeof data.grammar !== 'object') throw new Error('缺少 grammar');
+  assertString(data.grammar.point, 'grammar.point');
+  assertString(data.grammar.explanation, 'grammar.explanation');
+  if (data.grammar.example != null) {
+    assertString(data.grammar.example, 'grammar.example');
+  }
+
+  if (!Array.isArray(data.detailQuestions) || data.detailQuestions.length < 1) {
+    throw new Error('detailQuestions 至少需要 1 道细节题');
+  }
+  data.detailQuestions.forEach(function (item, index) {
+    if (!item || typeof item !== 'object') throw new Error('detailQuestions[' + index + '] 不是对象');
+    assertString(item.question, 'detailQuestions[' + index + '].question');
+    assertStringArray(item.options, 'detailQuestions[' + index + '].options', 4);
+    assertString(item.answer, 'detailQuestions[' + index + '].answer');
+    assertString(item.explanation, 'detailQuestions[' + index + '].explanation');
+  });
+
+  if (!data.translation || typeof data.translation !== 'object') throw new Error('缺少 translation');
+  assertString(data.translation.zh, 'translation.zh');
+  assertString(data.translation.en, 'translation.en');
 }
 
 async function generate() {
@@ -225,14 +248,23 @@ async function run() {
   try {
     console.log('[daily] 开始生成，时间是 ' + todayInChina() + '（北京时间）');
     const data = await generate();
-    console.log('[daily] 主题：' + data.topic.zh + ' / ' + data.topic.en);
-    console.log('[daily] 范文长度：' + data.essay.en.split(/\s+/).length + ' 词');
+    console.log('[daily] 主题：' + data.article.topic.zh + ' / ' + data.article.topic.en);
+    console.log('[daily] 范文长度：' + data.article.essay.en.split(/\s+/).length + ' 词');
     console.log('[daily] 已写入：' + OUT_FILE);
     console.log('[daily] 耗时：' + Math.round((Date.now() - startedAt) / 1000) + ' 秒');
     process.exit(0);
   } catch (err) {
     // 这里只打印可读信息，不抛未捕获异常；以非 0 退出码让 Actions 标红，方便重跑。
-    console.error('[daily] 生成失败：' + (err && err.message ? err.message : err));
+    // 网络类错误（Connection error / ECONNRESET / ETIMEDOUT）需要带出 name/status/code/cause，否则日志看不出原因。
+    const parts = [];
+    if (err && err.name) parts.push(err.name);
+    if (err && err.message) parts.push(err.message);
+    if (err && err.status) parts.push('status=' + err.status);
+    if (err && err.code) parts.push('code=' + err.code);
+    if (err && err.cause && err.cause.message) parts.push('cause=' + err.cause.message);
+    const detail = parts.length ? parts.join(' | ') : String(err);
+    console.error('[daily] 生成失败：' + detail);
+    console.error('[daily] 提示：若为 Connection error，先检查 runner 能否访问 ' + BASE_URL);
     if (fs.existsSync(TMP_FILE)) {
       try { fs.unlinkSync(TMP_FILE); } catch (cleanupErr) { /* ignore */ }
     }

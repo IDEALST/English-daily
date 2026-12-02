@@ -1,50 +1,72 @@
 {
-  "topic": {
-    "zh": "短视频与专注力：谁在偷走我们的注意力？",
-    "en": "Short Videos and the Attention Span",
-    "question": "如果短视频让人越来越难专注，把它当作放松工具还站得住脚吗？"
-  },
-  "essay": {
-    "en": "Short videos are often blamed for shrinking our attention spans. There is something to this claim: an endless feed is designed to keep us scrolling, and many students admit they open an app for five minutes and look up an hour later. Yet the critics sometimes overlook why the format is so popular. It fits the gaps in a busy day, offers quick relief after a long class, and lets people sample ideas they would never meet otherwise. The real problem, then, is not the video but the default. A reasonable position is to enjoy short videos as a reward rather than a reflex: finish the chapter first, then watch for ten minutes, and stop when the timer rings. Used this way, the feed becomes a small treat instead of a quiet thief.",
-    "zh": "短视频常被指责让我们的注意力变短。这种说法有几分道理：无休止的信息流本来就是设计来让人一直滑下去的，很多学生承认自己打开 App 只打算看五分钟，一抬头已经过了一小时。但批评者有时忽略了这个形式为什么如此受欢迎：它填补了忙碌一天的碎片时间，在长时间上课之后提供快速放松，也让人接触到原本不会遇到的想法。所以真正的问题不是视频本身，而是「默认选项」。一个合理的立场是把短视频当作奖励而不是条件反射：先读完这一章，再看十分钟，闹钟一响就停。这样用，信息流是一份小小的甜头，而不是一个安静的窃贼。"
-  },
-  "analysis": {
-    "logic": "先承认批评的合理之处，再指出被忽略的使用场景，最后落到「奖励而非默认」的有条件立场。",
-    "phrases": [
-      {
-        "word": "be blamed for",
-        "meaning": "因……而受指责",
-        "example": "Phones are often blamed for poor sleep among students."
-      },
-      {
-        "word": "a reasonable position is to",
-        "meaning": "一个合理的立场是……",
-        "example": "A reasonable position is to set a time limit before you start."
-      }
-    ],
-    "pattern": {
-      "sentence": "There is something to this claim: ..., yet ...",
-      "meaning": "先承认对方有道理，再用 yet 转出盲区",
-      "replacement": "Critics have a point: ..., but they rarely ask ..."
+  "article": {
+    "topic": {
+      "zh": "AI 写作工具与独立思考",
+      "en": "AI Writing Tools and Independent Thinking"
+    },
+    "essay": {
+      "en": "Every semester, more students use AI tools to draft their essays. The habit is easy to defend: a chatbot can outline an argument in seconds, and no one should waste a night staring at a blank page. The obvious reply is that outlining is already thinking. It is — but choosing what deserves attention is a different kind of work, and a tool that writes your first paragraph quietly makes that choice for you. That is why the debate is not really about cheating. It is about which part of the work we are willing to keep. The wiser position is not to ban the tool but to use it late: read the sources yourself, write a messy first draft, then ask AI to challenge your logic. Used this way, the chatbot is a sparring partner rather than a ghostwriter. Its convenience stops being a shortcut and becomes a mirror.",
+      "zh": "每个学期，都有更多学生用 AI 工具起草论文。这个习惯很容易辩护：聊天机器人几秒钟就能列出论点提纲，没人该对着空白页浪费一整晚。一个显而易见的回应是：列提纲本身也是思考。没错——但判断「什么值得注意」是另一种工作，而一个替你写第一段的工具，正在悄悄替你做这个选择。这就是为什么这场争论其实不是关于作弊，而是关于我们愿意保留哪一部分工作。更明智的立场不是禁用工具，而是把它用在后面：自己读材料，先写一版很糟糕的初稿，再让 AI 来挑战你的逻辑。这样用，聊天机器人是陪练，而不是枪手。它的便利不再是捷径，而变成了一面镜子。"
     }
   },
-  "exercise": {
-    "multipleChoice": {
-      "question": "According to the writer, what is the real problem with short videos?",
+  "vocabulary": [
+    { "word": "defend", "phonetic": "/dɪˈfend/", "meaning": "v. 为……辩护；核心搭配 defend a decision", "example": "She defended her choice with three clear reasons." },
+    { "word": "outline", "phonetic": "/ˈaʊtlaɪn/", "meaning": "v. 概述；n. 提纲；outline an argument", "example": "He outlined the plan on a napkin before the meeting." },
+    { "word": "argument", "phonetic": "/ˈɑːɡjumənt/", "meaning": "n. 论点；论证；win an argument", "example": "Their argument sounded strong until I checked the data." },
+    { "word": "draft", "phonetic": "/drɑːft/", "meaning": "n. 草稿；v. 起草；a rough draft", "example": "I finished a rough draft and sent it to my partner." },
+    { "word": "struggle", "phonetic": "/ˈstrʌɡl/", "meaning": "v./n. 挣扎；努力；struggle with", "example": "Many freshmen struggle with time management." },
+    { "word": "challenge", "phonetic": "/ˈtʃælɪndʒ/", "meaning": "v. 质疑；挑战；challenge an idea", "example": "A good question can challenge your assumptions." },
+    { "word": "logic", "phonetic": "/ˈlɒdʒɪk/", "meaning": "n. 逻辑；推理；the logic behind", "example": "The conclusion is fine, but the logic has a hole." },
+    { "word": "convenience", "phonetic": "/kənˈviːniəns/", "meaning": "n. 便利；方便；for convenience", "example": "The convenience of online shopping is hard to resist." },
+    { "word": "messy", "phonetic": "/ˈmesi/", "meaning": "adj. 凌乱的；混乱的；a messy draft", "example": "My desk is messy, but my notes are clear." },
+    { "word": "shortcut", "phonetic": "/ˈʃɔːtkʌt/", "meaning": "n. 捷径；take a shortcut", "example": "There is no shortcut to a solid vocabulary." }
+  ],
+  "longSentence": {
+    "sentence": "A tool that writes your first paragraph also decides what you notice, and the thinking that matters usually happens while you struggle with the second one.",
+    "breakdown": {
+      "subject": "A tool that writes your first paragraph",
+      "verb": "decides",
+      "object": "what you notice",
+      "rest": "that writes your first paragraph（定语从句）"
+    },
+    "secondClause": {
+      "subject": "the thinking that matters",
+      "verb": "happens",
+      "adverbial": "while you struggle with the second one"
+    },
+    "zh": "一个替你写第一段的工具，也在决定你会注意到什么；而真正重要的思考，通常发生在你艰难地写第二段的时候。"
+  },
+  "grammar": {
+    "point": "定语从句：that / who + 一句话修饰前面的名词",
+    "explanation": "想说明「哪一个工具」时，就在名词后面加 that + 一小句话，别另起一句。",
+    "example": "The book that changed my mind was a thin one."
+  },
+  "detailQuestions": [
+    {
+      "question": "According to the writer, what does an AI tool quietly decide for you?",
       "options": [
-        "A. The videos are too short to teach anything.",
-        "B. Watching them has become a default habit.",
-        "C. Students spend too much money on apps.",
-        "D. The content is always low quality."
+        "A. Which sources are reliable.",
+        "B. What deserves your attention.",
+        "C. How long the essay should be.",
+        "D. Whether the draft is original."
       ],
       "answer": "B",
-      "explanation": "原文明确指出 The real problem is not the video but the default，即「默认选项」才是问题。A、D 是原文没有的评价，C 完全没提。"
+      "explanation": "原文说 choosing what deserves attention… makes that choice for you；A、C、D 都是原文没提的脑补。"
     },
-    "translation": {
-      "zh": "先读完这一章，再看十分钟，闹钟一响就停。",
-      "en": "Finish the chapter first, then watch for ten minutes, and stop when the timer rings.",
-      "explanation": "考查祈使句并列（finish..., then watch..., and stop...）以及 when 引导的时间状语从句。"
+    {
+      "question": "What does the writer recommend doing with AI tools?",
+      "options": [
+        "A. Banning them in class.",
+        "B. Using them before reading.",
+        "C. Using them after a first draft.",
+        "D. Letting them write the whole essay."
+      ],
+      "answer": "C",
+      "explanation": "原文主张 use it late：先自己读材料、写初稿，再让 AI 挑战逻辑；A 与 not to ban 相反，B、D 与原文相反。"
     }
-  },
-  "tip": "承认对方有道理时用一个具体让步句，再用 yet / but 把话锋转到被忽略的条件，比直接反驳更有说服力。"
+  ],
+  "translation": {
+    "zh": "它的便利不再是捷径，而变成了一面镜子。",
+    "en": "Its convenience stops being a shortcut and becomes a mirror."
+  }
 }

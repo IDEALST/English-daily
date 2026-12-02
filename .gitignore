@@ -1,1 +1,5 @@
 node_modules/
+.daily.json.tmp
+__t5.html
+.env
+.env.*

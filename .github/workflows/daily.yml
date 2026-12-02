@@ -2,8 +2,8 @@ name: Daily English Essay
 
 on:
   schedule:
-    # 每天北京时间 08:00（UTC 00:00）自动生成
-    - cron: '0 0 * * *'
+    # 每天 UTC 16:00（北京时间次日 00:00）自动生成
+    - cron: '0 16 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -19,16 +19,22 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Setup Node.js 18
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v5
         with:
-          node-version: 18
+          node-version: 20
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check Ark endpoint reachability
+        run: |
+          echo "Checking https://ark.cn-beijing.volces.com/api/v3 ..."
+          curl -sS --max-time 20 -o /dev/null -w "HTTP %{http_code}\n" \
+            https://ark.cn-beijing.volces.com/api/v3/models || echo "curl failed"
 
       - name: Generate daily content
         env:
