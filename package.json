@@ -1,0 +1,15 @@
+{
+  "name": "english-daily",
+  "version": "1.0.0",
+  "private": true,
+  "description": "每日英文作文精读训练：定时生成 daily.json，供 GitHub Pages 静态前端渲染",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  }
+}

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -584,6 +584,438 @@ body::before{
 .wrong-a{margin:3px 0 0;font-size:13px;line-height:1.6;color:#8E675C}
 .review-note{margin:0;font-size:14px;line-height:1.8;color:var(--sub)}
 
+/* ---------- 今日精读（daily.json） ----------
+   一张贴在页面顶部的便签纸：奶油纸面 + 浅芋紫标签 + 一小截胶带。
+   只改样式，不动 JS 生成的节点与 class。                          */
+.card-daily{
+  --accent:#B79FD1;
+  --accent-deep:#6E5A8A;
+  --accent-soft:#F3ECFA;
+  --card-tint:#FFFCF5;
+  padding:24px 18px 22px;
+  border-radius:30px;
+  border:1px solid rgba(255,255,255,.92);
+  background:
+    radial-gradient(260px 190px at 100% 0%,rgba(243,236,250,.85) 0%,rgba(255,255,255,0) 72%),
+    radial-gradient(220px 170px at 0% 100%,rgba(253,246,224,.78) 0%,rgba(255,255,255,0) 74%),
+    linear-gradient(180deg,#FFFEF9 0%,#FFFBF0 100%);
+  box-shadow:
+    0 0 0 1px rgba(236,224,199,.6),
+    0 2px 3px rgba(126,93,66,.03),
+    0 26px 44px -28px rgba(150,120,80,.42);
+}
+/* 顶部那一小截胶带 */
+.card-daily::before{
+  content:"";
+  position:absolute;
+  top:-10px;left:50%;
+  width:104px;height:22px;
+  transform:translateX(-50%) rotate(-1.6deg);
+  background:linear-gradient(180deg,rgba(253,248,236,.94),rgba(246,236,215,.88));
+  border:1px solid rgba(226,208,180,.72);
+  border-radius:3px;
+  box-shadow:0 3px 9px rgba(150,120,80,.13);
+  pointer-events:none;
+}
+.card-daily .sec-head{align-items:center;margin-bottom:13px}
+.card-daily .sec-head .num{
+  padding:6px 9px;
+  font-size:10.5px;
+  color:#6E5A8A;
+  background:linear-gradient(135deg,#F7F0FD,#EDE3F8);
+  border:1px solid #E6DAF3;
+  border-radius:9px;
+  box-shadow:0 3px 8px rgba(150,120,180,.10);
+}
+.card-daily .sec-head h2{font-size:20px;letter-spacing:.01em}
+.card-daily .sec-head h2::after{
+  content:"";
+  display:block;
+  width:26px;height:2px;margin-top:6px;
+  border-radius:2px;
+  background:linear-gradient(90deg,#E2D0F1,rgba(226,208,241,0));
+}
+
+.daily-status{margin:2px 0 0;font-size:13.5px;line-height:1.75;color:#8C7B6C}
+.daily-status::after{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;margin-left:7px;
+  vertical-align:1px;
+  border-radius:50%;
+  background:#D6B98E;
+  animation:soft-pulse 1.4s ease-in-out infinite;
+}
+
+/* 主题区 */
+.daily-topic{position:relative}
+.daily-topic::before{
+  content:"TODAY'S PASSAGE";
+  display:block;
+  margin-bottom:9px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.22em;
+  color:#BCA68E;
+}
+.daily-topic-en{
+  margin:0;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:21px;font-weight:600;line-height:1.36;
+  color:#3B322B;
+  letter-spacing:.002em;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+}
+.daily-topic-zh{
+  margin:6px 0 0;
+  font-size:12.5px;line-height:1.6;letter-spacing:.02em;
+  color:#9C8A79;
+}
+.daily-question{
+  position:relative;
+  margin:12px 0 0;
+  padding:11px 28px 11px 15px;
+  font-size:13.4px;line-height:1.72;
+  color:#6B5885;
+  background:linear-gradient(135deg,#F9F4FD,#F2EBFA);
+  border-left:3px solid #CFBDE4;
+  border-radius:3px 14px 14px 3px;
+  overflow-wrap:anywhere;
+}
+.daily-question::after{
+  content:"”";
+  position:absolute;
+  right:11px;bottom:-6px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:32px;line-height:1;
+  color:rgba(183,159,209,.34);
+  pointer-events:none;
+}
+
+/* 范文纸页 */
+.daily-essay{
+  position:relative;
+  margin-top:16px;
+  padding:17px 15px 14px 24px;
+  background:linear-gradient(180deg,#FFFEFA 0%,#FFFCF2 100%);
+  border:1px solid #F2E6D0;
+  border-radius:18px;
+  box-shadow:inset 0 1px 0 #FFF,0 6px 16px -12px rgba(150,120,80,.45);
+}
+.daily-essay::before{
+  content:"";
+  position:absolute;
+  top:17px;bottom:15px;left:13px;
+  width:1px;
+  background:linear-gradient(180deg,rgba(239,220,192,0) 0%,#EFDCC0 14%,#EFDCC0 86%,rgba(239,220,192,0) 100%);
+}
+.daily-essay-en{
+  margin:0;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:16.2px;line-height:1.86;
+  color:#463C33;
+  letter-spacing:.003em;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+.daily-essay-en::first-letter{
+  float:left;
+  margin:5px 7px 0 0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:44px;font-weight:600;line-height:.84;
+  color:#C09A5C;
+}
+
+/* 中文对照：折起来的小纸条 */
+.daily-zh{
+  margin-top:14px;
+  padding:3px 12px 10px;
+  background:rgba(251,245,233,.9);
+  border:1px solid #F1E4CE;
+  border-radius:14px;
+  transition:background .25s ease,border-color .25s ease;
+}
+.daily-zh[open]{background:#FBF3E4;border-color:#EBD9BC}
+.daily-zh summary{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:44px;
+  list-style:none;
+  cursor:pointer;
+  font-size:12.4px;
+  letter-spacing:.06em;
+  color:#A98F73;
+}
+.daily-zh summary::-webkit-details-marker{display:none}
+.daily-zh summary::before{
+  content:"译";
+  display:grid;place-items:center;
+  width:22px;height:22px;
+  flex:0 0 auto;
+  font-size:11px;font-weight:700;
+  color:#9A7F5E;
+  background:#FFFDF7;
+  border:1px solid #EFE2CB;
+  border-radius:7px;
+}
+.daily-zh summary::after{
+  content:"展开";
+  margin-left:auto;
+  font-size:11.5px;
+  color:#C0A98D;
+  letter-spacing:.04em;
+}
+.daily-zh[open] summary::after{content:"收起"}
+.daily-essay-zh{
+  margin:8px 0 2px;
+  padding-top:10px;
+  border-top:1px dashed #EDDCC2;
+  font-size:13.2px;line-height:1.82;
+  color:#7C6B5C;
+}
+
+/* 拆解：先骨架，再短语，再句型 */
+.daily-analysis{
+  margin-top:18px;
+  display:grid;
+  gap:9px;
+  counter-reset:ph;
+}
+.daily-analysis::before{
+  content:"拆一拆 · 骨架与说法";
+  display:block;
+  margin-bottom:1px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:#BCA68E;
+}
+.daily-logic{
+  padding:11px 13px;
+  background:linear-gradient(135deg,#FAF7FC,#F5F1FA);
+  border:1px solid #EEE6F4;
+  border-left:3px solid #D3C1E6;
+  border-radius:3px 12px 12px 3px;
+  font-size:12.8px;line-height:1.78;
+  color:#6F6478;
+}
+.daily-phrase{
+  padding:11px 13px 12px;
+  background:linear-gradient(135deg,#FFFCF5,#FDF4E7);
+  border:1px solid #F3E6D0;
+  border-left:3px solid #E3C79B;
+  border-radius:3px 12px 12px 3px;
+}
+.daily-phrase::before{
+  content:counter(ph,decimal-leading-zero);
+  counter-increment:ph;
+  display:inline-grid;place-items:center;
+  width:20px;height:20px;margin-right:7px;
+  vertical-align:1px;
+  font-size:9.5px;font-weight:700;
+  color:#A9855A;
+  background:#FFFDF8;
+  border:1px solid #F0DFC4;
+  border-radius:6px;
+}
+.daily-phrase b{font-size:13.4px;font-weight:700;color:#6B5344;letter-spacing:.004em}
+.daily-phrase span{
+  display:block;
+  margin-top:5px;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-style:italic;
+  font-size:12.8px;line-height:1.68;
+  color:#8C7C6C;
+  overflow-wrap:anywhere;
+}
+.daily-pattern{
+  padding:12px 13px;
+  background:linear-gradient(135deg,#F5F9EF,#EBF2E2);
+  border:1px solid #DFEAD3;
+  border-left:3px solid #AFC79C;
+  border-radius:3px 12px 12px 3px;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:12.9px;line-height:1.82;
+  color:#5A6A52;
+  overflow-wrap:anywhere;
+}
+
+/* 小测 */
+.daily-exercise{
+  margin-top:18px;
+  padding-top:15px;
+  border-top:1px dashed #E9DCC6;
+}
+.daily-exercise::before{
+  content:"小测 · 先自己选";
+  display:block;
+  margin-bottom:9px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:#BCA68E;
+}
+.mc-question{
+  position:relative;
+  margin:0;
+  padding-left:26px;
+  font-size:14px;font-weight:600;line-height:1.72;
+  color:#3F362F;
+}
+.mc-question::before{
+  content:"Q";
+  position:absolute;left:0;top:1px;
+  display:grid;place-items:center;
+  width:19px;height:19px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:11px;font-weight:700;
+  color:#8A6A2E;
+  background:linear-gradient(135deg,#FCF2D9,#F6E7C1);
+  border-radius:6px;
+}
+.mc-options{display:grid;gap:8px;margin-top:10px}
+.mc-opt{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:48px;
+  padding:13px 32px 13px 40px;
+  text-indent:-20px;
+  text-align:left;
+  font-size:13.4px;
+  line-height:1.62;
+  color:#4A4038;
+  background:#FFFDF8;
+  border:1.5px solid #EFE3D0;
+  border-radius:14px;
+  box-shadow:0 2px 6px rgba(126,93,66,.03);
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.mc-opt.correct{
+  color:#4A6642;
+  background:linear-gradient(135deg,#EDF6E7,#E2F0D9);
+  border-color:#C2D9B6;
+  box-shadow:0 4px 12px rgba(120,150,110,.13);
+}
+.mc-opt.correct::after{
+  content:"✓";
+  position:absolute;right:12px;top:11px;
+  font-size:13px;font-weight:700;line-height:1;
+  color:#6E9663;
+}
+.mc-opt.wrong{
+  color:#8A6255;
+  background:linear-gradient(135deg,#FDF2EE,#FAE8E2);
+  border-color:#EFCFC4;
+  animation:opt-soft .42s ease;
+}
+.mc-opt.wrong::after{
+  content:"×";
+  position:absolute;right:12px;top:9px;
+  font-size:15px;font-weight:600;line-height:1;
+  color:#CD9C8E;
+}
+.mc-explanation{
+  position:relative;
+  margin:10px 0 0;
+  padding:11px 13px 11px 31px;
+  font-size:12.6px;line-height:1.78;
+  color:#6F6255;
+  background:#FBF6EA;
+  border-radius:12px;
+  animation:soft-in .42s ease both;
+}
+.mc-explanation::before{
+  content:"解";
+  position:absolute;left:10px;top:12px;
+  display:grid;place-items:center;
+  width:16px;height:16px;
+  font-size:9px;font-weight:700;
+  color:#A9855A;
+  background:#FFFDF6;
+  border:1px solid #EFE1C6;
+  border-radius:5px;
+}
+
+/* 翻译题 */
+.daily-trans{
+  position:relative;
+  margin-top:16px;
+  padding:14px 14px 15px;
+  background:linear-gradient(160deg,#FEF8F4,#FBEEE7);
+  border:1px solid #F4DFD5;
+  border-radius:16px;
+}
+.daily-trans::before{
+  content:"随手译 · 中译英";
+  display:block;
+  margin-bottom:8px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:#C09E93;
+}
+.daily-trans-zh{
+  margin:0;
+  font-size:14.5px;font-weight:600;line-height:1.68;
+  color:#3E332D;
+}
+.daily-trans .ghost{
+  min-height:44px;
+  padding:0 18px;
+  font-size:12.8px;
+  font-weight:600;
+  color:#9A6157;
+  background:linear-gradient(135deg,#FFF8F4,#FBEAE2);
+  border:1px solid #F2D3C7;
+  border-radius:999px;
+  box-shadow:0 4px 10px rgba(190,120,105,.10);
+}
+.daily-trans .ghost:disabled{
+  color:#A79483;
+  background:#F8F0E6;
+  border-color:#EBDCC9;
+  box-shadow:none;
+  cursor:default;
+}
+.daily-trans-en{
+  margin:12px 0 0;
+  padding-top:11px;
+  border-top:1px dashed #EBD3C8;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+  font-size:14.6px;line-height:1.8;
+  color:#8F574C;
+  animation:soft-in .45s ease both;
+  overflow-wrap:anywhere;
+}
+.daily-trans .mc-explanation{
+  background:#FFF8F4;
+  border:1px solid #F6E5DC;
+}
+.daily-trans .mc-explanation::before{content:"考"}
+
+/* 今日技巧 */
+.daily-tip{
+  position:relative;
+  margin:16px 0 0;
+  padding:12px 14px 12px 36px;
+  background:linear-gradient(135deg,#FEF9E6,#FBF0CE);
+  border:1px solid #F5E7BF;
+  border-radius:14px;
+  font-size:12.7px;line-height:1.78;
+  color:#8A7043;
+}
+.daily-tip::before{
+  content:"✎";
+  position:absolute;left:13px;top:10px;
+  font-size:13px;line-height:1.4;
+  color:#C9A45C;
+}
+.daily-tip:empty{display:none}
+
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg)}}
@@ -605,6 +1037,18 @@ body::before{
   0%,100%{transform:translateX(0)}
   25%{transform:translateX(-3px)}
   70%{transform:translateX(3px)}
+}
+@keyframes soft-in{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:none}
+}
+@keyframes opt-soft{
+  from{opacity:.75}
+  to{opacity:1}
+}
+@keyframes soft-pulse{
+  0%,100%{opacity:.35;transform:scale(.85)}
+  50%{opacity:1;transform:scale(1.1)}
 }
 
 @supports selector(:has(*)){
@@ -639,10 +1083,23 @@ body::before{
   .kw:hover{background:#FFF9F2}
   .day-btn:hover{background:#FFF9F2;border-color:#E6D2BE}
   .note summary:hover .note-title{color:#4F3D68}
+  .mc-opt:not(.correct):not(.wrong):hover{background:#FFFAF1;border-color:#E4D3BB;box-shadow:0 4px 12px rgba(126,93,66,.06)}
+  .daily-zh summary:hover{color:#8C7256}
+  .daily-trans .ghost:not(:disabled):hover{background:linear-gradient(135deg,#FFFDFA,#FCEFE8);box-shadow:0 6px 14px rgba(190,120,105,.14)}
 }
 @media (max-width:360px){
   .selftest{flex-direction:column}
   .selftest-btn{width:100%}
+  .card-daily{padding:21px 15px 19px;border-radius:26px}
+  .daily-topic-en{font-size:19px}
+  .daily-essay{padding:15px 13px 12px 21px;border-radius:16px}
+  .daily-essay::before{left:11px}
+  .daily-essay-en{font-size:15.4px;line-height:1.82}
+  .daily-essay-en::first-letter{font-size:39px;margin-top:4px}
+  .daily-question{padding:10px 24px 10px 13px;font-size:13px}
+  .mc-opt{padding:12px 28px 12px 34px;text-indent:-18px;font-size:13px}
+  .daily-trans{padding:13px 12px 14px}
+  .daily-tip{padding:11px 12px 11px 33px}
 }
 @media (max-width:350px){
   .flip{height:286px}
@@ -656,6 +1113,24 @@ body::before{
   .q-block{padding:13px 12px 14px}
   .selftest{gap:6px}
   .selftest-btn{font-size:12.5px;padding:0 6px}
+  .daily-phrase::before{display:none}
+  .daily-phrase b{font-size:13px}
+}
+/* 宽一点点的屏幕上，把单栏放宽，读起来不那么挤 */
+@media (min-width:600px){
+  .shell{max-width:540px;padding-left:22px;padding-right:22px}
+  .card{padding:24px 21px 25px}
+  .card-daily{padding:26px 22px 24px}
+  .daily-essay-en{font-size:16.6px}
+  .daily-topic-en{font-size:22.5px}
+}
+@media (min-width:900px){
+  .shell{max-width:580px}
+  .hero h1{font-size:32px}
+  .card-daily{padding:28px 24px 26px}
+  .daily-essay{padding:19px 18px 16px 27px}
+  .daily-essay-en{font-size:17px;line-height:1.88}
+  .daily-essay-en::first-letter{font-size:48px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -711,6 +1186,35 @@ body::before{
         </div>
       </div>
       <p class="review-note">今日任务已完成，去复习错题吧。想提前看看后面的日子，可以用上面的左右箭头。</p>
+    </section>
+
+    <!-- 00 今日精读（daily.json） -->
+    <section class="card card-daily" id="m-daily" hidden>
+      <div class="sec-head">
+        <span class="num">00</span>
+        <div>
+          <h2>今日精读</h2>
+          <p>一篇短文，把思辨和语言一起练。</p>
+        </div>
+      </div>
+      <p class="daily-status" id="daily-status" aria-live="polite">正在取今天的文章…</p>
+      <div id="daily-body" hidden>
+        <div class="daily-topic">
+          <p class="daily-topic-en" id="daily-topic-en" lang="en"></p>
+          <p class="daily-topic-zh" id="daily-topic-zh"></p>
+          <p class="daily-question" id="daily-question"></p>
+        </div>
+        <div class="daily-essay">
+          <p class="daily-essay-en" id="daily-essay-en" lang="en"></p>
+          <details class="daily-zh" id="daily-zh">
+            <summary>中文对照</summary>
+            <p class="daily-essay-zh" id="daily-essay-zh"></p>
+          </details>
+        </div>
+        <div class="daily-analysis" id="daily-analysis"></div>
+        <div class="daily-exercise" id="daily-exercise"></div>
+        <p class="daily-tip" id="daily-tip"></p>
+      </div>
     </section>
 
     <!-- 01 单词卡 -->
@@ -1995,6 +2499,170 @@ body::before{
       say('word', '新的一天，从这几个词开始');
     }
   });
+
+  /* ---------------- 今日精读（daily.json） ---------------- */
+  function renderDailyExercise(data) {
+    var box = document.getElementById('daily-exercise');
+    if (!box) return;
+    box.innerHTML = '';
+    var ex = data.exercise || {};
+
+    if (ex.multipleChoice) {
+      var mc = ex.multipleChoice;
+      var q = document.createElement('p');
+      q.className = 'mc-question';
+      q.textContent = mc.question || '';
+      box.appendChild(q);
+
+      var wrap = document.createElement('div');
+      wrap.className = 'mc-options';
+      var options = Array.isArray(mc.options) ? mc.options : [];
+      var answerLetter = String(mc.answer || '').trim().charAt(0).toUpperCase();
+      var correctIndex = 'ABCD'.indexOf(answerLetter);
+      if (correctIndex < 0) {
+        correctIndex = options.findIndex(function (opt) {
+          return String(mc.answer || '').trim() && String(opt).indexOf(String(mc.answer).trim()) !== -1;
+        });
+      }
+
+      options.forEach(function (text, index) {
+        var btn = document.createElement('button');
+        btn.className = 'mc-opt';
+        btn.type = 'button';
+        btn.textContent = text;
+        btn.addEventListener('click', function () {
+          Array.prototype.forEach.call(wrap.children, function (child) {
+            child.classList.remove('correct', 'wrong');
+          });
+          btn.classList.add(index === correctIndex ? 'correct' : 'wrong');
+          if (index !== correctIndex && correctIndex >= 0) {
+            wrap.children[correctIndex].classList.add('correct');
+          }
+          var exp = document.getElementById('mc-explanation');
+          if (exp) exp.hidden = false;
+        });
+        wrap.appendChild(btn);
+      });
+      box.appendChild(wrap);
+
+      if (mc.explanation) {
+        var exp = document.createElement('p');
+        exp.className = 'mc-explanation';
+        exp.id = 'mc-explanation';
+        exp.hidden = true;
+        exp.textContent = mc.explanation;
+        box.appendChild(exp);
+      }
+    }
+
+    if (ex.translation) {
+      var tr = document.createElement('div');
+      tr.className = 'daily-trans';
+      var trZh = document.createElement('p');
+      trZh.className = 'daily-trans-zh';
+      trZh.textContent = ex.translation.zh || '';
+      tr.appendChild(trZh);
+
+      var reveal = document.createElement('button');
+      reveal.className = 'ghost';
+      reveal.type = 'button';
+      reveal.style.marginTop = '8px';
+      reveal.textContent = '看参考翻译';
+      tr.appendChild(reveal);
+
+      var trEn = document.createElement('p');
+      trEn.className = 'daily-trans-en';
+      trEn.hidden = true;
+      trEn.textContent = ex.translation.en || '';
+      tr.appendChild(trEn);
+
+      var trExp = document.createElement('p');
+      trExp.className = 'mc-explanation';
+      trExp.hidden = true;
+      trExp.textContent = ex.translation.explanation || '';
+      tr.appendChild(trExp);
+
+      reveal.addEventListener('click', function () {
+        trEn.hidden = false;
+        if (ex.translation.explanation) trExp.hidden = false;
+        reveal.disabled = true;
+        reveal.textContent = '参考已展开';
+      });
+
+      box.appendChild(tr);
+    }
+  }
+
+  function renderDaily(data) {
+    var section = document.getElementById('m-daily');
+    var status = document.getElementById('daily-status');
+    var body = document.getElementById('daily-body');
+    if (!section || !status || !body) return;
+
+    if (!data || !data.topic || !data.essay || !data.analysis) {
+      status.textContent = '今天的内容格式不对，晚点再来看。';
+      return;
+    }
+
+    document.getElementById('daily-topic-en').textContent = data.topic.en || '';
+    document.getElementById('daily-topic-zh').textContent = data.topic.zh || '';
+    document.getElementById('daily-question').textContent = data.topic.question || '';
+    document.getElementById('daily-essay-en').textContent = data.essay.en || '';
+    document.getElementById('daily-essay-zh').textContent = data.essay.zh || '';
+
+    var analysis = document.getElementById('daily-analysis');
+    analysis.innerHTML = '';
+    if (data.analysis.logic) {
+      var logic = document.createElement('p');
+      logic.className = 'daily-logic';
+      logic.textContent = '论证脉络：' + data.analysis.logic;
+      analysis.appendChild(logic);
+    }
+    (data.analysis.phrases || []).forEach(function (phrase) {
+      var item = document.createElement('div');
+      item.className = 'daily-phrase';
+      var head = document.createElement('b');
+      head.textContent = (phrase.word || '') + ' · ' + (phrase.meaning || '');
+      var example = document.createElement('span');
+      example.textContent = phrase.example || '';
+      item.appendChild(head);
+      item.appendChild(example);
+      analysis.appendChild(item);
+    });
+    if (data.analysis.pattern) {
+      var pattern = document.createElement('div');
+      pattern.className = 'daily-pattern';
+      pattern.textContent = (data.analysis.pattern.sentence || '')
+        + '（' + (data.analysis.pattern.meaning || '') + '）'
+        + ' 可替换为：' + (data.analysis.pattern.replacement || '');
+      analysis.appendChild(pattern);
+    }
+
+    document.getElementById('daily-tip').textContent = data.tip ? '今日技巧：' + data.tip : '';
+    renderDailyExercise(data);
+
+    status.hidden = true;
+    body.hidden = false;
+    section.hidden = false;
+  }
+
+  function initDaily() {
+    var status = document.getElementById('daily-status');
+    fetch('daily.json', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) { renderDaily(data); })
+      .catch(function (err) {
+        if (status) status.textContent = '今天的文章还没到，先看看下面的单词吧。';
+        if (window.console && console.warn) {
+          console.warn('[daily] 加载失败：' + (err && err.message ? err.message : err));
+        }
+      });
+  }
+
+  initDaily();
 
   renderWrongBook();
   renderDay();
