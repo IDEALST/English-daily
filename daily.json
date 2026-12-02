@@ -1,50 +1,50 @@
 {
   "topic": {
-    "zh": "付费委托同学代占图书馆固定自习位的行为边界",
-    "en": "The Boundary of Paying Peers to Reserve Fixed Library Study Seats",
-    "question": "在考研备考的高强度需求下，付费委托他人代占图书馆固定自习位的行为，是满足备考者合理需求的务实选择，还是破坏公共资源使用公平的投机行为？"
+    "zh": "大学生使用AI工具完成课程小组作业的合理边界",
+    "en": "Rational Boundaries of College Students Using AI Tools for Group Course Projects",
+    "question": "当AI已经能完成80%的小组作业机械性内容时，我们是该彻底拥抱AI提效，还是坚决拒绝AI参与以守住真实学习的底线？"
   },
   "essay": {
-    "en": "Nowadays, a heated debate arises on whether college students should pay peers to reserve fixed library study seats for their postgraduate entrance exam preparation. Supporters argue that for students in the final sprint phase of exam preparation, fixed seats save huge time wasted on daily queueing, and paid commission is a fair market exchange that respects both sides’ time. Critics, however, point out that such paid seat reservation turns limited public resources into tradable commodities, locking seats for long hours even when the occupant leaves, which squeezes access to study space for students with tight budgets who cannot afford the extra cost of paid reservation. From my perspective, paid seat reservation is acceptable only when libraries open dedicated paid long-term booking zones, rather than letting unregulated paid transactions erode the equity of shared public resources.",
-    "zh": "如今，关于大学生是否应该付费委托同学预留图书馆固定自习位用于考研备考，已经引发了激烈讨论。支持者认为，对于处于考研冲刺阶段的学生来说，固定座位能节省大量每日排队浪费的时间，而且付费代占本质是尊重双方时间的公平市场交换。但批评者指出，这种付费占座行为将有限的公共资源变成了可交易的商品，即便占座者离开也会长时间锁定座位，压缩了预算紧张、承担不起额外付费成本的学生获取学习空间的机会。在我看来，只有当图书馆开设专门的付费长期预约专区时，付费占座行为才是可接受的，绝不能让不受监管的付费交易侵蚀共享公共资源的公平性。"
+    "en": "Nowadays, a growing number of college groups are debating whether to use AI tools for course projects. Supporters argue that AI can quickly sort references, polish rough drafts, and cut repetitive workload, leaving more time for teams to refine core creative ideas. Critics, however, dismiss AI participation as academic fraud, worrying that fully relying on AI will make members lose the chance to practice logical thinking and research skills. Both sides have blind spots: the former ignores unregulated AI use may rob students of core competence training, while the latter equates all AI use with cheating and rejects reasonable technical help. A rational approach is to set clear boundaries: use AI for mechanical auxiliary work, but keep core thinking and original research entirely done by team members.",
+    "zh": "如今，越来越多的大学生小组正在争论是否要在课程作业中使用AI工具。支持者认为AI可以快速整理文献、润色初稿、削减重复性工作量，让小组有更多时间打磨核心创意观点。但批评者轻率地将参与AI辅助等同于学术作弊，担心完全依赖AI会让组员失去锻炼逻辑思维和科研能力的机会。双方都存在认知盲区：前者忽略了无约束的AI使用可能剥夺学生核心能力训练的机会，后者则把所有AI使用都等同于作弊，拒绝了合理的技术助力。理性的做法是划定清晰边界：将AI用于机械性的辅助工作，但把核心思考和原创调研环节完全留给小组成员完成。"
   },
   "analysis": {
-    "logic": "范文首先抛出图书馆付费代占座的核心争议，分别论证支持方的效率价值逻辑与反对方的公共公平顾虑，最后提出“公共资源配套专属付费预约区是该行为成立的唯一前提”的有条件立场，既不绝对肯定也不全盘否定，避免了和稀泥的模糊判断。",
+    "logic": "范文首先呈现小组作业使用AI的两种对立态度：支持派认可AI的减负提效价值，反对派警惕AI使用带来的学习能力退化与学术诚信风险；随后点出双方的共同认知盲区——前者无视无边界使用AI的负面后果，后者将所有AI参与都粗暴等同于作弊；最后提出有条件的理性立场：把AI限定在机械性辅助工作范畴，核心思考环节完全由学生自主完成，避免非黑即白的简单站队。",
     "phrases": [
       {
-        "word": "save huge time wasted on",
-        "meaning": "节省大量被某类活动无谓消耗的时间",
-        "example": "Making a detailed weekly study to-do list can save huge time wasted on switching randomly between unrelated learning tasks."
+        "word": "dismiss sth. as",
+        "meaning": "轻率地把某事物归为（某类负面事物），指未经审慎思考就对其下负面判断",
+        "example": "Many novice teachers dismiss students’ casual comments as meaningless, never realizing these words contain real learning demands."
       },
       {
-        "word": "erode the equity of",
-        "meaning": "逐步侵蚀、损害某一公共机制或资源的公平性",
-        "example": "Allowing unvetted resume padding in campus recruitment will erode the equity of the evaluation process for all applicants."
+        "word": "equate A with B",
+        "meaning": "将A与B粗暴划上等号，通常指不加区分的简单等同",
+        "example": "We should not equate high exam scores with strong practical competence, as many top students struggle to solve real-world work problems."
       }
     ],
     "pattern": {
-      "sentence": "From my perspective, [有争议的行为] is acceptable only when [明确的前置规则落地], rather than letting [失序的负面后果] erode the core value of [公共资源/公共规则].",
-      "meaning": "用于表达有边界的立场判断，既认可行为的合理价值，又明确行为成立的前提，避免绝对化的极端表态",
-      "replacement": "A conditional stance on controversial campus issues can be expressed as: This practice is permissible only when [necessary supporting rules are in place], instead of allowing [unregulated negative outcomes] to undermine the fundamental principle of [fairness/equity of public space]."
+      "sentence": "Rather than treating X as an absolute good or evil, we need to set clear boundaries for its application in [场景] to avoid both over-reliance and blind rejection.",
+      "meaning": "与其将某事物视为绝对的好或坏，我们需要为其在特定场景下的应用设定清晰边界，既避免过度依赖，也杜绝盲目排斥",
+      "replacement": "Instead of viewing X as inherently beneficial or harmful, we should define its applicable scope in [场景] to balance efficiency and principle."
     }
   },
   "exercise": {
     "multipleChoice": {
-      "question": "Which of the following phrases can best replace the underlined expression “erode the equity of” in the essay?",
+      "question": "Many students ______ AI writing tools as a lazy cheat, ignoring their potential to polish expression and sort out scattered references.",
       "options": [
-        "A. strengthen the fairness of",
-        "B. gradually damage the fairness of",
-        "C. fully balance the utility of",
-        "D. largely improve the accessibility of"
+        "A. dismiss",
+        "B. describe",
+        "C. distinguish",
+        "D. equate"
       ],
-      "answer": "B",
-      "explanation": "短语“erode the equity of”的核心语义是“逐步损害某事物的公平性”，B选项语义完全匹配。A选项语义与原短语完全相反，C选项侧重“平衡效用”、D选项侧重“提升可及性”，均与原短语的核心语义不符。"
+      "answer": "A",
+      "explanation": "A选项dismiss...as为今日所学核心短语，表“轻率地将……视为”，代入句子语义为“很多学生轻率地把AI写作工具看作偷懒的作弊手段，忽略了它们润色表达、整理零散文献的潜力”，完全贴合句子对片面认知的批判语境；B选项describe...as仅指“客观描述为”，没有“未经审慎思考就下负面判断”的贬义倾向，不符合语境；C选项distinguish...as表“将……区分出来作为”，语义逻辑完全不通；D选项equate的固定搭配为equate A with B，搭配错误且语义不符。"
     },
     "translation": {
-      "zh": "只有在明确校园公共服务规则边界的前提下，我们才可以接受校园内的付费跑腿服务，不能任由无序交易破坏校园公共服务的公益属性。",
-      "en": "We can accept paid errand-running services on campus only when we clarify clear boundaries for campus public service rules, rather than letting unregulated transactions erode the public welfare attribute of campus public services.",
-      "explanation": "本题核心考察今日学习的有条件立场写作句型，需准确使用“only when”引出行为成立的前置前提，结合“erode”的固定搭配表达“破坏/损害公共属性”的语义，贴合日常校园思辨写作的表达逻辑。"
+      "zh": "我们不应该把合理使用AI辅助小组作业等同于学术作弊，而应当为AI的应用划定清晰边界，兼顾作业效率与真实学习效果。",
+      "en": "We should not equate reasonable use of AI to assist group course projects with academic fraud, but rather set clear boundaries for AI’s application to balance assignment efficiency and real learning outcomes.",
+      "explanation": "本题考察今日所学的两个核心短语“equate A with B（将A与B等同）”和“set clear boundaries for（为……划定清晰边界）”的搭配运用，需注意equate后固定搭配介词with而非as，避免搭配错误，贴合四级写作的常用表达规范。"
     }
   },
-  "tip": "写作提出立场时，不要非黑即白地全盘支持或反对某一校园争议行为，而是先明确该行为可以被接受的前置规则条件，再点出无规则约束下的负面后果，让观点既有明确立场又具备思辨深度。"
+  "tip": "写辩证类作文时，先点出对立双方的共同认知盲区，再提出带明确适用条件的立场，比非黑即白的绝对表态更有说服力。"
 }
