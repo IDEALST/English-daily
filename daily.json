@@ -1,72 +1,122 @@
 {
   "article": {
     "topic": {
-      "zh": "AI 写作工具与独立思考",
-      "en": "AI Writing Tools and Independent Thinking"
+      "zh": "大学生该不该拒绝碎片化的搭子社交，转向深度长期友谊",
+      "en": "Should College Students Abandon Fragmented \"Task-Partner\" Social Ties for Deep Long-Term Friendships?"
     },
     "essay": {
-      "en": "Every semester, more students use AI tools to draft their essays. The habit is easy to defend: a chatbot can outline an argument in seconds, and no one should waste a night staring at a blank page. The obvious reply is that outlining is already thinking. It is — but choosing what deserves attention is a different kind of work, and a tool that writes your first paragraph quietly makes that choice for you. That is why the debate is not really about cheating. It is about which part of the work we are willing to keep. The wiser position is not to ban the tool but to use it late: read the sources yourself, write a messy first draft, then ask AI to challenge your logic. Used this way, the chatbot is a sparring partner rather than a ghostwriter. Its convenience stops being a shortcut and becomes a mirror.",
-      "zh": "每个学期，都有更多学生用 AI 工具起草论文。这个习惯很容易辩护：聊天机器人几秒钟就能列出论点提纲，没人该对着空白页浪费一整晚。一个显而易见的回应是：列提纲本身也是思考。没错——但判断「什么值得注意」是另一种工作，而一个替你写第一段的工具，正在悄悄替你做这个选择。这就是为什么这场争论其实不是关于作弊，而是关于我们愿意保留哪一部分工作。更明智的立场不是禁用工具，而是把它用在后面：自己读材料，先写一版很糟糕的初稿，再让 AI 来挑战你的逻辑。这样用，聊天机器人是陪练，而不是枪手。它的便利不再是捷径，而变成了一面镜子。"
+      "en": "Nowadays, as the \"task-partner\" culture spreads across Chinese college campuses, many students argue that fragmented social ties—ranging from meal buddies to gym companions and study group mates—are far more practical than investing energy in long-term deep friendships. They claim such casual, goal-aligned ties eliminate the awkward obligation to confide in others or navigate emotional conflicts, letting them focus limited energy on packed academic and career schedules without extra, draining social burden. But they ignore the hidden cost of these purely transactional connections: when facing setbacks like failed exams or unexpected family troubles, there is no trusted person to turn to, and the constant turnover of temporary partners leaves a persistent sense of loneliness that even a tightly packed weekly schedule cannot fully ease. A reasonable stance is not to reject task partners entirely, but to reserve at least 20% of social energy for nurturing 1-2 deep, non-utilitarian friendships, rather than reducing all social interactions to short-term, goal-driven matches.",
+      "zh": "如今，随着“搭子”文化在中国大学校园流行，许多学生认为，从饭搭子、健身搭子到学习搭子的碎片化社交关系，比投入精力经营长期深度友谊要实用得多。他们声称，这类随意、目标一致的关系免去了向他人倾诉或处理情绪冲突的尴尬义务，能让他们把有限的精力放在紧凑的学业和职业规划上，无需承受额外的、耗神的社交负担。但他们忽视了这种纯粹功利性社交的隐性成本：当遇到考试失利、家庭突发变故这类挫折时，根本找不到可以信任的人求助，而临时搭子的不断更换会留下持久的孤独感，哪怕每周日程排得满满当当也无法完全消解。合理的立场并非完全否定搭子关系，而是要把至少20%的社交精力留给1-2段深度、非功利的友谊，而非把所有社交互动都简化成短期、目标导向的匹配。"
     }
   },
   "vocabulary": [
-    { "word": "defend", "phonetic": "/dɪˈfend/", "meaning": "v. 为……辩护；核心搭配 defend a decision", "example": "She defended her choice with three clear reasons." },
-    { "word": "outline", "phonetic": "/ˈaʊtlaɪn/", "meaning": "v. 概述；n. 提纲；outline an argument", "example": "He outlined the plan on a napkin before the meeting." },
-    { "word": "argument", "phonetic": "/ˈɑːɡjumənt/", "meaning": "n. 论点；论证；win an argument", "example": "Their argument sounded strong until I checked the data." },
-    { "word": "draft", "phonetic": "/drɑːft/", "meaning": "n. 草稿；v. 起草；a rough draft", "example": "I finished a rough draft and sent it to my partner." },
-    { "word": "struggle", "phonetic": "/ˈstrʌɡl/", "meaning": "v./n. 挣扎；努力；struggle with", "example": "Many freshmen struggle with time management." },
-    { "word": "challenge", "phonetic": "/ˈtʃælɪndʒ/", "meaning": "v. 质疑；挑战；challenge an idea", "example": "A good question can challenge your assumptions." },
-    { "word": "logic", "phonetic": "/ˈlɒdʒɪk/", "meaning": "n. 逻辑；推理；the logic behind", "example": "The conclusion is fine, but the logic has a hole." },
-    { "word": "convenience", "phonetic": "/kənˈviːniəns/", "meaning": "n. 便利；方便；for convenience", "example": "The convenience of online shopping is hard to resist." },
-    { "word": "messy", "phonetic": "/ˈmesi/", "meaning": "adj. 凌乱的；混乱的；a messy draft", "example": "My desk is messy, but my notes are clear." },
-    { "word": "shortcut", "phonetic": "/ˈʃɔːtkʌt/", "meaning": "n. 捷径；take a shortcut", "example": "There is no shortcut to a solid vocabulary." }
+    {
+      "word": "fragmented",
+      "phonetic": "/ˈfræɡmentɪd/",
+      "meaning": "adj. 碎片化的；核心搭配：fragmented social ties, fragmented information",
+      "example": "Many elderly people struggle to adapt to the fragmented reading habits brought by short video platforms."
+    },
+    {
+      "word": "obligation",
+      "phonetic": "/ˌɒblɪˈɡeɪʃn/",
+      "meaning": "n. 义务，责任；核心搭配：have an obligation to do sth., moral obligation",
+      "example": "Part-time tutors have a legal obligation to protect the personal information of the students they teach."
+    },
+    {
+      "word": "navigate",
+      "phonetic": "/ˈnævɪɡeɪt/",
+      "meaning": "v. 妥善处理，顺利渡过（复杂困境）；核心搭配：navigate complex situations, navigate career challenges",
+      "example": "New graduates often need practical guidance to navigate the tricky job market in their first working year."
+    },
+    {
+      "word": "transactional",
+      "phonetic": "/trænˈzækʃənl/",
+      "meaning": "adj. 交易型的，功利导向的；核心搭配：transactional relationship, transactional culture",
+      "example": "Some employees leave companies when they realize the workplace culture is fully transactional, with no space for mutual care."
+    },
+    {
+      "word": "setback",
+      "phonetic": "/ˈsetbæk/",
+      "meaning": "n. 挫折，失利；核心搭配：suffer a setback, overcome a setback",
+      "example": "The student-run startup suffered a serious setback when its core product failed to pass official safety checks."
+    },
+    {
+      "word": "persistent",
+      "phonetic": "/pəˈsɪstənt/",
+      "meaning": "adj. 持续的，持久存在的；核心搭配：persistent anxiety, persistent effort",
+      "example": "Many students feel persistent anxiety before taking the national postgraduate entrance exam."
+    },
+    {
+      "word": "reserve",
+      "phonetic": "/rɪˈzɜːv/",
+      "meaning": "v. 预留，留出；核心搭配：reserve time/energy for sth., reserve seats",
+      "example": "We should reserve the best seats in the campus auditorium for retired professors who come to attend the public lecture."
+    },
+    {
+      "word": "nurture",
+      "phonetic": "/ˈnɜːtʃə(r)/",
+      "meaning": "v. 培育，滋养（关系、技能）；核心搭配：nurture a relationship, nurture personal growth",
+      "example": "It takes consistent small gestures to nurture mutual trust between roommates over a four-year college life."
+    },
+    {
+      "word": "utilitarian",
+      "phonetic": "/ˌjuːtɪlɪˈteəriən/",
+      "meaning": "adj. 功利主义的，实用至上的；核心搭配：utilitarian purpose, utilitarian motivation",
+      "example": "Many students choose summer internships for purely utilitarian reasons, such as adding impressive content to their resumes."
+    },
+    {
+      "word": "turnover",
+      "phonetic": "/ˈtɜːnəʊvə(r)/",
+      "meaning": "n. （人员的）频繁更换，流动率；核心搭配：high staff turnover, turnover of temporary partners",
+      "example": "The high turnover of part-time positions in campus cafes makes it hard to build a friendly, familiar working atmosphere."
+    }
   ],
   "longSentence": {
-    "sentence": "A tool that writes your first paragraph also decides what you notice, and the thinking that matters usually happens while you struggle with the second one.",
+    "sentence": "But they ignore the hidden cost of these purely transactional connections: when facing setbacks like failed exams or unexpected family troubles, there is no trusted person to turn to, and the constant turnover of temporary partners leaves a persistent sense of loneliness that even a tightly packed weekly schedule cannot fully ease.",
     "breakdown": {
-      "subject": "A tool that writes your first paragraph",
-      "verb": "decides",
-      "object": "what you notice",
-      "rest": "that writes your first paragraph（定语从句）"
+      "subject": "they（指代支持搭子社交的学生群体）",
+      "verb": "ignore",
+      "object": "the hidden cost of these purely transactional connections",
+      "rest": "冒号后引出成本的具体表现，由and连接两个并列分句，第二个分句包含修饰loneliness的定语从句"
     },
     "secondClause": {
-      "subject": "the thinking that matters",
-      "verb": "happens",
-      "adverbial": "while you struggle with the second one"
+      "subject": "the constant turnover of temporary partners",
+      "verb": "leaves",
+      "adverbial": "由that引导的定语从句even a tightly packed weekly schedule cannot fully ease，修饰前面的persistent sense of loneliness"
     },
-    "zh": "一个替你写第一段的工具，也在决定你会注意到什么；而真正重要的思考，通常发生在你艰难地写第二段的时候。"
+    "zh": "但他们忽视了这种纯粹功利性社交的隐性成本：当遇到考试失利、家庭突发变故这类挫折时，根本找不到可以信任的人求助，而临时搭子的不断更换会留下持久的孤独感，哪怕每周日程排得满满当当也无法完全消解。"
   },
   "grammar": {
-    "point": "定语从句：that / who + 一句话修饰前面的名词",
-    "explanation": "想说明「哪一个工具」时，就在名词后面加 that + 一小句话，别另起一句。",
-    "example": "The book that changed my mind was a thin one."
+    "point": "not...but...平行结构作表语",
+    "explanation": "用not...but...连接两个表语时，前后两部分的语法形式必须完全一致，这样逻辑才通顺，读起来不会有割裂感。",
+    "example": "For most college students, the most efficient exam preparation method is not to cram all knowledge into one night, but to review key points consistently across the whole semester."
   },
   "detailQuestions": [
     {
-      "question": "According to the writer, what does an AI tool quietly decide for you?",
+      "question": "According to supporters of task-partner social ties, what is the core advantage of such casual connections?",
       "options": [
-        "A. Which sources are reliable.",
-        "B. What deserves your attention.",
-        "C. How long the essay should be.",
-        "D. Whether the draft is original."
+        "A. They help students expand their professional networks effectively",
+        "B. They eliminate the need to handle awkward emotional obligations",
+        "C. They allow students to earn extra income through part-time matches",
+        "D. They reduce students’ risk of being affected by negative emotions"
       ],
       "answer": "B",
-      "explanation": "原文说 choosing what deserves attention… makes that choice for you；A、C、D 都是原文没提的脑补。"
+      "explanation": "原文第一段明确提到搭子社交的支持者认为这类关系免去了向他人倾诉或处理情绪冲突的尴尬义务，与B选项完全对应。A选项是常见脑补陷阱：支持者从未提及拓展职业人脉，只是读者自行对“实用”做出的联想；C选项无中生有，搭子关系与兼职赚钱没有关联；D选项偷换概念，原文是说无需自己处理情绪冲突，并非能降低被负面情绪影响的风险。"
     },
     {
-      "question": "What does the writer recommend doing with AI tools?",
+      "question": "What is the author’s recommended attitude towards task-partner social ties?",
       "options": [
-        "A. Banning them in class.",
-        "B. Using them before reading.",
-        "C. Using them after a first draft.",
-        "D. Letting them write the whole essay."
+        "A. Students should cut off all task-partner relationships to focus entirely on deep friendships",
+        "B. Students should allocate a fixed portion of social energy to building deep non-utilitarian bonds",
+        "C. Students should prioritize task partners over long-term friends when their schedules are tight",
+        "D. Students should only keep task partners who can provide long-term emotional support"
       ],
-      "answer": "C",
-      "explanation": "原文主张 use it late：先自己读材料、写初稿，再让 AI 挑战逻辑；A 与 not to ban 相反，B、D 与原文相反。"
+      "answer": "B",
+      "explanation": "原文最后一句明确建议，不必完全否定搭子关系，但要预留至少20%的社交精力经营1-2段非功利的深度友谊，与B选项对应。A选项与作者“不否定搭子”的有条件立场完全相悖；C选项无中生有，作者从未提出日程紧张时要优先选择搭子；D选项是常见脑补陷阱，搭子的本质是短期功利匹配，作者从未要求搭子提供长期情绪支持，这是混淆了搭子与深度友谊的定义边界。"
     }
   ],
   "translation": {
-    "zh": "它的便利不再是捷径，而变成了一面镜子。",
-    "en": "Its convenience stops being a shortcut and becomes a mirror."
+    "zh": "临时搭子的不断更换会留下持久的孤独感，哪怕每周日程排得满满当当也无法完全消解。",
+    "en": "The constant turnover of temporary partners leaves a persistent sense of loneliness that even a tightly packed weekly schedule cannot fully ease."
   }
 }
