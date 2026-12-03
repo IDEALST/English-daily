@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const OpenAI = require('openai');
 
 const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
@@ -197,6 +198,81 @@ function validatePayload(data) {
   assertString(data.translation.en, 'translation.en');
 }
 
+function extractContent(payload) {
+  const msg = payload && payload.choices && payload.choices[0] && payload.choices[0].message;
+  return msg && msg.content;
+}
+
+/**
+ * 直连 curl 兜底：GitHub runner 上 node-fetch 的 POST 会间歇性被对端重置，
+ * 而同一台机器上 curl 是通的（实测 HTTP 200），所以 SDK 失败时用 curl 再发一次。
+ */
+function requestViaCurl(apiKey, model, messages) {
+  const body = JSON.stringify({
+    model: model,
+    temperature: 0.9,
+    max_tokens: 3000,
+    messages: messages
+  });
+  const out = execFileSync('curl', [
+    '-sS', '--max-time', '150',
+    '-H', 'Authorization: Bearer ' + apiKey,
+    '-H', 'Content-Type: application/json',
+    '--data-binary', body,
+    BASE_URL + '/chat/completions'
+  ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 160000 });
+
+  let json;
+  try {
+    json = JSON.parse(out);
+  } catch (err) {
+    throw new Error('curl 返回不是 JSON：' + String(out).slice(0, 200));
+  }
+  if (json.error) {
+    throw new Error('API error: ' + (json.error.message || JSON.stringify(json.error)));
+  }
+  const content = extractContent(json);
+  if (!content) throw new Error('curl 返回中没有 content');
+  return content;
+}
+
+/** 重试 + curl 兜底：返回模型输出的原始文本。 */
+async function requestWithFallback(client, apiKey, model, messages) {
+  const delays = [0, 5000, 15000, 30000];
+  let lastErr = null;
+
+  for (let attempt = 0; attempt < delays.length; attempt += 1) {
+    if (delays[attempt]) {
+      await new Promise(function (resolve) { setTimeout(resolve, delays[attempt]); });
+    }
+    try {
+      const completion = await client.chat.completions.create({
+        model: model,
+        temperature: 0.9,
+        max_tokens: 3000,
+        messages: messages
+      });
+      const content = extractContent(completion);
+      if (!content) throw new Error('模型没有返回内容');
+      return content;
+    } catch (err) {
+      lastErr = err;
+      const msg = String((err && err.message) || err);
+      const isConnection = /Connection error|ECONNRESET|ECONNREFUSED|ETIMEDOUT|socket hang up|fetch failed|EAI_AGAIN/i.test(msg);
+      console.log('[daily] 第 ' + (attempt + 1) + ' 次 SDK 请求失败：' + msg.slice(0, 120));
+      if (!isConnection) throw err;
+      console.log('[daily] 改用 curl 兜底…');
+      try {
+        return requestViaCurl(apiKey, model, messages);
+      } catch (curlErr) {
+        lastErr = curlErr;
+        console.log('[daily] curl 兜底失败：' + String(curlErr.message).slice(0, 120));
+      }
+    }
+  }
+  throw lastErr || new Error('请求模型失败');
+}
+
 async function generate() {
   const apiKey = process.env.DOUBAO_API_KEY;
   if (!apiKey) {
@@ -220,18 +296,12 @@ async function generate() {
     '再次强调：只输出 JSON 本身，不要任何说明文字，不要 Markdown 代码块。'
   ].join('\n');
 
-  const completion = await client.chat.completions.create({
-    model: model,
-    temperature: 0.9,
-    max_tokens: 3000,
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: userPrompt }
-    ]
-  });
+  const completion = await requestWithFallback(client, apiKey, model, [
+    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'user', content: userPrompt }
+  ]);
 
-  const raw = completion && completion.choices && completion.choices[0]
-    && completion.choices[0].message && completion.choices[0].message.content;
+  const raw = completion;
 
   if (!raw) {
     throw new Error('模型没有返回内容');
@@ -298,6 +368,7 @@ if (require.main === module) {
 module.exports = {
   extractJsonObject: extractJsonObject,
   validatePayload: validatePayload,
+  requestViaCurl: requestViaCurl,
   SYSTEM_PROMPT: SYSTEM_PROMPT,
   DEFAULT_MODEL: DEFAULT_MODEL
 };
