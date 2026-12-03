@@ -2,8 +2,9 @@ name: Daily English Essay
 
 on:
   schedule:
-    # 每天 UTC 16:00（北京时间次日 00:00）自动生成
-    - cron: '0 16 * * *'
+    # 北京时间 00:00 / 01:00 / 02:00 / 03:00 各尝试一次（UTC 16/17/18/19）。
+    # 生成器是幂等的：当天已生成过会自动跳过，所以多点重试不会重复消耗额度。
+    - cron: '0 16,17,18,19 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -32,29 +33,15 @@ jobs:
 
       - name: Check Ark endpoint reachability
         run: |
-          echo "GET /models:"
-          curl -sS --max-time 20 -o /dev/null -w "HTTP %{http_code}\n" \
-            https://ark.cn-beijing.volces.com/api/v3/models || echo "curl GET failed"
-
-      - name: Probe chat completions with curl
-        env:
-          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
-          DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
-        run: |
-          echo "POST /chat/completions:"
-          curl -sS --max-time 40 -o /tmp/probe.json -w "HTTP %{http_code} time=%{time_total}s\n" \
-            -H "Authorization: Bearer $DOUBAO_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d "{\"model\":\"$DOUBAO_MODEL\",\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":8}" \
-            https://ark.cn-beijing.volces.com/api/v3/chat/completions || echo "curl POST failed"
-          echo "--- response body (first 500 chars) ---"
-          head -c 500 /tmp/probe.json 2>/dev/null; echo
+          curl -sS --max-time 20 -o /dev/null -w "GET /models HTTP %{http_code}\n" \
+            https://ark.cn-beijing.volces.com/api/v3/models || echo "curl failed"
 
       - name: Generate daily content
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
           NODE_OPTIONS: --dns-result-order=ipv4first
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: node generate.js
 
       - name: Commit and push if changed

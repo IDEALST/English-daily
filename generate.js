@@ -90,6 +90,17 @@ function readPreviousTopic() {
   }
 }
 
+/** 幂等：当天已经生成过就不再调用模型（除非 FORCE=1，例如手动触发）。 */
+function shouldSkipToday() {
+  if (process.env.FORCE === '1') return false;
+  try {
+    const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+    return !!prev && prev.date === todayInChina();
+  } catch (err) {
+    return false;
+  }
+}
+
 /** 模型常常不听话地加 Markdown 围栏：先清洗，再截取最外层 JSON 对象。 */
 function extractJsonObject(raw) {
   let text = String(raw == null ? '' : raw).trim();
@@ -236,6 +247,10 @@ async function generate() {
 
   validatePayload(data);
 
+  // 给前端一个「这份内容是哪天生成的」，用于提示过期。
+  data.date = todayInChina();
+  data.generatedAt = new Date().toISOString();
+
   // 先写临时文件再原子改名，避免生成到一半时 daily.json 被写坏。
   fs.writeFileSync(TMP_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
   fs.renameSync(TMP_FILE, OUT_FILE);
@@ -246,6 +261,10 @@ async function generate() {
 async function run() {
   const startedAt = Date.now();
   try {
+    if (shouldSkipToday()) {
+      console.log('[daily] 今天已经生成过（' + todayInChina() + '），跳过，不调用模型');
+      process.exit(0);
+    }
     console.log('[daily] 开始生成，时间是 ' + todayInChina() + '（北京时间）');
     const data = await generate();
     console.log('[daily] 主题：' + data.article.topic.zh + ' / ' + data.article.topic.en);

@@ -139,6 +139,7 @@ p{margin:0}
   animation:sway 4.6s ease-in-out infinite;
 }
 .date-chip{font-size:11.5px;letter-spacing:.04em;color:#A78B73}
+.date-chip.stale{color:#B4755B}
 
 /* 四个小动作：点一下直接跳到对应区块 */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
@@ -720,6 +721,10 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     var p = bjParts(ms);
     var week = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][p.w];
     return p.m + '月' + p.d + '日 · ' + week;
+  }
+
+  function bjToday() {
+    return bjKey(Date.now());
   }
 
   var TODAY = bjKey();
@@ -1464,6 +1469,13 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   function renderAll(data) {
     renderArticle(data.article || {});
+
+    var chip = $('#date-chip');
+    if (chip && data.date) {
+      var stale = data.date !== bjToday();
+      chip.textContent = '更新于 ' + data.date + (stale ? ' · 今天还没更新' : '');
+      chip.classList.toggle('stale', stale);
+    }
     renderVocab(Array.isArray(data.vocabulary) ? data.vocabulary : []);
     renderLong(data.longSentence || null);
     renderGrammar(data.grammar || null);
