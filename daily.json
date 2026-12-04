@@ -1,124 +1,124 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否应当拒绝瞄准校园群体的溢价“悦己”消费主义",
-      "en": "Should College Students Reject Premium 'Self-Rewarding' Consumerism Targeting Campus Groups?"
+      "zh": "大学是否应将无学分强制集体团建纳入综测考核",
+      "en": "Should Universities Include Mandatory Credit-Free Team-Building Events in Comprehensive Quality Assessment?"
     },
     "essay": {
-      "en": "Should college students reject premium 'self-rewarding' consumerism marketed specifically to campus groups? A growing number of students argue that splurging on overpriced limited-edition merch, signature milk tea or blind boxes is a legitimate, low-cost way to release academic stress, and should not be dismissed as mindless waste. Proponents of this spending habit would counter that these small purchases are far cheaper than big-ticket luxury items, and deliver immediate mood boosts after weeks of grueling exam revision. Yet this argument overlooks a key blind spot: brands deliberately tailor these products to trigger the fear of missing out among young consumers, framing them as basic social currency on campus. Over time, many students end up spending 30% or more of their monthly disposable income on goods with little long-term practical value, squeezing budgets for textbooks, skill training or low-cost meaningful travel. We do not need to eliminate all small treats, but setting a fixed monthly cap for impulse purchases, free from peer comparison, is the balanced, responsible approach.",
-      "zh": "大学生是否应当拒绝专门瞄准校园群体的溢价“悦己”消费主义？越来越多学生认为，花钱购买溢价限定周边、品牌联名奶茶、盲盒是释放学业压力的合理低成本方式，不该被视作毫无意义的乱花钱。支持这类消费习惯的人会反驳：这些小额支出远低于高价奢侈品，还能在数周高强度备考后快速提振情绪。但这一论证忽略了一个关键盲区：品牌会刻意调整这类产品的设计，唤起年轻消费者的错失焦虑，将它们包装成校园中的基础社交货币。久而久之，很多学生将月度可支配收入的30%甚至更多花在缺乏长期实用价值的商品上，挤压了买书、技能培训、低成本深度旅行的预算。我们不必完全取消所有小奖励，但给冲动消费设置固定的月度上限、不受同伴攀比绑架，才是平衡且负责任的方式。"
+      "en": "Recently, a growing number of Chinese universities have tied mandatory, credit-free group team-building activities—such as audience recruitment for campus galas, outdoor group movie screenings, and unstructured class meetups—to comprehensive quality assessment (CQA) scores, with point deductions for non-participants. Proponents argue these rules are necessary to break social barriers for introverted students, who might otherwise stay isolated in dorm rooms for their entire college career. Critics, they admit, complain about wasted time, but counter that without mandatory attendance, no student would voluntarily join low-stakes group events, and class cohesion would erode entirely. Yet this argument ignores a critical blind spot: most of these required events lack any designed interactive segments, merely requiring attendees to sit through two hours of unengaging content while signing in three times. They exist only to meet student cadre performance metrics, not to build real connection. My conditional stance is clear: mandatory CQA-linked team-building is justified only if events gain majority student approval for their substantive value; hollow, content-free events should never hold students’ grades hostage.",
+      "zh": "近来，越来越多国内高校将无学分的强制集体团建活动——例如为校园晚会招募观众、组织露天集体观影、开展无明确安排的班级聚会——与综测评分挂钩，不参加的学生将被扣除综测分数。支持方认为，这些规定是帮助内向学生打破社交壁垒的必要手段，否则他们整个大学阶段都可能缩在宿舍里自我封闭。他们承认批评者会抱怨这类活动浪费时间，但反驳称，若没有强制出席要求，没有学生会主动参与这类低权重的集体活动，班级凝聚力也会彻底瓦解。但这一论证存在关键盲区：大多数这类强制活动根本没有设计互动环节，只要求参与者坐满两小时观看毫无吸引力的内容，期间还要签到三次。这些活动的存在只是为了完成学生干部的考核指标，根本不是为了建立真实的社交连接。我的有条件立场非常明确：只有当团建活动经过多数学生认可、具备实质价值时，将其与综测挂钩的强制要求才是合理的；空洞无内容的活动绝不该用成绩绑架学生。"
     }
   },
   "vocabulary": [
     {
-      "word": "splurge",
-      "phonetic": "/splɜːdʒ/",
-      "meaning": "v. 挥霍、舍得花钱买；核心搭配splurge on sth.（在某件商品上大手笔消费）",
-      "example": "Many office workers splurge on high-quality handcrafted coffee to reward themselves after a tiring workweek."
-    },
-    {
-      "word": "legitimate",
-      "phonetic": "/lɪˈdʒɪtɪmət/",
-      "meaning": "adj. 合理的、正当的；核心搭配legitimate right/concern/way（正当的权利/关切/方式）",
-      "example": "Residents have a legitimate concern about the constant noise from the nearby construction site."
-    },
-    {
-      "word": "dismiss",
-      "phonetic": "/dɪsˈmɪs/",
-      "meaning": "v. 不予考虑、否定；核心搭配dismiss sth. as sth.（将某事草率归类为某类事物）",
-      "example": "We should not dismiss creative ideas just because they sound unrealistic at first glance."
-    },
-    {
       "word": "proponent",
       "phonetic": "/prəˈpəʊnənt/",
-      "meaning": "n. 支持者、拥护者；核心搭配proponent of sth.（某主张的支持者）",
-      "example": "Proponents of flexible work schedules argue it can greatly improve employees’ overall life satisfaction."
+      "meaning": "n. 支持者，拥护者；核心搭配：proponent of sth 某事的支持者",
+      "example": "Many proponents of digital learning argue that flexible course schedules cut student daily travel costs."
     },
     {
-      "word": "grueling",
-      "phonetic": "/ˈɡruːəlɪŋ/",
-      "meaning": "adj. 使人精疲力尽的、高强度的；核心搭配grueling schedule/task（高强度的日程/任务）",
-      "example": "The amateur runner finished the grueling 42-kilometer marathon under the scorching midday sun."
+      "word": "mandatory",
+      "phonetic": "/ˈmændətəri/",
+      "meaning": "adj. 强制的，法定要求的；核心搭配：mandatory requirement 强制要求",
+      "example": "The campus library has made mask-wearing a mandatory requirement for all visitors during peak flu seasons."
     },
     {
-      "word": "tailor",
-      "phonetic": "/ˈteɪlə(r)/",
-      "meaning": "v. 定制、调整以适配需求；核心搭配tailor sth. to sb./sth.（为某对象调整某事物）",
-      "example": "The language learning app tailors practice tasks to each user’s current proficiency level."
+      "word": "deduction",
+      "phonetic": "/dɪˈdʌkʃn/",
+      "meaning": "n. 扣除，扣减额；核心搭配：point deduction 分数扣减",
+      "example": "The course syllabus states there will be a 5% point deduction for every day an assignment is submitted late."
     },
     {
-      "word": "disposable",
-      "phonetic": "/dɪˈspəʊzəbl/",
-      "meaning": "adj. 可自由支配的；核心搭配disposable income（可支配收入）",
-      "example": "Most middle school students have very little disposable income for non-essential purchases."
+      "word": "erode",
+      "phonetic": "/ɪˈrəʊd/",
+      "meaning": "v. 逐渐削弱，逐步损耗；核心搭配：erode trust/cohesion 削弱信任/凝聚力",
+      "example": "Constantly missed group meeting deadlines can erode the trust teammates have in each other."
     },
     {
-      "word": "squeeze",
-      "phonetic": "/skwiːz/",
-      "meaning": "v. 压缩、挤压；核心搭配squeeze budget（压缩预算）",
-      "example": "Rising rent costs often squeeze the monthly budget of young renters in big cities."
+      "word": "cohesion",
+      "phonetic": "/kəʊˈhiːʒn/",
+      "meaning": "n. 凝聚力，内聚力；核心搭配：build group cohesion 建立群体凝聚力",
+      "example": "Weekly casual game nights help build cohesion among first-year students living in the same dorm."
     },
     {
-      "word": "impulse",
-      "phonetic": "/ˈɪmpʌls/",
-      "meaning": "n. 冲动；核心搭配impulse purchase（冲动消费）",
-      "example": "It is easy to make an impulse purchase when scrolling through late-night live-stream shopping channels."
+      "word": "blind spot",
+      "phonetic": "/blaɪnd spɒt/",
+      "meaning": "n. 认知盲区，视角盲点；核心搭配：have a blind spot 存在认知盲区",
+      "example": "Many new campus online sellers have a blind spot for hidden platform service fees."
     },
     {
-      "word": "balanced",
-      "phonetic": "/ˈbælənst/",
-      "meaning": "adj. 平衡的、公允的；核心搭配balanced approach（平衡的处理方式）",
-      "example": "A balanced diet combining whole grains, vegetables and lean protein is key to long-term health."
+      "word": "unengaging",
+      "phonetic": "/ˌʌnɪnˈɡeɪdʒɪŋ/",
+      "meaning": "adj. 无吸引力的，无法引起兴趣的；核心搭配：unengaging content 枯燥无吸引力的内容",
+      "example": "The professor replaced the unengaging textbook chapters with short, real-world industry case studies."
+    },
+    {
+      "word": "metric",
+      "phonetic": "/ˈmetrɪk/",
+      "meaning": "n. 考核指标，度量标准；核心搭配：performance metric 绩效指标",
+      "example": "Customer satisfaction rate is the most important performance metric for campus café managers."
+    },
+    {
+      "word": "substantive",
+      "phonetic": "/səbˈstæntɪv/",
+      "meaning": "adj. 实质的，有实际内容的；核心搭配：substantive value 实质价值",
+      "example": "The campus volunteer program offers substantive skills training that helps students land entry-level jobs."
+    },
+    {
+      "word": "hostage",
+      "phonetic": "/ˈhɒstɪdʒ/",
+      "meaning": "n. 人质，受胁迫者；核心搭配：hold sb hostage 胁迫某人，绑架某人的选择自由",
+      "example": "Small student-run businesses should not let rigid supply contracts hold them hostage to rising material costs."
     }
   ],
   "longSentence": {
-    "sentence": "Yet this argument overlooks a key blind spot: brands deliberately tailor these products to trigger the fear of missing out among young consumers, framing them as basic social currency on campus.",
+    "sentence": "Critics, they admit, complain about wasted time, but counter that without mandatory attendance, no student would voluntarily join low-stakes group events, and class cohesion would erode entirely.",
     "breakdown": {
-      "subject": "this argument",
-      "verb": "overlooks",
-      "object": "a key blind spot",
-      "rest": "Introduced by the contrasting adverb 'Yet', the clause sets up a critical counterpoint to the pro-consumerism view in the prior paragraph"
+      "subject": "They (proponents of mandatory CQA-linked team-building)",
+      "verb": "admit and counter",
+      "object": "1. Critics' complaint that mandatory events waste students' time; 2. The counterargument that mandatory attendance is needed to sustain class connection",
+      "rest": "The sentence uses fronted object structure to highlight two-way engagement with opposing views, avoiding the rigid structure of 'admit that... and counter that...'"
     },
     "secondClause": {
-      "subject": "brands",
-      "verb": "tailor",
-      "adverbial": "deliberately, with the intended effect of triggering the fear of missing out among young consumers, paired with the concurrent action of framing these goods as basic social currency on campus"
+      "subject": "class cohesion",
+      "verb": "would erode",
+      "adverbial": "entirely, under the scenario where mandatory attendance rules are removed"
     },
-    "zh": "但这一论证忽略了一个关键盲区：品牌会刻意调整这类产品的设计，唤起年轻消费者的错失焦虑，将它们包装成校园中的基础社交货币。"
+    "zh": "支持方承认批评者会抱怨这类活动浪费时间，但他们反驳称，若没有强制出席要求，没有学生会主动参与这类低权重的集体活动，班级凝聚力也会彻底瓦解。"
   },
   "grammar": {
-    "point": "现在分词作伴随状语",
-    "explanation": "当主句的主语在执行主要动作的同时，还同步进行另一个次要动作时，就可以用doing开头的现在分词短语承载这个次要动作，不用拆分独立分句，让行文更紧凑。",
-    "example": "Independent bookstore owners often curate niche reading lists, drawing in customers who are tired of mainstream bestseller recommendations."
+    "point": "without引导的含蓄虚拟条件",
+    "explanation": "不用写完整的if引导的虚拟条件句，直接用without加名词的结构，就能表达“要是没有某个事物，会产生什么虚拟后果”的意思，主句的动词保持和虚拟语气匹配的形式就行。",
+    "example": "Without sufficient prior interview practice, a new graduate would likely fumble through answers to common job questions."
   },
   "detailQuestions": [
     {
-      "question": "What do proponents of small premium 'self-rewarding' purchases believe?",
+      "question": "根据文章第一段，高校将无学分强制团建与综测挂钩的规则会产生什么直接影响？",
       "options": [
-        "A. These purchases cost roughly the same as big-ticket luxury items",
-        "B. These purchases can quickly improve mood after high-intensity study periods",
-        "C. These purchases are the only effective way to reduce academic pressure",
-        "D. These purchases are necessary to maintain normal social status on campus"
+        "A. 参与活动的学生可获得对应的课程学分",
+        "B. 不参与活动的学生综测分数会被扣除",
+        "C. 学生干部需要在活动现场签到三次",
+        "D. 所有内向学生被迫在宿舍自我封闭"
       ],
       "answer": "B",
-      "explanation": "正确选项B对应原文第一段中支持小额溢价消费的人提到的“在数周高强度备考后快速提振情绪”的表述。选项A错误，原文明确说明这类小额消费的成本远低于高价奢侈品，并非成本相当；选项C错误，原文仅指出这类消费是合理的解压方式，并未提及它是“唯一有效”的解压手段，属于过度脑补的绝对化表述；选项D错误，“需要靠这类消费维持社交地位”是商家的营销话术，并非支持者的核心观点，属于偷换论证主体。"
+      "explanation": "B是正确答案，对应原文第一段“with point deductions for non-participants”的表述。A错误，原文明确说明这些活动是无学分的，属于常见脑补陷阱——容易把综测分数和课程学分混淆；C错误，签到三次是后文提到的活动细节，不是第一段描述的规则直接后果，属于定位错位；D错误，这是支持方提到的无规则时可能出现的场景，不是现有规则带来的结果，属于偷换逻辑。"
     },
     {
-      "question": "What key blind spot in the pro-consumerism argument is pointed out in the text?",
+      "question": "根据作者的观点，当前大多数高校强制团建活动的核心问题是什么？",
       "options": [
-        "A. Such premium purchases take up a large portion of students’ monthly disposable income",
-        "B. Most students fail to set a clear budget for daily small rewards",
-        "C. The premium products sold on campus are usually of extremely poor quality",
-        "D. The fear of missing out leads every student to make impulsive purchases"
+        "A. 活动设计了过多密集互动，让内向学生感到不适",
+        "B. 活动时间安排与学生的专业核心课时间冲突",
+        "C. 活动本质是为完成学生干部的考核指标，缺乏真实社交连接价值",
+        "D. 活动要求学生缴纳高额参与费用才能获得综测加分"
       ],
-      "answer": "A",
-      "explanation": "正确选项A对应原文第二段提到的“很多学生将月度可支配收入的30%甚至更多花在缺乏长期实用价值的商品上，挤压其他成长类预算”的核心表述。选项B错误，“设置月度预算上限”是作者最后提出的平衡建议，并非之前指出的论证盲区；选项C错误，原文仅说明这类商品长期实用价值偏低，并未提及它们“质量极差”，属于脱离原文的主观推断；选项D错误，原文提到品牌会利用错失焦虑营销，但“所有学生都因错失焦虑冲动消费”的表述过于绝对，不符合原文的限定范围。"
+      "answer": "C",
+      "explanation": "C是正确答案，对应原文第三段“They exist only to meet student cadre performance metrics, not to build real connection”的表述。A错误，原文明确指出这些活动缺乏互动环节，属于反向脑补；B错误，全文从未提及专业课时间冲突的问题，属于无中生有的主观联想；D错误，全文没有提到参与费用的相关内容，属于脱离文本的自行脑补。"
     }
   ],
   "translation": {
-    "zh": "我们不必完全取消所有小奖励，但给冲动消费设置固定的月度上限、不受同伴攀比绑架，才是平衡且负责任的方式。",
-    "en": "We do not need to eliminate all small treats, but setting a fixed monthly cap for impulse purchases, free from peer comparison, is the balanced, responsible approach."
+    "zh": "支持方认为，这些规定是帮助内向学生打破社交壁垒的必要手段，否则他们整个大学阶段都可能缩在宿舍里自我封闭。",
+    "en": "Proponents argue these rules are necessary to break social barriers for introverted students, who might otherwise stay isolated in dorm rooms for their entire college career."
   },
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T10:54:01.787Z"
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T05:11:01.291Z"
 }
