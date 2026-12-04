@@ -2,10 +2,14 @@ name: Daily English Essay
 
 on:
   schedule:
-    # 北京时间 00:00 / 01:00 / 02:00 / 03:00 各尝试一次（UTC 16/17/18/19）。
-    # 生成器是幂等的：当天已生成过会自动跳过，所以多点重试不会重复消耗额度。
-    - cron: '0 16,17,18,19 * * *'
-  workflow_dispatch: {}
+    # 北京时间 00:37 触发（UTC 16:37），避开整点高负载。
+    - cron: '37 16 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制重新生成（即使今天已经生成过）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,7 +45,8 @@ jobs:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
           NODE_OPTIONS: --dns-result-order=ipv4first
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          # 只有手动触发且勾选 force 时才强制重跑；定时任务永远幂等。
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
         run: node generate.js
 
       - name: Commit and push if changed
