@@ -1,0 +1,70 @@
+# English-daily · 英语微习惯
+
+每天自动生成一份四级偏上难度的英文精读（范文 + 词汇 + 长难句 + 语法 + 细节题 + 翻译），
+以纯静态网页呈现，本地记录连续打卡与错题本。
+
+## 它是怎么跑起来的
+
+```mermaid
+flowchart LR
+  A["cron 16:37 UTC<br/>北京 00:37"] --> B["generate.js"]
+  B --> C["火山方舟 豆包 API"]
+  C --> D{"清洗 + 校验"}
+  D -->|不通过| E["Actions 标红<br/>退出码 1"]
+  D -->|通过| F["daily.json"]
+  F --> G["自动 commit 回 main"]
+  G --> H["GitHub Pages"]
+  H --> I["index.html"]
+  I --> J["localStorage<br/>streak / wrongbook"]
+```
+
+一句话：**一个定时脚本把 AI 生成的 JSON 写进仓库，一个单页应用把它渲染出来。**
+
+## 文件地图
+
+| 文件 | 作用 | 改它的风险 |
+|---|---|---|
+| `index.html` | 全部前端。560 行样式 + 880 行逻辑，全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
+| `generate.js` | 调模型、清洗输出、校验结构、原子写文件 | 改 schema 必须同步 `validatePayload` |
+| `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
+| `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
+| `retro/` | 复盘系统，见下 | — |
+
+## 三条不变量
+
+这三条是这个项目唯一的"强耦合"，改动前必须同时改三处，否则线上白屏。
+
+1. **`daily.json` 的字段 = `index.html` 读的字段 = `validatePayload` 校验的字段。**
+2. **`index.html` 保持单文件、零依赖、零构建。** 这是刻意设计：没有打包步骤，
+   推上去就是线上，改完刷新就生效。不要为了"结构清晰"拆成模块。
+3. **所有日期一律走北京时间。** Actions runner 是 UTC。凡是用到"今天"的地方，
+   后端用 `todayInChina()`，前端用 `bjKey()`，禁止直接 `new Date().toISOString()`。
+
+## 本地跑
+
+```bash
+npm ci
+# .env 里放 DOUBAO_API_KEY（已在 .gitignore 中，不会外泄）
+DOUBAO_API_KEY=xxx FORCE=1 npm run generate
+```
+
+`FORCE=1` 会跳过"今天已生成"的幂等检查。不带它的定时任务永远幂等。
+
+## 复盘与沉淀
+
+这个项目有两套互补的记录，**别混用**：
+
+| 文件 | 回答的问题 | 什么时候看 |
+|---|---|---|
+| `retro/LESSONS.md` | 下次怎么不再踩？ | **改代码前**，尤其动 CI / 网络 / 时间 |
+| `retro/weeks/` | 这周哪一次修得最冤？ | 每周日，5 分钟 |
+| `docs/LEARNING.md` | 我到底会了什么？有没有证据？ | 想不起来某处为什么这么写时；面试前 |
+| `docs/INTERVIEW.md` | 怎么把经历讲成故事？ | 面试前 |
+
+`retro/EXAMPLE-WEEK.md` 是一份手写的样板，说明「一份能用的复盘」长什么样。
+`retro/weeks/` 由机器独占，每次运行覆盖同名周 —— 手写的东西不要放进去。
+
+前两个是**失败驱动**：从踩过的坑倒推规则，只增不改。
+后两个是**能力驱动**：从代码证据正推掌握程度，诚实标注边界。
+
+设计原则：**机器负责提议，人只做一步合并。** 复盘不是为了留档，是为了让下一个坑更早被发现。
