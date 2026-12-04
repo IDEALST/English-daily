@@ -1,0 +1,62 @@
+name: Weekly Retro
+
+on:
+  schedule:
+    # 每周日 23:17 北京时间（周日 15:17 UTC）。非整点，避开 Actions 的调度高峰。
+    - cron: '17 15 * * 0'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: '回溯天数（默认 7）'
+        type: string
+        default: '7'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: weekly-retro
+  cancel-in-progress: false
+
+jobs:
+  retro:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # 必须完整历史，否则 git log 拿不到区间内的提交
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate weekly retro
+        env:
+          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
+          DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RETRO_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.days || '7' }}
+          NODE_OPTIONS: --dns-result-order=ipv4first
+        run: node retro/run.js
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add retro
+          if git diff --cached --quiet; then
+            echo "本周无新增复盘内容，跳过提交"
+          else
+            git commit -m "docs: weekly retro $(date -u +%G-W%V)"
+            git push
+          fi
