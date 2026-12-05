@@ -1,124 +1,124 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否应被强制将1小时日均刷短视频时间替换为社区志愿时长",
-      "en": "Should College Students Be Required to Replace 1 Hour of Daily Short-Form Video Binge-Watching With Community Volunteer Service Hours?"
+      "zh": "高校是否应禁止学生在必修课程论文中使用AI写作工具",
+      "en": "Should Colleges Prohibit Students From Using AI Writing Tools for Mandatory Course Papers?"
     },
     "essay": {
-      "en": "Recent campus surveys show Chinese college students spend an average of 2.1 hours daily scrolling short-form videos. A growing number of education advocates argue that universities should mandate students replace 1 hour of this viewing time with community volunteer hours to meet graduation requirements. Supporters of this policy hold that mindless video binging erodes sustained attention and isolates students from real-world social ties, while volunteer work builds practical soft skills and fosters a sense of social responsibility. Critics point out a fatal blind spot in this logic: they categorize all short-form video use as unproductive. Many students leverage these platforms to learn freelance editing skills, source part-time internship openings, or run student-led public welfare accounts. A one-size-fits-all replacement rule would cut off these low-cost, flexible pathways to self-exploration. A reasonable approach is not to ban casual video watching, but to design volunteer roles aligned with students’ platform-related skills, rather than forcing rigid, one-size-fits-all time swaps that overlook individual needs.",
-      "zh": "近期校园调研显示，中国大学生日均刷短视频的时长达到2.1小时。越来越多教育界倡导者提出，大学应强制学生将1小时的刷视频时间替换为社区志愿时长，作为毕业要求的一部分。这一政策的支持者认为，无目的的刷视频行为会消磨人的持续专注力，让学生脱离现实社交联结，而志愿工作能锻炼实用软技能，培育社会责任感。批评者则指出这一逻辑的致命盲区：他们将所有短视频使用都归为无意义行为。实际上很多学生借助这些平台学习自由职业剪辑技能、收集兼职实习信息，甚至运营学生主导的公益账号。一刀切的替换规则会切断这些低成本、灵活的自我探索路径。更合理的方式不是禁止休闲刷视频，而是设计匹配学生平台相关技能的志愿岗位，而非推行僵化、一刀切的、忽视个体需求的时间交换规则。"
+      "en": "Should colleges ban AI writing tools from mandatory course papers? A growing number of overstretched academic administrators propose a full ban, arguing that such tools erode students’ core critical thinking skills, allowing them to skip the painstaking process of building arguments from scratch and thus fail to grasp key course concepts, even as they submit polished, high-scoring drafts. Opponents will argue that AI is no different from calculators or spell-checkers: it is a productivity aid that prepares students for digital workplaces, and a ban would unfairly block access to useful learning support. But this analogy has a critical blind spot: calculators only speed up arithmetic, never replacing the core logical steps of solving a proof, while AI can generate a complete, coherent argument chain that requires no active thinking from the user. A total ban is therefore unnecessary; instead, schools can require full disclosure of AI usage, paired with short in-class oral checks to confirm students’ real mastery of their paper content.",
+      "zh": "高校是否应禁止学生在必修课程论文中使用AI写作工具？越来越多超负荷的教学管理者提出全面禁令，认为这类工具会削弱学生的核心批判性思维能力，让他们跳过从零开始搭建论证的费力过程，即便提交了文笔优美、得分很高的草稿，也无法真正掌握核心课程概念。反对者会提出，AI和计算器、拼写检查工具没有区别：它是一种能帮学生适应数字职场的效率辅助工具，禁令还会不公平地阻碍学生获取有用的学习支持。但这类类比存在一个关键盲区：计算器只会加快算术运算速度，永远不会替代证明题求解的核心逻辑步骤，而AI却可以生成一套完整连贯的论证链，整个过程完全不需要使用者主动思考。因此全面禁令并无必要，相反，学校可以要求学生完整披露AI工具的使用情况，配套简短的课堂口头核查，确认学生对论文内容的真实掌握程度。"
     }
   },
   "vocabulary": [
     {
-      "word": "mandate",
-      "phonetic": "/ˈmændeɪt/",
-      "meaning": "v. 强制要求；核心搭配 mandate sb to do sth 要求某人完成规定事项",
-      "example": "The campus student union mandates all club event organizers to submit a detailed safety plan 3 days before the activity starts."
+      "word": "overstretched",
+      "phonetic": "/ˌəʊvəˈstretʃt/",
+      "meaning": "adj. 资源不足的，超负荷运转的；核心搭配：overstretched campus services, overstretched administrative staff",
+      "example": "Most overstretched campus cafeterias cut their late-night service window by 30 minutes last semester due to staffing shortages."
     },
     {
       "word": "erode",
       "phonetic": "/ɪˈrəʊd/",
-      "meaning": "v. 逐渐削弱、侵蚀；核心搭配 erode one’s attention/confidence 削弱注意力/信心",
-      "example": "Constant pop-up notifications on study apps can gradually erode the deep focus needed for complex problem-solving."
+      "meaning": "v. 逐步削弱，侵蚀；核心搭配：erode core skills, erode public trust",
+      "example": "Long-term reliance on navigation apps gradually erodes people’s ability to build mental maps of unfamiliar areas."
     },
     {
-      "word": "sustained",
-      "phonetic": "/səˈsteɪnd/",
-      "meaning": "adj. 持续的、长期保持的；核心搭配 sustained attention/effort 持续专注力/长期投入",
-      "example": "Sustained 20-minute daily reading practice is enough to build a solid vocabulary base for the CET-4 exam."
+      "word": "painstaking",
+      "phonetic": "/ˈpeɪnzˌteɪkɪŋ/",
+      "meaning": "adj. 需细心付出的，费力的；核心搭配：painstaking research, painstaking revision process",
+      "example": "The senior design team spent six months doing painstaking tests to make their wearable device comfortable for daily use."
     },
     {
-      "word": "foster",
-      "phonetic": "/ˈfɒstə(r)/",
-      "meaning": "v. 培育、促进；核心搭配 foster a sense of belonging/responsibility 培育归属感/责任感",
-      "example": "Regular themed class meetings can foster mutual understanding between introverted students and their roommates."
+      "word": "productivity",
+      "phonetic": "/ˌprɒdʌkˈtɪvəti/",
+      "meaning": "n. 生产效率，生产力；核心搭配：boost work productivity, digital productivity tools",
+      "example": "Setting a fixed 25-minute focus interval can significantly improve students’ learning productivity during self-study sessions."
+    },
+    {
+      "word": "analogy",
+      "phonetic": "/əˈnælədʒi/",
+      "meaning": "n. 类比，类推；核心搭配：draw an analogy, identify a blind spot in an analogy",
+      "example": "The tour guide used an analogy of a giant beehive to explain the structure of the ancient cliff dwellings."
     },
     {
       "word": "blind spot",
-      "phonetic": "/ˈblaɪnd spɒt/",
-      "meaning": "n. 认知盲区、思维盲点；核心搭配 a blind spot in sb’s logic 某人逻辑中的漏洞",
-      "example": "Many job applicants have a blind spot in overvaluing resume length instead of practical project experience."
+      "phonetic": "/blaɪnd spɒt/",
+      "meaning": "n. 认知盲区，盲点；核心搭配：point out a blind spot, critical blind spot",
+      "example": "Many new part-time workers have a blind spot for the hidden tax deductions on their monthly salary statements."
     },
     {
-      "word": "leverage",
-      "phonetic": "/ˈliːvərɪdʒ/",
-      "meaning": "v. 充分利用（资源、平台）；核心搭配 leverage available platforms 利用现有平台",
-      "example": "College canteens can leverage local food delivery platforms to reach students who prefer eating in dorm rooms."
+      "word": "coherent",
+      "phonetic": "/kəʊˈhɪərənt/",
+      "meaning": "adj. 逻辑连贯的，条理清晰的；核心搭配：coherent argument, coherent explanation",
+      "example": "Most first-year college students struggle to draft a coherent essay outline before starting to write."
     },
     {
-      "word": "source",
-      "phonetic": "/sɔːs/",
-      "meaning": "v. 搜集、寻找（信息、机会）；核心搭配 source information/opportunities 搜集信息/寻找机会",
-      "example": "Students can source free academic lecture resources from the official websites of top domestic universities."
+      "word": "disclosure",
+      "phonetic": "/dɪsˈkləʊʒə(r)/",
+      "meaning": "n. 披露，公开；核心搭配：full usage disclosure, mandatory disclosure rule",
+      "example": "All social media influencers are required to make clear disclosure of paid sponsorships to their followers."
     },
     {
-      "word": "one-size-fits-all",
-      "phonetic": "/ˌwʌn saɪz fɪts ˈɔːl/",
-      "meaning": "adj. 一刀切的、通用的；核心搭配 a one-size-fits-all rule/policy 一刀切的规则/政策",
-      "example": "Teachers should avoid using a one-size-fits-all grading standard for creative writing assignments."
+      "word": "mastery",
+      "phonetic": "/ˈmɑːstəri/",
+      "meaning": "n. 熟练掌握，精通；核心搭配：demonstrate real mastery, mastery of core skills",
+      "example": "Language learners can only gain solid mastery of vocabulary by using new words in real conversation scenarios."
     },
     {
-      "word": "pathway",
-      "phonetic": "/ˈpɑːθweɪ/",
-      "meaning": "n. 路径、途径；核心搭配 a pathway to self-growth 自我成长的路径",
-      "example": "Joining the campus debate team is a reliable pathway to improve public speaking and logical thinking skills."
-    },
-    {
-      "word": "aligned with",
-      "phonetic": "/əˈlaɪnd wɪð/",
-      "meaning": "phr. 与……匹配、与……一致；核心搭配 be aligned with sb’s interests 与某人的兴趣匹配",
-      "example": "The summer internship positions offered by the career center are mostly aligned with the skill requirements of local manufacturing firms."
+      "word": "pair with",
+      "phonetic": "/peə wɪð/",
+      "meaning": "短语 v. 与…配套使用，搭配；核心搭配：pair assessment with feedback, pair practice with guidance",
+      "example": "Effective language courses pair weekly listening exercises with short, repeated speaking tasks for beginners."
     }
   ],
   "longSentence": {
-    "sentence": "A reasonable approach is not to ban casual video watching, but to design volunteer roles aligned with students’ platform-related skills, rather than forcing rigid, one-size-fits-all time swaps that overlook individual needs.",
+    "sentence": "But this analogy has a critical blind spot: calculators only speed up arithmetic, never replacing the core logical steps of solving a proof, while AI can generate a complete, coherent argument chain that requires no active thinking from the user.",
     "breakdown": {
-      "subject": "A reasonable approach",
-      "verb": "is",
-      "object": "the parallel infinitive structure (not to ban casual video watching, but to design volunteer roles aligned with students’ platform-related skills)",
-      "rest": "rather than forcing rigid, one-size-fits-all time swaps"
+      "subject": "this analogy",
+      "verb": "has",
+      "object": "a critical blind spot",
+      "rest": "冒号后引出解释内容，具体说明该类比存在的核心盲区细节"
     },
     "secondClause": {
-      "subject": "rigid, one-size-fits-all time swaps",
-      "verb": "overlook",
-      "adverbial": "the relative clause “that overlook individual needs” modifies the time swaps, pointing out the negative consequence of rigid, inflexible policy design"
+      "subject": "AI",
+      "verb": "can generate",
+      "adverbial": "that引导的定语从句修饰argument chain，补充说明这类AI生成内容的特点是无需使用者主动思考"
     },
-    "zh": "更合理的做法不是禁止休闲刷视频，而是设计匹配学生平台相关技能的志愿岗位，而非推行僵化、一刀切的、忽视个体需求的时间交换规则。"
+    "zh": "但这类类比存在一个关键盲区：计算器只会加快算术运算速度，永远不会替代证明题求解的核心逻辑步骤，而AI却可以生成一套完整连贯的论证链，整个过程完全不需要使用者主动思考。"
   },
   "grammar": {
-    "point": "not...but... 连接平行不定式结构的用法",
-    "explanation": "这个结构用来清晰表达“不是要做某事，而是要做另一件事”，前后两个to do形式要保持一致，写议论文时用它比直白罗列观点更简洁有力量。",
-    "example": "To improve college-level writing skills, the key is not to memorize fancy advanced vocabulary, but to practice expressing clear logical ideas in plain language."
+    "point": "现在分词作伴随状语",
+    "explanation": "当句子主语已经有一个核心谓语动作时，可以用doing形式的现在分词放在句尾，补充说明这个动作带来的顺带结果或同时发生的行为，不需要额外搭建新的主谓结构，能让句子表达更简洁流畅。",
+    "example": "Many students scroll through short video clips during class breaks, squeezing in quick entertainment between heavy study loads."
   },
   "detailQuestions": [
     {
-      "question": "According to the campus survey cited in the essay, what is the average daily time Chinese college students spend scrolling short-form videos?",
+      "question": "What is the core reason academic administrators give to support a full ban on AI writing tools for mandatory course papers?",
       "options": [
-        "A. 1 hour",
-        "B. 2.1 hours",
-        "C. 40 minutes",
-        "D. 3.5 hours"
+        "A. AI tools are too costly for low-income students to afford",
+        "B. AI allows students to skip argument-building processes and fail to master core course concepts",
+        "C. AI tools frequently generate factually incorrect academic content",
+        "D. AI makes it easier for students to plagiarize content from published books"
       ],
       "answer": "B",
-      "explanation": "正确选项B对应原文开篇引用的调研实测数据。常见脑补陷阱：选项A是政策提出需要替换的时长，并非学生实际刷视频的平均时长，容易把政策目标值和调研实测值混淆；选项C、D的数值在原文中完全没有提及，属于无中生有的干扰项。"
+      "explanation": "B选项对应原文中教学管理者提出的核心担忧：AI会让学生跳过从零搭建论证的费力过程，即便提交了优秀文稿也无法真正掌握课程核心概念。A选项错误，原文从未提及AI工具的获取成本，属于常见脑补陷阱；C选项错误，原文批判的是AI替代主动思考的问题，未提到AI会生成事实错误内容；D选项错误，原文指出的AI问题是替代思考训练，而非帮助学生抄袭已出版书籍，属于过度延伸。"
     },
     {
-      "question": "What is the core blind spot of the proposed mandatory replacement policy, as pointed out by critics in the essay?",
+      "question": "What is the author’s proposed alternative to a total ban on AI writing tools?",
       "options": [
-        "A. It completely ignores that some short-form video use brings practical growth value to students",
-        "B. It fails to provide enough volunteer positions to meet the demand of all students",
-        "C. It sets a much higher volunteer time requirement than most peer universities",
-        "D. It forces students to give up all forms of campus entertainment"
+        "A. A campus-wide full ban on all AI writing tools regardless of usage scenario",
+        "B. Unrestricted access to AI tools with no requirement for user disclosure",
+        "C. Requiring full disclosure of AI usage paired with short in-class oral checks",
+        "D. Replacing all written course papers with closed-book in-class exams"
       ],
-      "answer": "A",
-      "explanation": "正确选项A对应原文第三段的核心反驳：政策制定者将所有短视频使用归为无意义行为，没有意识到学生可以借助平台学技能、找实习、运营公益账号。常见脑补陷阱：选项B提到的志愿岗位不足、选项C提到的要求比其他学校高，都是学生对政策落地难题的日常脑补，原文完全没有相关表述；选项D的错误在于原文提到的是替换1小时刷视频时间，并非要求学生放弃所有娱乐，属于对政策影响的过度夸大。"
+      "answer": "C",
+      "explanation": "C选项对应原文最后提出的折中方案：要求学生完整披露AI使用情况，搭配简短的课堂口头核查确认学生对内容的真实掌握。A选项是作者明确反对的全禁方案，错误；B选项是无限制使用，作者从未提及，属于脑补；D选项是把论文换成闭卷考试，原文无相关表述，属于自行延伸的错误选项。"
     }
   ],
   "translation": {
-    "zh": "很多学生借助这些平台学习自由职业剪辑技能、搜集兼职实习信息，甚至运营学生主导的公益账号。",
-    "en": "Many students leverage these platforms to learn freelance editing skills, source part-time internship openings, or run student-led public welfare accounts."
+    "zh": "全面禁令其实没有必要，相反，学校可以要求学生完整披露AI工具的使用情况，配套简短的课堂口头核查，确认学生对论文内容的真实掌握程度。",
+    "en": "A total ban is therefore unnecessary; instead, schools can require full disclosure of AI usage, paired with short in-class oral checks to confirm students’ real mastery of their paper content."
   },
-  "date": "2026-12-05",
-  "generatedAt": "2026-12-04T16:52:45.235Z"
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-05T16:52:20.685Z"
 }
