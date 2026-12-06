@@ -1,124 +1,124 @@
 {
   "article": {
     "topic": {
-      "zh": "高校是否应禁止学生在必修课程论文中使用AI写作工具",
-      "en": "Should Colleges Prohibit Students From Using AI Writing Tools for Mandatory Course Papers?"
+      "zh": "大学生是否应该为专注核心发展，拒绝仅为攒综测分参与的低价值凑数活动",
+      "en": "Should College Students Turn Down Low-Value Activities That Only Offer Comprehensive Evaluation (CE) Credits"
     },
     "essay": {
-      "en": "Should colleges ban AI writing tools from mandatory course papers? A growing number of overstretched academic administrators propose a full ban, arguing that such tools erode students’ core critical thinking skills, allowing them to skip the painstaking process of building arguments from scratch and thus fail to grasp key course concepts, even as they submit polished, high-scoring drafts. Opponents will argue that AI is no different from calculators or spell-checkers: it is a productivity aid that prepares students for digital workplaces, and a ban would unfairly block access to useful learning support. But this analogy has a critical blind spot: calculators only speed up arithmetic, never replacing the core logical steps of solving a proof, while AI can generate a complete, coherent argument chain that requires no active thinking from the user. A total ban is therefore unnecessary; instead, schools can require full disclosure of AI usage, paired with short in-class oral checks to confirm students’ real mastery of their paper content.",
-      "zh": "高校是否应禁止学生在必修课程论文中使用AI写作工具？越来越多超负荷的教学管理者提出全面禁令，认为这类工具会削弱学生的核心批判性思维能力，让他们跳过从零开始搭建论证的费力过程，即便提交了文笔优美、得分很高的草稿，也无法真正掌握核心课程概念。反对者会提出，AI和计算器、拼写检查工具没有区别：它是一种能帮学生适应数字职场的效率辅助工具，禁令还会不公平地阻碍学生获取有用的学习支持。但这类类比存在一个关键盲区：计算器只会加快算术运算速度，永远不会替代证明题求解的核心逻辑步骤，而AI却可以生成一套完整连贯的论证链，整个过程完全不需要使用者主动思考。因此全面禁令并无必要，相反，学校可以要求学生完整披露AI工具的使用情况，配套简短的课堂口头核查，确认学生对论文内容的真实掌握程度。"
+      "en": "Nowadays, a growing number of college students face a striking dilemma: whether to skip low-value, credit-granting activities solely to pad their comprehensive evaluation (CE) scores. Critics of turning down these activities will argue that every tiny CE point accumulates to shape final rankings, which directly decide access to scholarships and postgraduate referral eligibility. They emphasize that falling even 0.1 points short of a cutoff can cost thousands of yuan in annual grants, a risk few students are willing to take. But this argument overlooks a critical hidden cost: most such activities require 3 to 5 hours of sitting through unengaging lectures or mindless volunteer work, time that could be invested in internships or academic projects that build tangible, career-ready skills. A reasonable stance is not to reject all credit-earning activities outright, but to filter out those requiring more than one hour of time, only joining low-effort options that do not eat into core development priorities.",
+      "zh": "如今，越来越多的大学生面临一个非常现实的两难困境：是否要跳过那些低价值、可加综测分的活动，只为攒综测成绩。反对拒绝这类活动的人会提出，每一个微小的综测分都会累积起来影响最终排名，而排名直接决定了学生能否获得奖学金和推免资格。他们强调，哪怕比入围分数线低0.1分，都可能损失数千元的年度奖助学金，这是很少有学生愿意承担的风险。但这一观点忽略了一个关键的隐形成本：这类活动大多需要3到5小时坐在毫无吸引力的讲座里，或是参与无意义的志愿工作，而这些时间本可以投入到实习或学术项目中，积累真正可用的求职技能。一个合理的立场不是完全拒绝所有可加分的活动，而是筛掉那些耗时超过1小时的项目，只参与不占用核心发展时间的低投入选项。"
     }
   },
   "vocabulary": [
     {
-      "word": "overstretched",
-      "phonetic": "/ˌəʊvəˈstretʃt/",
-      "meaning": "adj. 资源不足的，超负荷运转的；核心搭配：overstretched campus services, overstretched administrative staff",
-      "example": "Most overstretched campus cafeterias cut their late-night service window by 30 minutes last semester due to staffing shortages."
+      "word": "dilemma",
+      "phonetic": "/dɪˈlemə/",
+      "meaning": "n. 两难困境；核心搭配：face a dilemma, resolve a dilemma",
+      "example": "When choosing between a paid off-campus internship and a national academic competition, many junior students face a dilemma."
     },
     {
-      "word": "erode",
-      "phonetic": "/ɪˈrəʊd/",
-      "meaning": "v. 逐步削弱，侵蚀；核心搭配：erode core skills, erode public trust",
-      "example": "Long-term reliance on navigation apps gradually erodes people’s ability to build mental maps of unfamiliar areas."
+      "word": "pad",
+      "phonetic": "/pæd/",
+      "meaning": "v. 凑数堆砌（分数、简历内容）；核心搭配：pad one’s resume, pad evaluation scores",
+      "example": "Many new job seekers pad their resumes with trivial club experience to leave a better impression on recruiters."
     },
     {
-      "word": "painstaking",
-      "phonetic": "/ˈpeɪnzˌteɪkɪŋ/",
-      "meaning": "adj. 需细心付出的，费力的；核心搭配：painstaking research, painstaking revision process",
-      "example": "The senior design team spent six months doing painstaking tests to make their wearable device comfortable for daily use."
+      "word": "accumulate",
+      "phonetic": "/əˈkjuːmjəleɪt/",
+      "meaning": "v. 累积、积聚；核心搭配：accumulate experience, accumulate credits",
+      "example": "Long-term reading practice helps students accumulate solid vocabulary reserves for English tests."
     },
     {
-      "word": "productivity",
-      "phonetic": "/ˌprɒdʌkˈtɪvəti/",
-      "meaning": "n. 生产效率，生产力；核心搭配：boost work productivity, digital productivity tools",
-      "example": "Setting a fixed 25-minute focus interval can significantly improve students’ learning productivity during self-study sessions."
+      "word": "eligibility",
+      "phonetic": "/ˌelɪdʒəˈbɪləti/",
+      "meaning": "n. 资格、合格性；核心搭配：meet eligibility requirements, retain eligibility",
+      "example": "Students must maintain a 3.0 GPA to keep their eligibility for the university’s exchange program."
     },
     {
-      "word": "analogy",
-      "phonetic": "/əˈnælədʒi/",
-      "meaning": "n. 类比，类推；核心搭配：draw an analogy, identify a blind spot in an analogy",
-      "example": "The tour guide used an analogy of a giant beehive to explain the structure of the ancient cliff dwellings."
+      "word": "cutoff",
+      "phonetic": "/ˈkʌtɒf/",
+      "meaning": "n. 入围/录取分数线；核心搭配：score cutoff, reach the cutoff",
+      "example": "This year’s CET-4 score cutoff for the English honors class is 580 points."
     },
     {
-      "word": "blind spot",
-      "phonetic": "/blaɪnd spɒt/",
-      "meaning": "n. 认知盲区，盲点；核心搭配：point out a blind spot, critical blind spot",
-      "example": "Many new part-time workers have a blind spot for the hidden tax deductions on their monthly salary statements."
+      "word": "overlook",
+      "phonetic": "/ˌəʊvəˈlʊk/",
+      "meaning": "v. 忽略、忽视；核心搭配：overlook hidden costs, overlook key details",
+      "example": "Many students overlook the long-term value of lab practice when chasing short-term credit rewards."
     },
     {
-      "word": "coherent",
-      "phonetic": "/kəʊˈhɪərənt/",
-      "meaning": "adj. 逻辑连贯的，条理清晰的；核心搭配：coherent argument, coherent explanation",
-      "example": "Most first-year college students struggle to draft a coherent essay outline before starting to write."
+      "word": "tangible",
+      "phonetic": "/ˈtændʒəbl/",
+      "meaning": "adj. 切实的、可感知的；核心搭配：tangible benefits, tangible progress",
+      "example": "Three months of consistent fitness training will bring tangible improvements to your physical condition."
     },
     {
-      "word": "disclosure",
-      "phonetic": "/dɪsˈkləʊʒə(r)/",
-      "meaning": "n. 披露，公开；核心搭配：full usage disclosure, mandatory disclosure rule",
-      "example": "All social media influencers are required to make clear disclosure of paid sponsorships to their followers."
+      "word": "outright",
+      "phonetic": "/ˈaʊtraɪt/",
+      "meaning": "adv. 完全地、彻底地；核心搭配：refuse outright, reject outright",
+      "example": "Few students will turn down the opportunity to work with a top industry mentor outright."
     },
     {
-      "word": "mastery",
-      "phonetic": "/ˈmɑːstəri/",
-      "meaning": "n. 熟练掌握，精通；核心搭配：demonstrate real mastery, mastery of core skills",
-      "example": "Language learners can only gain solid mastery of vocabulary by using new words in real conversation scenarios."
+      "word": "filter out",
+      "phonetic": "/ˈfɪltə(r) aʊt/",
+      "meaning": "短语动词 筛除、过滤掉；核心搭配：filter out invalid information, filter out low-value options",
+      "example": "When choosing part-time jobs, you should filter out posts that require upfront arbitrary service fees."
     },
     {
-      "word": "pair with",
-      "phonetic": "/peə wɪð/",
-      "meaning": "短语 v. 与…配套使用，搭配；核心搭配：pair assessment with feedback, pair practice with guidance",
-      "example": "Effective language courses pair weekly listening exercises with short, repeated speaking tasks for beginners."
+      "word": "eat into",
+      "phonetic": "/iːt ˈɪntə/",
+      "meaning": "短语动词 侵占（时间、资源）；核心搭配：eat into study time, eat into savings",
+      "example": "Long daily commutes to off-campus classes often eat into students’ time for self-directed review."
     }
   ],
   "longSentence": {
-    "sentence": "But this analogy has a critical blind spot: calculators only speed up arithmetic, never replacing the core logical steps of solving a proof, while AI can generate a complete, coherent argument chain that requires no active thinking from the user.",
+    "sentence": "Critics of turning down these activities will argue that every tiny CE point accumulates to shape final rankings, which directly decide access to scholarships and postgraduate referral eligibility.",
     "breakdown": {
-      "subject": "this analogy",
-      "verb": "has",
-      "object": "a critical blind spot",
-      "rest": "冒号后引出解释内容，具体说明该类比存在的核心盲区细节"
+      "subject": "Critics of turning down these activities",
+      "verb": "will argue",
+      "object": "every tiny CE point accumulates to shape final rankings (the object clause led by conjunction that)",
+      "rest": "The conjunction that introduces the object clause, which carries the core viewpoint of the critics"
     },
     "secondClause": {
-      "subject": "AI",
-      "verb": "can generate",
-      "adverbial": "that引导的定语从句修饰argument chain，补充说明这类AI生成内容的特点是无需使用者主动思考"
+      "subject": "which (referring to the final rankings mentioned above)",
+      "verb": "decide",
+      "adverbial": "directly, followed by the object ‘access to scholarships and postgraduate referral eligibility’"
     },
-    "zh": "但这类类比存在一个关键盲区：计算器只会加快算术运算速度，永远不会替代证明题求解的核心逻辑步骤，而AI却可以生成一套完整连贯的论证链，整个过程完全不需要使用者主动思考。"
+    "zh": "反对拒绝这类低价值活动的人会提出，每一个微小的综测分都会累积起来影响最终排名，而排名直接决定了学生能否获得奖学金与推免资格。"
   },
   "grammar": {
-    "point": "现在分词作伴随状语",
-    "explanation": "当句子主语已经有一个核心谓语动作时，可以用doing形式的现在分词放在句尾，补充说明这个动作带来的顺带结果或同时发生的行为，不需要额外搭建新的主谓结构，能让句子表达更简洁流畅。",
-    "example": "Many students scroll through short video clips during class breaks, squeezing in quick entertainment between heavy study loads."
+    "point": "现在分词作后置定语",
+    "explanation": "如果被修饰的名词是后面动作的主动发出者，就可以把带who/which的冗长定语从句简化成现在分词短语放在名词后面，让句子更紧凑",
+    "example": "Students preparing for the postgraduate entrance exam usually balance daily class tasks and targeted review schedules."
   },
   "detailQuestions": [
     {
-      "question": "What is the core reason academic administrators give to support a full ban on AI writing tools for mandatory course papers?",
+      "question": "According to the critics of rejecting low-value CE activities, what consequence will a student face if they miss the ranking cutoff by 0.1 points?",
       "options": [
-        "A. AI tools are too costly for low-income students to afford",
-        "B. AI allows students to skip argument-building processes and fail to master core course concepts",
-        "C. AI tools frequently generate factually incorrect academic content",
-        "D. AI makes it easier for students to plagiarize content from published books"
+        "A. Losing the chance to join a top corporate internship",
+        "B. Losing thousands of yuan in annual grant funding",
+        "C. Being permanently disqualified from postgraduate referral",
+        "D. Needing to complete extra volunteer work the next semester"
       ],
       "answer": "B",
-      "explanation": "B选项对应原文中教学管理者提出的核心担忧：AI会让学生跳过从零搭建论证的费力过程，即便提交了优秀文稿也无法真正掌握课程核心概念。A选项错误，原文从未提及AI工具的获取成本，属于常见脑补陷阱；C选项错误，原文批判的是AI替代主动思考的问题，未提到AI会生成事实错误内容；D选项错误，原文指出的AI问题是替代思考训练，而非帮助学生抄袭已出版书籍，属于过度延伸。"
+      "explanation": "原文反方部分明确提到，差0.1分达到排名cutoff就可能损失数千元的年度奖助学金，B为正确选项。A错误，原文并未将实习机会与差0.1分的后果绑定；C错误，原文仅说明排名影响当前的奖学金、推免资格获得，并非永久取消资格；D错误，原文没有提及需要补做志愿时长，属于学生基于日常认知的脑补陷阱。"
     },
     {
-      "question": "What is the author’s proposed alternative to a total ban on AI writing tools?",
+      "question": "What is the author’s recommended stance toward CE credit activities?",
       "options": [
-        "A. A campus-wide full ban on all AI writing tools regardless of usage scenario",
-        "B. Unrestricted access to AI tools with no requirement for user disclosure",
-        "C. Requiring full disclosure of AI usage paired with short in-class oral checks",
-        "D. Replacing all written course papers with closed-book in-class exams"
+        "A. Reject all such activities completely to save time for academic growth",
+        "B. Participate in every available activity to maximize CE ranking",
+        "C. Only join low-time-cost activities that do not occupy core development time",
+        "D. Prioritize cash-reward activities over activities that only offer CE points"
       ],
       "answer": "C",
-      "explanation": "C选项对应原文最后提出的折中方案：要求学生完整披露AI使用情况，搭配简短的课堂口头核查确认学生对内容的真实掌握。A选项是作者明确反对的全禁方案，错误；B选项是无限制使用，作者从未提及，属于脑补；D选项是把论文换成闭卷考试，原文无相关表述，属于自行延伸的错误选项。"
+      "explanation": "原文最后作者明确提出，合理的立场不是完全拒绝所有加分活动，而是筛掉耗时超过1小时的项目，只参与不占用核心发展时间的低投入选项，C正确。A错误，与原文“not to reject all credit-earning activities outright”的表述完全矛盾；B错误，作者明确要求筛除高耗时的低价值活动，并非全盘参与；D错误，原文从未提及活动的现金回报属性，属于无依据的脑补干扰项。"
     }
   ],
   "translation": {
-    "zh": "全面禁令其实没有必要，相反，学校可以要求学生完整披露AI工具的使用情况，配套简短的课堂口头核查，确认学生对论文内容的真实掌握程度。",
-    "en": "A total ban is therefore unnecessary; instead, schools can require full disclosure of AI usage, paired with short in-class oral checks to confirm students’ real mastery of their paper content."
+    "zh": "他们强调，哪怕比入围分数线低0.1分，都可能损失数千元的年度奖助学金，这是很少有学生愿意承担的风险。",
+    "en": "They emphasize that falling even 0.1 points short of a cutoff can cost thousands of yuan in annual grants, a risk few students are willing to take."
   },
-  "date": "2026-12-06",
-  "generatedAt": "2026-12-05T16:52:20.685Z"
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-06T16:51:55.723Z"
 }
