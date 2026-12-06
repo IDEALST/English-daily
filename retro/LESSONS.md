@@ -107,6 +107,19 @@
 
 <!-- 待定区开始 -->
 
+### GitHub Actions cron忙时排队丢触发
+- **现象**：选UTC凌晨整点的cron时间，连续3次定时任务未触发，误以为是workflow配置错误。
+- **处理**：加外部触发兜底，绕开忙时窗口。
+- **下次**：只要cron时间落在UTC 0-4点的整点/半点窗口，直接加外部触发兜底，无需加探针排查。
+- **收录**：2026-12-06（待验证）
+
+### 公共runner上OpenAI SDK长连接被重置
+- **现象**：用Node SDK调OpenAI接口连续报connection reset，先后改Node版本、加端点探测均无效。
+- **处理**：加curl fallback逻辑，SDK连接失败时自动切curl调用。
+- **下次**：在GitHub Actions中调OpenAI接口，直接默认加curl fallback，无需先验证SDK连通性。
+- **收录**：2026-12-06（待验证）
+
+
 
 
 ### 第三方API SDK在GitHub runner上的连接稳定性不可靠，必须加原生请求兜底
