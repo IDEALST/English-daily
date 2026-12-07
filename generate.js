@@ -91,15 +91,27 @@ function readPreviousTopic() {
   }
 }
 
-/** 幂等：当天已经生成过就不再调用模型（除非 FORCE=1，例如手动触发）。 */
-function shouldSkipToday() {
-  if (process.env.FORCE === '1') return false;
+function readStoredDate() {
   try {
     const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
-    return !!prev && prev.date === todayInChina();
+    return prev && typeof prev.date === 'string' ? prev.date : '';
   } catch (err) {
-    return false;
+    return '';
   }
+}
+
+/**
+ * 幂等：按北京时间判断，当天已生成过就不再调用模型。
+ * todayInChina() 用 UTC+8 计算日期，与运行机器的本地时区无关
+ * （GitHub runner 是 UTC，北京时间 00:00 之后会正确进入新的一天）。
+ * FORCE=1 仅用于本地调试强制重跑。
+ */
+function shouldSkipToday() {
+  if (process.env.FORCE === '1') return false;
+  const stored = readStoredDate();
+  if (!stored) return false;
+  // 等于今天说明已生成；大于今天（时钟回拨/未来数据）同样跳过，避免重复扣费。
+  return stored >= todayInChina();
 }
 
 /** 模型常常不听话地加 Markdown 围栏：先清洗，再截取最外层 JSON 对象。 */
@@ -332,7 +344,7 @@ async function run() {
   const startedAt = Date.now();
   try {
     if (shouldSkipToday()) {
-      console.log('[daily] 今天已经生成过（' + todayInChina() + '），跳过，不调用模型');
+      console.log('[daily] 今天（' + todayInChina() + '）已经生成过，daily.json date=' + readStoredDate() + '，跳过，不调用模型');
       process.exit(0);
     }
     console.log('[daily] 开始生成，时间是 ' + todayInChina() + '（北京时间）');
