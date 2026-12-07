@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T13:12:31.088Z",
+  "model": "doubao-seed-2-1-lite-260915",
+  "scores": {
+    "vocabulary_match": 5,
+    "sentence_valid": 5,
+    "exercise_accuracy": 5,
+    "word_count": 5
+  },
+  "total": 20,
+  "max": 20,
+  "suggestions": "可在长难句拆解中明确标注which从句的先行词为final rankings，进一步降低理解门槛。",
+  "evidence": {
+    "essayWordCount": 155,
+    "vocabularyCount": 10,
+    "missingWords": [],
+    "detailQuestionCount": 2,
+    "badAnswerIndexes": []
+  }
+}
