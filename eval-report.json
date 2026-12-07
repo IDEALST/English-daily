@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-07T13:55:17.740Z",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-07T16:53:18.252Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 4,
-    "sentence_valid": 3,
+    "sentence_valid": 4,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 4
   },
-  "total": 21,
+  "total": 22,
   "max": 25,
-  "suggestions": "替换超纲词iterative为四级高频词，修正长难句的主谓宾拆解与主语翻译。",
+  "suggestions": "可将核心词中2个六级超纲词替换为四级高频词，补全长难句第二分句的宾语拆解。",
   "evidence": {
-    "essayWordCount": 166,
+    "essayWordCount": 163,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
