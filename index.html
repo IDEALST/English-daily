@@ -140,6 +140,10 @@ p{margin:0}
 }
 .date-chip{font-size:11.5px;letter-spacing:.04em;color:#A78B73}
 .date-chip.stale{color:#B4755B}
+.qchip{font-size:11.5px;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#F1ECE3;color:#8B7A68}
+.qchip.good{background:#EDF4E7;color:#55704F}
+.qchip.mid{background:#FBF0D8;color:#9C7632}
+.qchip.low{background:#FBEDE7;color:#A9694F}
 
 /* 四个小动作：点一下直接跳到对应区块 */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
@@ -580,6 +584,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       <span class="checkin" id="checkin">今日还未打卡</span>
       <span class="streak" id="streak">连续 1 天</span>
       <span class="date-chip" id="date-chip"></span>
+      <span class="qchip" id="quality-chip" hidden></span>
     </div>
     <nav class="steps" aria-label="今天的四个小动作">
       <a class="step" href="#sec-article" data-step="read"><b>01</b><span>精读</span></a>
@@ -1476,6 +1481,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       chip.textContent = '更新于 ' + data.date + (stale ? ' · 今天还没更新' : '');
       chip.classList.toggle('stale', stale);
     }
+    loadQuality(data.date || '');
     renderVocab(Array.isArray(data.vocabulary) ? data.vocabulary : []);
     renderLong(data.longSentence || null);
     renderGrammar(data.grammar || null);
@@ -1509,6 +1515,34 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   }
 
   var loading = false;
+
+  /** 教研质检徽章：读取 eval-report.json，失败静默（不打扰阅读）。 */
+  function loadQuality(dataDate) {
+    var chip = $('#quality-chip');
+    if (!chip || typeof window.fetch !== 'function') return;
+    window.fetch('./eval-report.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (report) {
+        if (!report || report.date !== dataDate) return;
+        chip.className = 'qchip';
+        if (report.ok === false) {
+          chip.textContent = '质检暂不可用';
+          chip.title = report.error || '';
+          chip.hidden = false;
+          return;
+        }
+        var total = Number(report.total);
+        if (!isFinite(total)) return;
+        chip.textContent = '教研质检 ' + total + '/' + (report.max || 20);
+        chip.className = 'qchip ' + (total >= 18 ? 'good' : total >= 14 ? 'mid' : 'low');
+        chip.title = report.suggestions || '';
+        chip.hidden = false;
+      })
+      .catch(function () { /* 没有评测文件时保持隐藏 */ });
+  }
 
   function load() {
     if (loading) return;

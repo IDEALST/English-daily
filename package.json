@@ -7,7 +7,8 @@
     "node": ">=18"
   },
   "scripts": {
-    "generate": "node generate.js"
+    "generate": "node generate.js",
+    "eval": "node eval.js"
   },
   "dependencies": {
     "openai": "^4.77.0"

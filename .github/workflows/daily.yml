@@ -51,3 +51,22 @@ jobs:
             git commit -m "chore: update daily essay data"
             git push
           fi
+
+      - name: Evaluate content quality
+        env:
+          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
+          DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
+          NODE_OPTIONS: --dns-result-order=ipv4first
+        run: node eval.js
+
+      - name: Commit eval report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eval-report.json
+          if git diff --cached --quiet; then
+            echo "eval-report.json 没有变化，跳过提交"
+          else
+            git commit -m "chore: update eval report"
+            git push
+          fi

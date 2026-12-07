@@ -7,18 +7,22 @@
 
 ```mermaid
 flowchart LR
-  A["cron 16:37 UTC<br/>北京 00:37"] --> B["generate.js"]
-  B --> C["火山方舟 豆包 API"]
-  C --> D{"清洗 + 校验"}
-  D -->|不通过| E["Actions 标红<br/>退出码 1"]
-  D -->|通过| F["daily.json"]
-  F --> G["自动 commit 回 main"]
-  G --> H["GitHub Pages"]
-  H --> I["index.html"]
-  I --> J["localStorage<br/>streak / wrongbook"]
+  A["外部 cron<br/>cron-job.org 00:50"] --> B["workflow_dispatch"]
+  B --> C["generate.js"]
+  C --> D["火山方舟 豆包 API"]
+  D --> E{"清洗 + 校验"}
+  E -->|不通过| F["Actions 标红<br/>退出码 1"]
+  E -->|通过| G["daily.json"]
+  G --> H["eval.js<br/>教研质检"]
+  H --> I["eval-report.json"]
+  G --> J["自动 commit 回 main"]
+  I --> J
+  J --> K["GitHub Pages"]
+  K --> L["index.html"]
+  L --> M["localStorage<br/>streak / wrongbook"]
 ```
 
-一句话：**一个定时脚本把 AI 生成的 JSON 写进仓库，一个单页应用把它渲染出来。**
+一句话：**一个手动触发的流水线把 AI 生成的 JSON 写进仓库，一个单页应用把它渲染出来。**
 
 ## 文件地图
 
@@ -26,6 +30,8 @@ flowchart LR
 |---|---|---|
 | `index.html` | 全部前端。560 行样式 + 880 行逻辑，全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
 | `generate.js` | 调模型、清洗输出、校验结构、原子写文件 | 改 schema 必须同步 `validatePayload` |
+| `eval.js` | 教研主任 Prompt 给当日内容打分，产出 `eval-report.json` | 改评分项要同步前端徽章 |
+| `eval-report.json` | 当日质检分（满分 20），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
 | `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
 | `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
 | `retro/` | 复盘系统，见下 | — |
@@ -46,6 +52,7 @@ flowchart LR
 npm ci
 # .env 里放 DOUBAO_API_KEY（已在 .gitignore 中，不会外泄）
 DOUBAO_API_KEY=xxx FORCE=1 npm run generate
+DOUBAO_API_KEY=xxx npm run eval      # 质检当日内容 → eval-report.json
 ```
 
 `FORCE=1` 会跳过"今天已生成"的幂等检查。不带它的定时任务永远幂等。
