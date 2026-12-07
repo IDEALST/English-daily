@@ -1,19 +1,20 @@
 {
   "ok": true,
   "date": "2026-12-07",
-  "generatedAt": "2026-12-07T13:45:56.367Z",
+  "generatedAt": "2026-12-07T13:55:17.740Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
-    "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "vocabulary_match": 4,
+    "sentence_valid": 3,
     "exercise_accuracy": 5,
-    "word_count": 5
+    "word_count": 5,
+    "difficulty_match": 4
   },
-  "total": 20,
-  "max": 20,
-  "suggestions": "可优化长难句拆解中宾语从句的说明表述，避免歧义，帮助学生清晰理解句子逻辑。",
+  "total": 21,
+  "max": 25,
+  "suggestions": "替换超纲词iterative为四级高频词，修正长难句的主谓宾拆解与主语翻译。",
   "evidence": {
-    "essayWordCount": 155,
+    "essayWordCount": 166,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
