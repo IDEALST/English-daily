@@ -1,134 +1,134 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否应被允许使用AI工具辅助完成课程作业",
-      "en": "Should College Students Be Allowed to Use AI Tools for Course Assignment Support"
+      "zh": "大学生是否应当为满足综测要求参与低价值志愿活动",
+      "en": "Whether College Students Should Join Low-Value Volunteer Activities to Meet Comprehensive Assessment Requirements"
     },
     "paragraphs": [
       {
-        "en": "Enforcing total bans on AI writing tools has become a default rule in many college courses, as instructors fear students will outsource core thinking to algorithms and hand in AI-generated work as their own original effort. This hardline stance, supporters argue, protects the rigor of longstanding academic evaluation systems.",
-        "zh": "在许多大学课程中，全面禁用AI写作工具已成为默认规则，因为授课教师担心学生将核心思考环节外包给算法，把AI生成的内容作为自己的原创成果提交。支持者认为，这种强硬立场能维护长期沿用的学术评价体系的严谨性。"
+        "en": "Nowadays, most Chinese universities incorporate volunteer service hours into the student comprehensive evaluation system. Nearly 60% of surveyed students admit they joined low-gain activities, like distributing campus flyers or moving event supplies, just to meet the minimum hour requirement. Many argue these activities are a total waste of time and the corresponding credit rule should be scrapped immediately.",
+        "zh": "当前国内多数高校将志愿时长纳入学生综合评价体系，近60%受访学生坦言曾参与过收获寥寥的活动，比如在校园发传单、为活动搬运物资，只是为了满足最低时长要求。不少人认为这类活动纯粹浪费时间，相关学分规则应当立刻废止。"
       },
       {
-        "en": "Critics of AI permissibility push back with the strongest argument: without a hard ban, students will skip the painful iterative process of drafting and revising, losing the ability to structure coherent arguments or express personal views clearly. But this argument misses a key blind spot: many students already use AI as a polished search engine, to clarify confusing concepts or fix awkward sentence structures, rather than to copy entire paragraphs wholesale.",
-        "zh": "反对允许使用AI的人往往会抛出最有力的论据：如果没有硬性禁令，学生就会跳过起草、反复修改的痛苦打磨过程，丧失构建连贯论证、清晰表达个人观点的能力。但这一论点忽略了一个关键盲区：许多学生其实已经把AI当作升级版的搜索引擎，用来厘清困惑的概念、修正生硬的句子结构，而非整段抄袭内容。"
+        "en": "Defenders of the current rule would argue even low-value volunteer tasks help introverted students adapt to teamwork and foster basic responsibility, far better than total disengagement from public affairs. But this logic overlooks a critical blind spot: these credit-chasing participants usually go through the motions, building no real empathy for service recipients and gaining no practical skills, while equating volunteer work with a transaction for credits.",
+        "zh": "现有规则的支持者会提出，哪怕是低价值的志愿任务，也能帮助内向学生适应团队协作、培养基础责任感，这远比完全不参与公共事务要好。但这一逻辑忽略了关键盲区：这些为学分参与的学生通常全程应付了事，既没有建立对服务对象的真正共情，也学不到实用技能，反而会把志愿工作等同于换取学分的交易。"
       },
       {
-        "en": "A fair middle ground is not blanket permission or total ban, but clear guidelines. Students may use AI for pre-writing brainstorming and language polishing, but must disclose all AI usage at the end of their assignments, and take full responsibility for the core arguments they present.",
-        "zh": "合理的折中方案既不是全面允许，也不是彻底禁止，而是出台清晰的使用规则。学生可以用AI完成写作前的头脑风暴和语言润色，但必须在作业末尾披露所有AI使用情况，并对自己呈现的核心观点负全部责任。"
+        "en": "I do not advocate fully scrapping volunteer hour requirements. Instead, schools should shift evaluation criteria from \"total hours\" to \"participation depth\", excluding perfunctory low-value tasks from credit calculation, so volunteer work can return to its original public welfare essence.",
+        "zh": "我并不主张完全取消志愿时长要求。相反，学校应当把评价标准从“累计时长”转向“参与深度”，将敷衍凑数的低价值任务排除在学分计算范围外，让志愿工作回归原本的公益本质。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "outsource",
-      "meaning": "v. 外包，将核心环节交由他人/机器完成",
-      "phrase": "outsource core tasks to sb./sth.",
-      "example": "Many campus club leaders outsource event poster design to members with design skills to cut down preparation time."
+      "word": "incorporate",
+      "meaning": "v. 把…纳入，包含",
+      "phrase": "incorporate sth into sth",
+      "example": "Many course designers incorporate real industry case studies into teaching plans to boost students’ practical skills."
     },
     {
-      "word": "hardline",
-      "meaning": "adj. 强硬的，不妥协的",
-      "phrase": "hardline stance on sth.",
-      "example": "The college management took a hardline stance on using unqualified high-power electrical appliances in dormitories."
+      "word": "comprehensive",
+      "meaning": "adj. 综合的，全面的",
+      "phrase": "comprehensive evaluation system",
+      "example": "The student affairs office launched a comprehensive mental health screening for all new undergraduates this semester."
     },
     {
-      "word": "rigor",
-      "meaning": "n. 严谨性，严格的标准",
-      "phrase": "academic rigor",
-      "example": "Top graduate programs pay special attention to cultivating students' research rigor during postgraduate training."
+      "word": "scrap",
+      "meaning": "v. 废止，取消（规则、计划等）",
+      "phrase": "scrap an outdated rule",
+      "example": "The university decided to scrap the outdated 23:00 dorm curfew after collecting feedback from over 1000 students."
     },
     {
-      "word": "iterative",
-      "meaning": "adj. 迭代的，反复逐步完善的",
-      "phrase": "iterative learning process",
-      "example": "Mastering practical English writing is an iterative process that requires constant revision and adjustment."
+      "word": "foster",
+      "meaning": "v. 培养，促进（品质、能力等）",
+      "phrase": "foster a sense of responsibility",
+      "example": "Group community projects can help foster teenagers’ awareness of public welfare contribution."
     },
     {
-      "word": "coherent",
-      "meaning": "adj. 连贯的，条理清晰的",
-      "phrase": "coherent logical argument",
-      "example": "An excellent debate participant can always deliver a coherent response even under sudden on-site questioning."
+      "word": "disengagement",
+      "meaning": "n. 脱离，不参与",
+      "phrase": "disengagement from public affairs",
+      "example": "Long-term immersion in short-form content often leads to young people’s disengagement from deep reading activities."
     },
     {
-      "word": "blind spot",
-      "meaning": "n. 认知盲区，未被察觉的问题",
-      "phrase": "key blind spot in existing policies",
-      "example": "Many campus canteens have a blind spot regarding the dietary needs of students with common food allergies."
+      "word": "overlook",
+      "meaning": "v. 忽略，忽视",
+      "phrase": "overlook a critical blind spot",
+      "example": "Many part-time job applicants overlook the hidden trap of signing labor contracts without clear pay clauses."
     },
     {
-      "word": "clarify",
-      "meaning": "v. 澄清，厘清模糊的概念",
-      "phrase": "clarify confusing points",
-      "example": "The teaching assistant held a 20-minute extra session after class to clarify confusing concepts from the macroeconomics lecture."
+      "word": "perfunctory",
+      "meaning": "adj. 敷衍的，草率的",
+      "phrase": "perfunctory task performance",
+      "example": "The internship supervisor can easily tell when an intern is putting in perfunctory work on assigned tasks."
     },
     {
-      "word": "awkward",
-      "meaning": "adj. 生硬的，不流畅的",
-      "phrase": "awkward sentence structure",
-      "example": "Beginners in academic English writing often produce awkward expressions when trying to use advanced vocabulary."
+      "word": "transaction",
+      "meaning": "n. 交易，业务",
+      "phrase": "a transaction for mutual benefits",
+      "example": "Many young consumers avoid overpriced brand stores because they dislike the cold, profit-driven transaction vibe."
     },
     {
-      "word": "wholesale",
-      "meaning": "adv. 不加区分地，大规模地",
-      "phrase": "copy content wholesale",
-      "example": "Students who copy online course essays wholesale will face formal penalties for academic dishonesty."
+      "word": "shift",
+      "meaning": "v. 转变，转移（重心、标准等）",
+      "phrase": "shift the focus from quantity to quality",
+      "example": "The career center decided to shift its guidance focus from resume polishing to long-term career planning for senior students."
     },
     {
-      "word": "disclose",
-      "meaning": "v. 披露，公开相关信息",
-      "phrase": "disclose usage information",
-      "example": "All participants in the campus psychological survey are required to disclose their basic demographic information voluntarily."
+      "word": "essence",
+      "meaning": "n. 本质，精髓",
+      "phrase": "return to the original essence",
+      "example": "The photography club adjusted its activity plan to return to the essence of recording daily life, rather than chasing viral social media content."
     }
   ],
   "longSentence": {
-    "sentence": "Critics of AI permissibility push back with the strongest argument: without a hard ban, students will skip the painful iterative process of drafting and revising, losing the ability to structure coherent arguments or express personal views clearly.",
+    "sentence": "But this logic overlooks a critical blind spot: these credit-chasing participants usually go through the motions, building no real empathy for service recipients and gaining no practical skills, while equating volunteer work with a transaction for credits.",
     "breakdown": {
-      "subject": "Critics of unrestricted AI writing access",
-      "verb": "push back",
-      "object": "the core argument supporting strict AI bans",
-      "rest": "with the claim that unregulated AI use erodes core learning outcomes"
+      "subject": "this logic",
+      "verb": "overlooks",
+      "object": "a critical blind spot",
+      "rest": "a colon followed by detailed explanation of the blind spot"
     },
     "secondClause": {
-      "subject": "students",
-      "verb": "will skip",
-      "adverbial": "in the absence of a hard ban on AI tools, gradually losing the capacity to build coherent arguments and articulate personal views clearly"
+      "subject": "these credit-chasing participants",
+      "verb": "go through",
+      "adverbial": "usually, with parallel present participle phrases as accompanying description (building no real empathy for service recipients, gaining no practical skills, while equating volunteer work with a transaction for credits)"
     },
-    "zh": "反对无限制使用AI写作工具的批评者往往会提出支持严格禁令的核心论据：如果没有对AI工具的硬性约束，学生就会跳过起草、反复修改的打磨过程，逐渐丧失构建连贯论证、清晰表达个人观点的能力。"
+    "zh": "但这一逻辑忽略了关键盲区：这些为学分参与的学生通常全程应付了事，既没有建立对服务对象的真正共情，也学不到实用技能，反而会把志愿工作等同于换取学分的交易。"
   },
   "grammar": {
-    "point": "现在分词短语作自然而然的结果状语",
-    "explanation": "当主句的动作会顺理成章带来某个非刻意计划的结果时，就可以用动词的-ing形式接在主句后面说明这个结果，不需要额外加连词。",
-    "example": "Many college students scroll short videos for several hours every night, leaving almost no time for focused review and adequate sleep."
+    "point": "现在分词作伴随状语",
+    "explanation": "当句子主语同时发出另一个次要的、和谓语动作同时发生的附带动作时，就可以用现在分词（doing）引导的短语放在句末，不用额外加连词或搭建新的主谓结构。",
+    "example": "Many college students spend over 2 hours a day scrolling short videos, wasting a large amount of time that should be reserved for exam review."
   },
   "detailQuestions": [
     {
-      "question": "What is the common default rule adopted by many college courses regarding AI writing tools?",
+      "question": "According to the first paragraph, what do nearly 60% of surveyed students admit?",
       "options": [
-        "A. Permitting students to use AI only for final draft polishing",
-        "B. Imposing a complete ban on any use of AI writing tools",
-        "C. Awarding extra credits for students who use AI for assignments",
-        "D. Requiring AI-generated work to be marked as fully original"
+        "A. They fully support the current volunteer hour credit rule in comprehensive evaluation",
+        "B. They have joined low-value activities just to meet the minimum volunteer hour requirement",
+        "C. They think distributing campus flyers is a highly meaningful volunteer experience",
+        "D. They are willing to pay money to meet the volunteer hour requirement without participating"
       ],
       "answer": "B",
-      "explanation": "原文第一段明确提到全面禁用AI写作工具是许多课程的默认规则，B选项与原文表述完全匹配。A选项是第三段提到的折中使用规则，属于跨段混淆的常见脑补陷阱；C、D选项与原文对AI使用的保守态度完全相反，属于无中生有的错误选项。"
+      "explanation": "正确选项对应第一段明确提到的受访学生为满足最低时长要求参与低收获活动的内容；A错误，第一段提到不少学生认为这类活动是时间浪费，并非支持现有规则；C错误，原文指出这类发传单的活动是无实际收获的低价值活动，并非有意义；D错误，原文完全未提及花钱买时长的内容，属于常见的脑补陷阱。"
     },
     {
-      "question": "What key blind spot does the author identify in the arguments of AI ban supporters?",
+      "question": "What is the author’s proposed solution to the current problem of low-value volunteer activities?",
       "options": [
-        "A. Supporters overestimate students' ability to detect AI-generated content",
-        "B. Supporters fail to notice that most students use AI to clarify concepts and fix sentences rather than copy work wholesale",
-        "C. Supporters ignore that AI tools are inaccessible to low-income college students",
-        "D. Supporters do not realize that existing academic evaluation systems are fully outdated"
+        "A. Completely remove all volunteer hour requirements from the comprehensive evaluation system",
+        "B. Increase the minimum required volunteer hours to filter out perfunctory participants",
+        "C. Adjust the evaluation standard to prioritize participation depth rather than total accumulated hours",
+        "D. Mandate all students to complete long-term off-campus community service projects"
       ],
-      "answer": "B",
-      "explanation": "原文第二段明确指出，批评者的论点忽略了很多学生使用AI的真实场景是厘清概念、修正句子，而非整段抄袭，B选项是对原文的准确概括。A选项的“检测AI内容的能力”原文未提及，属于偷换概念；C选项的“AI工具可及性问题”无中生有；D选项的“学术评价体系过时”是对第一段内容的过度延伸，属于脑补错误。"
+      "answer": "C",
+      "explanation": "正确选项对应第三段提到的将评价标准从累计时长转向参与深度的建议；A错误，作者明确表示不主张完全取消志愿时长要求；B错误，原文未提及提高最低时长要求，反而提出要排除低价值的凑数任务；D错误，作者未要求强制学生参与校外长期服务，属于脱离原文的过度脑补陷阱。"
     }
   ],
   "translation": {
-    "zh": "合理的折中方案既不是全面允许，也不是彻底禁止，而是出台清晰的使用规则。",
-    "en": "A fair middle ground is not blanket permission or total ban, but clear guidelines for responsible AI use."
+    "zh": "不少人认为这类活动纯粹浪费时间，相关学分规则应当立刻废止。",
+    "en": "Many argue these activities are a total waste of time and the corresponding credit rule should be scrapped immediately."
   },
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-07T13:53:03.137Z"
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-07T16:52:08.005Z"
 }
