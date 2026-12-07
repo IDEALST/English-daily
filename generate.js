@@ -24,15 +24,15 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
 要求：
 1. 主题：贴近大学生真实生活与思辨场景（宿舍、内卷、短视频、考研、AI、消费、社交等）。请根据今天的日期随机生成一个，严格去重。
 2. 范文：
-   - 150–170 词，四级偏上难度，不要少于 150 词。
+   - 全文 150–170 词，四级偏上难度，不要少于 150 词。
+   - 拆成 3–4 个自然段，每段 2–4 句；每段都要有对应的中文翻译，段落一一对应。
    - 结构要有真正的辩证交锋：对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场，禁止和稀泥。
    - 中间要正面回应一次反方观点（“对方会说……，但……”），不能只一句带过。
-   - 必须同时提供英文原文与中文翻译。
 3. 从同一篇范文中提取：
    - vocabulary：10 个四级核心词汇/短语，必须来自范文。
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
-     * meaning 写成“词性 + 中文释义 + 核心搭配”；example 必须脱离原文自造（不要照抄原句），便于课后迁移。
+     * 每个词必须给出 4 个字段：word（单词）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、example（脱离原文自造的例句，不要照抄原句）。
    - longSentence：从范文中挑 1 个典型长难句，给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
    - grammar：从范文中提炼 1 个语法点，用一句大白话讲清楚（避免老师腔），例句要换成与原文主题不同的新句子。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；answer 用 A/B/C/D 字母；explanation 说明为什么对、其他为什么错，并点出常见脑补陷阱。
@@ -43,10 +43,19 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
 {
   "article": {
     "topic": { "zh": "今日主题的中文", "en": "今日主题的英文" },
-    "essay": { "en": "150–170 词的英文范文", "zh": "范文的中文翻译" }
+    "paragraphs": [
+      { "en": "第一段英文", "zh": "第一段中文" },
+      { "en": "第二段英文", "zh": "第二段中文" },
+      { "en": "第三段英文", "zh": "第三段中文" }
+    ]
   },
   "vocabulary": [
-    { "word": "word1", "phonetic": "/.../", "meaning": "adj. 中文释义；核心搭配", "example": "脱离原文自造的例句" }
+    {
+      "word": "word1",
+      "meaning": "adj. 中文核心意思",
+      "phrase": "核心短语/搭配",
+      "example": "脱离原文自造的例句"
+    }
   ],
   "longSentence": {
     "sentence": "原文中的长难句",
@@ -152,9 +161,17 @@ function validatePayload(data) {
   if (!data.article.topic || typeof data.article.topic !== 'object') throw new Error('缺少 article.topic');
   assertString(data.article.topic.zh, 'article.topic.zh');
   assertString(data.article.topic.en, 'article.topic.en');
-  if (!data.article.essay || typeof data.article.essay !== 'object') throw new Error('缺少 article.essay');
-  assertString(data.article.essay.en, 'article.essay.en');
-  assertString(data.article.essay.zh, 'article.essay.zh');
+  if (!Array.isArray(data.article.paragraphs) || data.article.paragraphs.length < 3) {
+    throw new Error('article.paragraphs 至少需要 3 段');
+  }
+  if (data.article.paragraphs.length > 4) {
+    throw new Error('article.paragraphs 最多 4 段');
+  }
+  data.article.paragraphs.forEach(function (para, index) {
+    if (!para || typeof para !== 'object') throw new Error('article.paragraphs[' + index + '] 不是对象');
+    assertString(para.en, 'article.paragraphs[' + index + '].en');
+    assertString(para.zh, 'article.paragraphs[' + index + '].zh');
+  });
 
   if (!Array.isArray(data.vocabulary) || data.vocabulary.length < 10) {
     throw new Error('vocabulary 至少需要 10 个词汇');
@@ -162,8 +179,8 @@ function validatePayload(data) {
   data.vocabulary.forEach(function (item, index) {
     if (!item || typeof item !== 'object') throw new Error('vocabulary[' + index + '] 不是对象');
     assertString(item.word, 'vocabulary[' + index + '].word');
-    assertString(item.phonetic, 'vocabulary[' + index + '].phonetic');
     assertString(item.meaning, 'vocabulary[' + index + '].meaning');
+    assertString(item.phrase, 'vocabulary[' + index + '].phrase');
     assertString(item.example, 'vocabulary[' + index + '].example');
   });
 
@@ -350,7 +367,7 @@ async function run() {
     console.log('[daily] 开始生成，时间是 ' + todayInChina() + '（北京时间）');
     const data = await generate();
     console.log('[daily] 主题：' + data.article.topic.zh + ' / ' + data.article.topic.en);
-    console.log('[daily] 范文长度：' + data.article.essay.en.split(/\s+/).length + ' 词');
+    console.log('[daily] 范文长度：' + data.article.paragraphs.map(function (p) { return p.en; }).join(' ').split(/\s+/).filter(Boolean).length + ' 词（' + data.article.paragraphs.length + ' 段）');
     console.log('[daily] 已写入：' + OUT_FILE);
     console.log('[daily] 耗时：' + Math.round((Date.now() - startedAt) / 1000) + ' 秒');
     process.exit(0);

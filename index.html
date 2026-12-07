@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF9F2">
 <meta name="description" content="每天一篇英文精读：原文对照、核心词汇、长难句拆解、翻译实战。">
-<title>今日精读 · 每天一篇英文</title>
+<title>English Daily</title>
 <style>
 :root{
   --bg:#FFF9F2;
@@ -311,6 +311,37 @@ main{margin-top:18px}
 .spk:active{transform:scale(.9)}
 .vocab .link-back{display:none;margin:6px 2px 0}
 .vocab.on .link-back{display:inline-flex}
+
+/* ---------- 分段文章 + 新词汇卡 ---------- */
+.para{margin:0 0 16px}
+.para:last-child{margin-bottom:0}
+.para-en{
+  margin:0;
+  font-family:var(--serif);
+  font-size:16px;line-height:1.92;color:#463E36;
+}
+.para-zh{margin-top:8px;padding:8px 11px;background:#FBF6EC;border-radius:10px}
+.para-zh summary{cursor:pointer;font-size:12px;letter-spacing:.04em;color:#B39B84}
+.para-zh-text{margin:7px 0 0;font-size:13.5px;line-height:1.8;color:var(--sub)}
+
+.vocab-list{display:flex;flex-direction:column;gap:10px}
+.vocab-card{
+  position:relative;
+  display:grid;gap:5px;
+  padding:14px 56px 14px 15px;
+  background:linear-gradient(160deg,#FFFDFA,#FFF8F1);
+  border:1px solid #F0E3D3;
+  border-radius:16px;
+}
+.vocab-card .link-back{justify-self:start;margin:2px 0 0}
+.vocab-word{
+  font-family:var(--serif);
+  font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:#B08A6B;
+}
+.vocab-meaning{font-size:17px;font-weight:700;line-height:1.45;color:#3C332C}
+.vocab-phrase{font-family:var(--serif);font-style:italic;font-size:13px;color:#8C7C6C}
+.vocab-example{font-family:var(--serif);font-size:13px;line-height:1.65;color:#6F6255}
 .spk.on{color:#7E9C72;background:var(--sage-soft);border-color:#D9E7D2}
 .vocab.on .spk{background:#F4EDFB;border-color:#E4D8F2;color:#8E77AE}
 
@@ -600,10 +631,9 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     <section class="card" id="sec-article">
       <div class="card-head">
         <h2><span class="idx">01</span>静读原文</h2>
-        <button class="chip-btn" id="zh-toggle" type="button" aria-pressed="false" aria-controls="essay-zh">中文对照</button>
+        <span class="count">每段可展开对照译文</span>
       </div>
       <div class="essay" id="essay-en"></div>
-      <div class="essay-zh" id="essay-zh" hidden></div>
     </section>
 
     <section class="card" id="sec-vocab">
@@ -611,7 +641,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         <h2><span class="idx">02</span>核心词汇</h2>
         <span class="count" id="vocab-count"></span>
       </div>
-      <p class="hint">点一下卡片翻面看释义，点小喇叭听发音。</p>
+      <p class="hint">核心意思在上，短语与例句在下；点小喇叭听发音。</p>
       <div class="vocab-list" id="vocab-list"></div>
     </section>
 
@@ -989,35 +1019,48 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   function renderArticle(article) {
     var topic = article.topic || {};
-    var essay = article.essay || {};
 
     setText('#topic-zh', text(topic.zh) || '今日精读');
     setText('#topic-en', text(topic.en));
-    document.title = (text(topic.zh) || '今日精读') + ' · 每日精读';
 
     var enBox = $('#essay-en');
     enBox.innerHTML = '';
     essaySentences = [];
-    var body = text(essay.en).replace(/\s+/g, ' ');
-    var sentences = body.match(/[^.!?]+[.!?]+["')\]]?/g);
-    if (!sentences || !sentences.length) sentences = body ? [body] : [];
-    sentences.forEach(function (item, index) {
-      var p = document.createElement('p');
-      p.lang = 'en';
-      p.className = 'essay-s';
-      p.setAttribute('data-i', String(index));
-      p.textContent = item.trim();
-      enBox.appendChild(p);
-      essaySentences.push({ el: p, text: item.trim() });
-    });
 
-    var zhBox = $('#essay-zh');
-    zhBox.innerHTML = '';
-    text(essay.zh).split(/\n+/).forEach(function (line) {
-      if (!line.trim()) return;
-      var p = document.createElement('p');
-      p.textContent = line.trim();
-      zhBox.appendChild(p);
+    var paragraphs = Array.isArray(article.paragraphs) ? article.paragraphs : [];
+    // 兼容旧结构（essay.en / essay.zh），避免历史 daily.json 白屏
+    if (!paragraphs.length && article.essay) {
+      paragraphs = [{ en: article.essay.en, zh: article.essay.zh }];
+    }
+
+    paragraphs.forEach(function (para, index) {
+      if (!para || !text(para.en)) return;
+
+      var block = document.createElement('div');
+      block.className = 'para';
+
+      var en = document.createElement('p');
+      en.lang = 'en';
+      en.className = 'para-en essay-s';
+      en.setAttribute('data-i', String(index));
+      en.textContent = text(para.en);
+      block.appendChild(en);
+      essaySentences.push({ el: en, text: text(para.en) });
+
+      if (text(para.zh)) {
+        var fold = document.createElement('details');
+        fold.className = 'para-zh';
+        var sum = document.createElement('summary');
+        sum.textContent = '对照译文';
+        var zh = document.createElement('p');
+        zh.className = 'para-zh-text';
+        zh.textContent = text(para.zh);
+        fold.appendChild(sum);
+        fold.appendChild(zh);
+        block.appendChild(fold);
+      }
+
+      enBox.appendChild(block);
     });
   }
 
@@ -1072,86 +1115,48 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     return btn;
   }
 
-  /* 读到文章末尾，第一个小动作才算完成 */  function watchArticle() {
-    var sec = $('#sec-article');
-    if (!sec) return;
-    var onScroll = function () {
-      if (sec.getBoundingClientRect().bottom < window.innerHeight * 0.62) {
-        state.read = true;
-        syncSteps();
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  var toggleZh = $('#zh-toggle');
-  if (toggleZh) {
-    toggleZh.addEventListener('click', function () {
-      var box = $('#essay-zh');
-      var open = toggleZh.getAttribute('aria-pressed') === 'true';
-      box.hidden = open;
-      toggleZh.setAttribute('aria-pressed', open ? 'false' : 'true');
-      toggleZh.textContent = open ? '中文对照' : '收起中文';
+  /* 读完原文 / 翻过词汇区，对应的小动作才算完成 */
+  function watchProgress() {
+    [['#sec-article', 'read'], ['#sec-vocab', 'vocab']].forEach(function (pair) {
+      var sec = $(pair[0]);
+      if (!sec) return;
+      var onScroll = function () {
+        if (sec.getBoundingClientRect().bottom < window.innerHeight * 0.62) {
+          state[pair[1]] = true;
+          syncSteps();
+          window.removeEventListener('scroll', onScroll);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
     });
   }
 
   function renderVocab(list) {
     var box = $('#vocab-list');
     box.innerHTML = '';
-    var opened = {};
     var total = list.length;
 
-    list.forEach(function (item, index) {
-      var card = document.createElement('div');
-      card.className = 'vocab';
+    list.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'vocab-card';
 
-      var flip = document.createElement('button');
-      flip.className = 'v-flip';
-      flip.type = 'button';
-      flip.setAttribute('aria-pressed', 'false');
-
-      var front = document.createElement('span');
-      front.className = 'v-face v-front';
       var word = document.createElement('span');
-      word.className = 'v-word';
+      word.className = 'vocab-word';
       word.textContent = text(item.word);
-      var phon = document.createElement('span');
-      phon.className = 'v-phonetic';
-      phon.textContent = text(item.phonetic);
-      var hint = document.createElement('span');
-      hint.className = 'v-hint';
-      hint.textContent = '点一下看释义';
-      front.appendChild(word);
-      if (text(item.phonetic)) front.appendChild(phon);
-      front.appendChild(hint);
 
-      var back = document.createElement('span');
-      back.className = 'v-face v-back';
-      var meaning = document.createElement('span');
-      meaning.className = 'v-meaning';
+      var meaning = document.createElement('p');
+      meaning.className = 'vocab-meaning';
       meaning.textContent = text(item.meaning);
-      back.appendChild(meaning);
-      if (text(item.example)) {
-        var example = document.createElement('span');
-        example.className = 'v-ex';
-        example.lang = 'en';
-        example.textContent = text(item.example);
-        back.appendChild(example);
-      }
 
-      flip.appendChild(front);
-      flip.appendChild(back);
+      var phrase = document.createElement('p');
+      phrase.className = 'vocab-phrase';
+      phrase.lang = 'en';
+      phrase.textContent = text(item.phrase);
 
-      flip.addEventListener('click', function () {
-        var on = !card.classList.contains('on');
-        card.classList.toggle('on', on);
-        flip.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (on) opened[index] = true;
-        else delete opened[index];
-        if (Object.keys(opened).length >= total) state.vocab = true;
-        syncSteps();
-      });
+      var example = document.createElement('p');
+      example.className = 'vocab-example';
+      example.lang = 'en';
+      example.textContent = text(item.example);
 
       var spk = document.createElement('button');
       spk.className = 'spk';
@@ -1165,14 +1170,16 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         speak(text(item.word), spk);
       });
 
-      card.appendChild(flip);
       card.appendChild(spk);
+      card.appendChild(word);
+      card.appendChild(meaning);
+      if (text(item.phrase)) card.appendChild(phrase);
+      if (text(item.example)) card.appendChild(example);
       card.appendChild(backLink('回看原文', item.word));
       box.appendChild(card);
     });
 
     setText('#vocab-count', total + ' 个');
-    state.vocab = total === 0;
     syncSteps();
   }
 
@@ -1502,16 +1509,16 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     if (main) main.hidden = false;
     var nav = $('.steps');
     if (nav) nav.hidden = false;
-    watchArticle();
+    watchProgress();
   }
 
   function hasShape(data) {
-    return !!data
-      && isPlainObject(data.article)
-      && isPlainObject(data.article.essay)
+    if (!data || !isPlainObject(data.article) || !Array.isArray(data.vocabulary)) return false;
+    if (Array.isArray(data.article.paragraphs) && data.article.paragraphs.length) return true;
+    // 兼容旧结构
+    return isPlainObject(data.article.essay)
       && typeof data.article.essay.en === 'string'
-      && data.article.essay.en.trim().length > 0
-      && Array.isArray(data.vocabulary);
+      && data.article.essay.en.trim().length > 0;
   }
 
   var loading = false;
@@ -1535,9 +1542,10 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
           return;
         }
         var total = Number(report.total);
+        var max = Number(report.max) || 20;
         if (!isFinite(total)) return;
-        chip.textContent = '教研质检 ' + total + '/' + (report.max || 20);
-        chip.className = 'qchip ' + (total >= 18 ? 'good' : total >= 14 ? 'mid' : 'low');
+        chip.textContent = '教研质检 ' + total + '/' + max;
+        chip.className = 'qchip ' + (total >= max * 0.9 ? 'good' : total >= max * 0.7 ? 'mid' : 'low');
         chip.title = report.suggestions || '';
         chip.hidden = false;
       })

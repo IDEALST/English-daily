@@ -53,6 +53,7 @@ npm ci
 # .env 里放 DOUBAO_API_KEY（已在 .gitignore 中，不会外泄）
 DOUBAO_API_KEY=xxx FORCE=1 npm run generate
 DOUBAO_API_KEY=xxx npm run eval      # 质检当日内容 → eval-report.json
+npm run check                        # 改动审核：语法 / 结构 / 五维评分 / 单文件约束
 ```
 
 `FORCE=1` 会跳过"今天已生成"的幂等检查。不带它的定时任务永远幂等。

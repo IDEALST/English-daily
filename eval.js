@@ -19,7 +19,7 @@ const IN_FILE = path.join(__dirname, 'daily.json');
 const OUT_FILE = path.join(__dirname, 'eval-report.json');
 const TMP_FILE = path.join(__dirname, '.eval-report.tmp.json');
 
-const MAX_SCORE = 20;
+const MAX_SCORE = 25;
 
 const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负责给「每日精读」内容做质检。
 请严格按下面的 Rubric 给内容打分，每项 1-5 分（1=差，3=合格，5=优秀）：
@@ -27,7 +27,8 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
 1. vocabulary_match：给出的 10 个核心词是否全部出现在范文原文中（词形变化可视为命中），且是否属于四级高频词而非初中基础词。
 2. sentence_valid：长难句的主谓宾拆解（含第二分句，如有）是否准确，中文翻译是否与句子对应。
 3. exercise_accuracy：细节题的答案是否唯一，解析是否正确，干扰项是否合理（有没有“原文没提”的脑补项）。
-4. word_count：范文词数是否在 150-170 之间（参考给出的客观词数，容忍连字符/缩写的差异）。
+4. word_count：全文词数是否在 150-170 之间（参考给出的客观词数，容忍连字符/缩写的差异）。
+5. difficulty_match：整体难度是否符合“大学英语四级偏上”。如果大量出现六级/考研超纲词、长难句过于晦涩，或反过来通篇初中词汇，都要打低分。
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释：
 {
@@ -35,7 +36,8 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
     "vocabulary_match": 1-5,
     "sentence_valid": 1-5,
     "exercise_accuracy": 1-5,
-    "word_count": 1-5
+    "word_count": 1-5,
+    "difficulty_match": 1-5
   },
   "suggestions": "一句到两句可执行的改进建议（不超过 60 字）"
 }`;
@@ -54,6 +56,11 @@ function readDaily() {
 }
 
 function essayText(data) {
+  const paragraphs = data && data.article && data.article.paragraphs;
+  if (Array.isArray(paragraphs)) {
+    return paragraphs.map(function (p) { return (p && p.en) || ''; }).join(' ');
+  }
+  // 兼容旧结构
   return (data && data.article && data.article.essay && data.article.essay.en) || '';
 }
 
@@ -101,7 +108,7 @@ function objectiveChecks(data) {
 function buildJudgeInput(data, checks) {
   const compact = {
     topic: data.article && data.article.topic,
-    essay: data.article && data.article.essay,
+    paragraphs: data.article && data.article.paragraphs,
     vocabulary: data.vocabulary,
     longSentence: data.longSentence,
     grammar: data.grammar,
@@ -129,12 +136,12 @@ function extractJsonObject(raw) {
 }
 
 function normalizeScores(scores) {
-  const keys = ['vocabulary_match', 'sentence_valid', 'exercise_accuracy', 'word_count'];
+  const keys = ['vocabulary_match', 'sentence_valid', 'exercise_accuracy', 'word_count', 'difficulty_match'];
   const out = {};
   keys.forEach(function (key) {
     const value = Number(scores && scores[key]);
     if (!Number.isFinite(value) || value < 1 || value > 5) {
-      throw new Error('评分字段非法：' + key + '=' + scores && scores[key]);
+      throw new Error('评分字段非法：' + key + '=' + (scores ? scores[key] : undefined));
     }
     out[key] = Math.round(value);
   });
