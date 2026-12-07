@@ -1,123 +1,134 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否应该为专注核心发展，拒绝仅为攒综测分参与的低价值凑数活动",
-      "en": "Should College Students Turn Down Low-Value Activities That Only Offer Comprehensive Evaluation (CE) Credits"
+      "zh": "大学生是否应被允许使用AI工具辅助完成课程作业",
+      "en": "Should College Students Be Allowed to Use AI Tools for Course Assignment Support"
     },
-    "essay": {
-      "en": "Nowadays, a growing number of college students face a striking dilemma: whether to skip low-value, credit-granting activities solely to pad their comprehensive evaluation (CE) scores. Critics of turning down these activities will argue that every tiny CE point accumulates to shape final rankings, which directly decide access to scholarships and postgraduate referral eligibility. They emphasize that falling even 0.1 points short of a cutoff can cost thousands of yuan in annual grants, a risk few students are willing to take. But this argument overlooks a critical hidden cost: most such activities require 3 to 5 hours of sitting through unengaging lectures or mindless volunteer work, time that could be invested in internships or academic projects that build tangible, career-ready skills. A reasonable stance is not to reject all credit-earning activities outright, but to filter out those requiring more than one hour of time, only joining low-effort options that do not eat into core development priorities.",
-      "zh": "如今，越来越多的大学生面临一个非常现实的两难困境：是否要跳过那些低价值、可加综测分的活动，只为攒综测成绩。反对拒绝这类活动的人会提出，每一个微小的综测分都会累积起来影响最终排名，而排名直接决定了学生能否获得奖学金和推免资格。他们强调，哪怕比入围分数线低0.1分，都可能损失数千元的年度奖助学金，这是很少有学生愿意承担的风险。但这一观点忽略了一个关键的隐形成本：这类活动大多需要3到5小时坐在毫无吸引力的讲座里，或是参与无意义的志愿工作，而这些时间本可以投入到实习或学术项目中，积累真正可用的求职技能。一个合理的立场不是完全拒绝所有可加分的活动，而是筛掉那些耗时超过1小时的项目，只参与不占用核心发展时间的低投入选项。"
-    }
+    "paragraphs": [
+      {
+        "en": "Enforcing total bans on AI writing tools has become a default rule in many college courses, as instructors fear students will outsource core thinking to algorithms and hand in AI-generated work as their own original effort. This hardline stance, supporters argue, protects the rigor of longstanding academic evaluation systems.",
+        "zh": "在许多大学课程中，全面禁用AI写作工具已成为默认规则，因为授课教师担心学生将核心思考环节外包给算法，把AI生成的内容作为自己的原创成果提交。支持者认为，这种强硬立场能维护长期沿用的学术评价体系的严谨性。"
+      },
+      {
+        "en": "Critics of AI permissibility push back with the strongest argument: without a hard ban, students will skip the painful iterative process of drafting and revising, losing the ability to structure coherent arguments or express personal views clearly. But this argument misses a key blind spot: many students already use AI as a polished search engine, to clarify confusing concepts or fix awkward sentence structures, rather than to copy entire paragraphs wholesale.",
+        "zh": "反对允许使用AI的人往往会抛出最有力的论据：如果没有硬性禁令，学生就会跳过起草、反复修改的痛苦打磨过程，丧失构建连贯论证、清晰表达个人观点的能力。但这一论点忽略了一个关键盲区：许多学生其实已经把AI当作升级版的搜索引擎，用来厘清困惑的概念、修正生硬的句子结构，而非整段抄袭内容。"
+      },
+      {
+        "en": "A fair middle ground is not blanket permission or total ban, but clear guidelines. Students may use AI for pre-writing brainstorming and language polishing, but must disclose all AI usage at the end of their assignments, and take full responsibility for the core arguments they present.",
+        "zh": "合理的折中方案既不是全面允许，也不是彻底禁止，而是出台清晰的使用规则。学生可以用AI完成写作前的头脑风暴和语言润色，但必须在作业末尾披露所有AI使用情况，并对自己呈现的核心观点负全部责任。"
+      }
+    ]
   },
   "vocabulary": [
     {
-      "word": "dilemma",
-      "phonetic": "/dɪˈlemə/",
-      "meaning": "n. 两难困境；核心搭配：face a dilemma, resolve a dilemma",
-      "example": "When choosing between a paid off-campus internship and a national academic competition, many junior students face a dilemma."
+      "word": "outsource",
+      "meaning": "v. 外包，将核心环节交由他人/机器完成",
+      "phrase": "outsource core tasks to sb./sth.",
+      "example": "Many campus club leaders outsource event poster design to members with design skills to cut down preparation time."
     },
     {
-      "word": "pad",
-      "phonetic": "/pæd/",
-      "meaning": "v. 凑数堆砌（分数、简历内容）；核心搭配：pad one’s resume, pad evaluation scores",
-      "example": "Many new job seekers pad their resumes with trivial club experience to leave a better impression on recruiters."
+      "word": "hardline",
+      "meaning": "adj. 强硬的，不妥协的",
+      "phrase": "hardline stance on sth.",
+      "example": "The college management took a hardline stance on using unqualified high-power electrical appliances in dormitories."
     },
     {
-      "word": "accumulate",
-      "phonetic": "/əˈkjuːmjəleɪt/",
-      "meaning": "v. 累积、积聚；核心搭配：accumulate experience, accumulate credits",
-      "example": "Long-term reading practice helps students accumulate solid vocabulary reserves for English tests."
+      "word": "rigor",
+      "meaning": "n. 严谨性，严格的标准",
+      "phrase": "academic rigor",
+      "example": "Top graduate programs pay special attention to cultivating students' research rigor during postgraduate training."
     },
     {
-      "word": "eligibility",
-      "phonetic": "/ˌelɪdʒəˈbɪləti/",
-      "meaning": "n. 资格、合格性；核心搭配：meet eligibility requirements, retain eligibility",
-      "example": "Students must maintain a 3.0 GPA to keep their eligibility for the university’s exchange program."
+      "word": "iterative",
+      "meaning": "adj. 迭代的，反复逐步完善的",
+      "phrase": "iterative learning process",
+      "example": "Mastering practical English writing is an iterative process that requires constant revision and adjustment."
     },
     {
-      "word": "cutoff",
-      "phonetic": "/ˈkʌtɒf/",
-      "meaning": "n. 入围/录取分数线；核心搭配：score cutoff, reach the cutoff",
-      "example": "This year’s CET-4 score cutoff for the English honors class is 580 points."
+      "word": "coherent",
+      "meaning": "adj. 连贯的，条理清晰的",
+      "phrase": "coherent logical argument",
+      "example": "An excellent debate participant can always deliver a coherent response even under sudden on-site questioning."
     },
     {
-      "word": "overlook",
-      "phonetic": "/ˌəʊvəˈlʊk/",
-      "meaning": "v. 忽略、忽视；核心搭配：overlook hidden costs, overlook key details",
-      "example": "Many students overlook the long-term value of lab practice when chasing short-term credit rewards."
+      "word": "blind spot",
+      "meaning": "n. 认知盲区，未被察觉的问题",
+      "phrase": "key blind spot in existing policies",
+      "example": "Many campus canteens have a blind spot regarding the dietary needs of students with common food allergies."
     },
     {
-      "word": "tangible",
-      "phonetic": "/ˈtændʒəbl/",
-      "meaning": "adj. 切实的、可感知的；核心搭配：tangible benefits, tangible progress",
-      "example": "Three months of consistent fitness training will bring tangible improvements to your physical condition."
+      "word": "clarify",
+      "meaning": "v. 澄清，厘清模糊的概念",
+      "phrase": "clarify confusing points",
+      "example": "The teaching assistant held a 20-minute extra session after class to clarify confusing concepts from the macroeconomics lecture."
     },
     {
-      "word": "outright",
-      "phonetic": "/ˈaʊtraɪt/",
-      "meaning": "adv. 完全地、彻底地；核心搭配：refuse outright, reject outright",
-      "example": "Few students will turn down the opportunity to work with a top industry mentor outright."
+      "word": "awkward",
+      "meaning": "adj. 生硬的，不流畅的",
+      "phrase": "awkward sentence structure",
+      "example": "Beginners in academic English writing often produce awkward expressions when trying to use advanced vocabulary."
     },
     {
-      "word": "filter out",
-      "phonetic": "/ˈfɪltə(r) aʊt/",
-      "meaning": "短语动词 筛除、过滤掉；核心搭配：filter out invalid information, filter out low-value options",
-      "example": "When choosing part-time jobs, you should filter out posts that require upfront arbitrary service fees."
+      "word": "wholesale",
+      "meaning": "adv. 不加区分地，大规模地",
+      "phrase": "copy content wholesale",
+      "example": "Students who copy online course essays wholesale will face formal penalties for academic dishonesty."
     },
     {
-      "word": "eat into",
-      "phonetic": "/iːt ˈɪntə/",
-      "meaning": "短语动词 侵占（时间、资源）；核心搭配：eat into study time, eat into savings",
-      "example": "Long daily commutes to off-campus classes often eat into students’ time for self-directed review."
+      "word": "disclose",
+      "meaning": "v. 披露，公开相关信息",
+      "phrase": "disclose usage information",
+      "example": "All participants in the campus psychological survey are required to disclose their basic demographic information voluntarily."
     }
   ],
   "longSentence": {
-    "sentence": "Critics of turning down these activities will argue that every tiny CE point accumulates to shape final rankings, which directly decide access to scholarships and postgraduate referral eligibility.",
+    "sentence": "Critics of AI permissibility push back with the strongest argument: without a hard ban, students will skip the painful iterative process of drafting and revising, losing the ability to structure coherent arguments or express personal views clearly.",
     "breakdown": {
-      "subject": "Critics of turning down these activities",
-      "verb": "will argue",
-      "object": "every tiny CE point accumulates to shape final rankings (the object clause led by conjunction that)",
-      "rest": "The conjunction that introduces the object clause, which carries the core viewpoint of the critics"
+      "subject": "Critics of unrestricted AI writing access",
+      "verb": "push back",
+      "object": "the core argument supporting strict AI bans",
+      "rest": "with the claim that unregulated AI use erodes core learning outcomes"
     },
     "secondClause": {
-      "subject": "which (referring to the final rankings mentioned above)",
-      "verb": "decide",
-      "adverbial": "directly, followed by the object ‘access to scholarships and postgraduate referral eligibility’"
+      "subject": "students",
+      "verb": "will skip",
+      "adverbial": "in the absence of a hard ban on AI tools, gradually losing the capacity to build coherent arguments and articulate personal views clearly"
     },
-    "zh": "反对拒绝这类低价值活动的人会提出，每一个微小的综测分都会累积起来影响最终排名，而排名直接决定了学生能否获得奖学金与推免资格。"
+    "zh": "反对无限制使用AI写作工具的批评者往往会提出支持严格禁令的核心论据：如果没有对AI工具的硬性约束，学生就会跳过起草、反复修改的打磨过程，逐渐丧失构建连贯论证、清晰表达个人观点的能力。"
   },
   "grammar": {
-    "point": "现在分词作后置定语",
-    "explanation": "如果被修饰的名词是后面动作的主动发出者，就可以把带who/which的冗长定语从句简化成现在分词短语放在名词后面，让句子更紧凑",
-    "example": "Students preparing for the postgraduate entrance exam usually balance daily class tasks and targeted review schedules."
+    "point": "现在分词短语作自然而然的结果状语",
+    "explanation": "当主句的动作会顺理成章带来某个非刻意计划的结果时，就可以用动词的-ing形式接在主句后面说明这个结果，不需要额外加连词。",
+    "example": "Many college students scroll short videos for several hours every night, leaving almost no time for focused review and adequate sleep."
   },
   "detailQuestions": [
     {
-      "question": "According to the critics of rejecting low-value CE activities, what consequence will a student face if they miss the ranking cutoff by 0.1 points?",
+      "question": "What is the common default rule adopted by many college courses regarding AI writing tools?",
       "options": [
-        "A. Losing the chance to join a top corporate internship",
-        "B. Losing thousands of yuan in annual grant funding",
-        "C. Being permanently disqualified from postgraduate referral",
-        "D. Needing to complete extra volunteer work the next semester"
+        "A. Permitting students to use AI only for final draft polishing",
+        "B. Imposing a complete ban on any use of AI writing tools",
+        "C. Awarding extra credits for students who use AI for assignments",
+        "D. Requiring AI-generated work to be marked as fully original"
       ],
       "answer": "B",
-      "explanation": "原文反方部分明确提到，差0.1分达到排名cutoff就可能损失数千元的年度奖助学金，B为正确选项。A错误，原文并未将实习机会与差0.1分的后果绑定；C错误，原文仅说明排名影响当前的奖学金、推免资格获得，并非永久取消资格；D错误，原文没有提及需要补做志愿时长，属于学生基于日常认知的脑补陷阱。"
+      "explanation": "原文第一段明确提到全面禁用AI写作工具是许多课程的默认规则，B选项与原文表述完全匹配。A选项是第三段提到的折中使用规则，属于跨段混淆的常见脑补陷阱；C、D选项与原文对AI使用的保守态度完全相反，属于无中生有的错误选项。"
     },
     {
-      "question": "What is the author’s recommended stance toward CE credit activities?",
+      "question": "What key blind spot does the author identify in the arguments of AI ban supporters?",
       "options": [
-        "A. Reject all such activities completely to save time for academic growth",
-        "B. Participate in every available activity to maximize CE ranking",
-        "C. Only join low-time-cost activities that do not occupy core development time",
-        "D. Prioritize cash-reward activities over activities that only offer CE points"
+        "A. Supporters overestimate students' ability to detect AI-generated content",
+        "B. Supporters fail to notice that most students use AI to clarify concepts and fix sentences rather than copy work wholesale",
+        "C. Supporters ignore that AI tools are inaccessible to low-income college students",
+        "D. Supporters do not realize that existing academic evaluation systems are fully outdated"
       ],
-      "answer": "C",
-      "explanation": "原文最后作者明确提出，合理的立场不是完全拒绝所有加分活动，而是筛掉耗时超过1小时的项目，只参与不占用核心发展时间的低投入选项，C正确。A错误，与原文“not to reject all credit-earning activities outright”的表述完全矛盾；B错误，作者明确要求筛除高耗时的低价值活动，并非全盘参与；D错误，原文从未提及活动的现金回报属性，属于无依据的脑补干扰项。"
+      "answer": "B",
+      "explanation": "原文第二段明确指出，批评者的论点忽略了很多学生使用AI的真实场景是厘清概念、修正句子，而非整段抄袭，B选项是对原文的准确概括。A选项的“检测AI内容的能力”原文未提及，属于偷换概念；C选项的“AI工具可及性问题”无中生有；D选项的“学术评价体系过时”是对第一段内容的过度延伸，属于脑补错误。"
     }
   ],
   "translation": {
-    "zh": "他们强调，哪怕比入围分数线低0.1分，都可能损失数千元的年度奖助学金，这是很少有学生愿意承担的风险。",
-    "en": "They emphasize that falling even 0.1 points short of a cutoff can cost thousands of yuan in annual grants, a risk few students are willing to take."
+    "zh": "合理的折中方案既不是全面允许，也不是彻底禁止，而是出台清晰的使用规则。",
+    "en": "A fair middle ground is not blanket permission or total ban, but clear guidelines for responsible AI use."
   },
-  "generatedAt": "2026-12-06T16:51:55.723Z"
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T13:53:03.137Z"
 }
