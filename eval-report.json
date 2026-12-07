@@ -1,7 +1,7 @@
 {
   "ok": true,
   "date": "2026-12-07",
-  "generatedAt": "2026-12-07T13:34:45.917Z",
+  "generatedAt": "2026-12-07T13:45:56.367Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
@@ -11,7 +11,7 @@
   },
   "total": 20,
   "max": 20,
-  "suggestions": "可优化长难句拆解的从句嵌套关系说明，进一步帮助读者理清句子结构。",
+  "suggestions": "可优化长难句拆解中宾语从句的说明表述，避免歧义，帮助学生清晰理解句子逻辑。",
   "evidence": {
     "essayWordCount": 155,
     "vocabularyCount": 10,
