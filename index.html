@@ -1542,7 +1542,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
           return;
         }
         var total = Number(report.total);
-        var max = Number(report.max) || 20;
+        var max = Number(report.max) || 25;
         if (!isFinite(total)) return;
         chip.textContent = '教研质检 ' + total + '/' + max;
         chip.className = 'qchip ' + (total >= max * 0.9 ? 'good' : total >= max * 0.7 ? 'mid' : 'low');
