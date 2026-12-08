@@ -1,133 +1,154 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否应当为满足综测要求参与低价值志愿活动",
-      "en": "Whether College Students Should Join Low-Value Volunteer Activities to Meet Comprehensive Assessment Requirements"
+      "zh": "大学生能否将刷短视频内容视为有效的自主学习",
+      "en": "Whether College Students Can Regard Scrolling Short Video Clips as Effective Independent Learning"
     },
     "paragraphs": [
       {
-        "en": "Nowadays, most Chinese universities incorporate volunteer service hours into the student comprehensive evaluation system. Nearly 60% of surveyed students admit they joined low-gain activities, like distributing campus flyers or moving event supplies, just to meet the minimum hour requirement. Many argue these activities are a total waste of time and the corresponding credit rule should be scrapped immediately.",
-        "zh": "当前国内多数高校将志愿时长纳入学生综合评价体系，近60%受访学生坦言曾参与过收获寥寥的活动，比如在校园发传单、为活动搬运物资，只是为了满足最低时长要求。不少人认为这类活动纯粹浪费时间，相关学分规则应当立刻废止。"
+        "en": "Many college students now argue that mindlessly scrolling short video platforms can count as valid independent learning, rather than a total waste of time. They point out that most platforms now host condensed course clips, skill tutorials and academic sharing from top educators, which take only 1 to 5 minutes to finish.",
+        "zh": "如今许多大学生认为，无节制刷短视频平台的内容算得上有效的自主学习，而非纯粹的时间浪费。他们指出，多数平台现在都入驻了顶尖教育者发布的精简课程片段、技能教程与学术分享，单条内容仅需1到5分钟就能看完。"
       },
       {
-        "en": "Defenders of the current rule would argue even low-value volunteer tasks help introverted students adapt to teamwork and foster basic responsibility, far better than total disengagement from public affairs. But this logic overlooks a critical blind spot: these credit-chasing participants usually go through the motions, building no real empathy for service recipients and gaining no practical skills, while equating volunteer work with a transaction for credits.",
-        "zh": "现有规则的支持者会提出，哪怕是低价值的志愿任务，也能帮助内向学生适应团队协作、培养基础责任感，这远比完全不参与公共事务要好。但这一逻辑忽略了关键盲区：这些为学分参与的学生通常全程应付了事，既没有建立对服务对象的真正共情，也学不到实用技能，反而会把志愿工作等同于换取学分的交易。"
+        "en": "Defenders of this habit further claim that fragmented learning fits their tight class schedules perfectly, as they can absorb knowledge between classes or while waiting for meals, without blocking out large chunks of time.",
+        "zh": "支持这种习惯的人还进一步提出，碎片化学习完全适配他们紧凑的课程表，学生可以在课间、等餐的间隙吸收知识，无需腾出大段连续时间。"
       },
       {
-        "en": "I do not advocate fully scrapping volunteer hour requirements. Instead, schools should shift evaluation criteria from \"total hours\" to \"participation depth\", excluding perfunctory low-value tasks from credit calculation, so volunteer work can return to its original public welfare essence.",
-        "zh": "我并不主张完全取消志愿时长要求。相反，学校应当把评价标准从“累计时长”转向“参与深度”，将敷衍凑数的低价值任务排除在学分计算范围外，让志愿工作回归原本的公益本质。"
+        "en": "Critics will certainly argue that short videos are designed to grab attention with fast cuts and algorithmic recommendations, leaving little room for deep logical thinking. But even if we admit a small number of high-quality clips carry useful information, most students fail to filter addictive entertainment content, eventually scrolling for hours without retaining structured knowledge. We can only treat short video clips as a supplementary trigger for learning, rather than a replacement for systematic focused study.",
+        "zh": "持批判态度的人自然会提出，短视频的快节奏剪辑与算法推荐机制本质是为了抓取用户注意力，几乎不给深度逻辑思考留空间。但即便我们承认少量优质片段确实承载实用信息，多数学生也无法过滤掉令人上瘾的娱乐内容，最终刷了几小时却记不住任何成体系的知识。我们只能把短视频内容当作学习的补充触发渠道，绝不能替代成体系的专注学习。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "incorporate",
-      "meaning": "v. 把…纳入，包含",
-      "phrase": "incorporate sth into sth",
-      "example": "Many course designers incorporate real industry case studies into teaching plans to boost students’ practical skills."
+      "word": "condensed",
+      "meaning": "adj. 精简的，压缩凝练的",
+      "phrase": "condensed learning materials",
+      "phrase_zh": "精简版学习材料",
+      "example": "Many online course platforms release condensed learning materials for students preparing for final term papers.",
+      "example_zh": "很多在线课程平台会为准备期末论文的学生发布精简版学习材料。"
     },
     {
-      "word": "comprehensive",
-      "meaning": "adj. 综合的，全面的",
-      "phrase": "comprehensive evaluation system",
-      "example": "The student affairs office launched a comprehensive mental health screening for all new undergraduates this semester."
+      "word": "fragmented",
+      "meaning": "adj. 碎片化的，不成体系的",
+      "phrase": "fragmented information acquisition",
+      "phrase_zh": "碎片化信息获取",
+      "example": "Relying only on fragmented information acquisition will make it hard for you to build a clear career planning roadmap.",
+      "example_zh": "只靠碎片化信息获取会让你很难搭建清晰的职业规划路线图。"
     },
     {
-      "word": "scrap",
-      "meaning": "v. 废止，取消（规则、计划等）",
-      "phrase": "scrap an outdated rule",
-      "example": "The university decided to scrap the outdated 23:00 dorm curfew after collecting feedback from over 1000 students."
+      "word": "absorb",
+      "meaning": "v. 吸收（知识、信息）",
+      "phrase": "absorb core knowledge efficiently",
+      "phrase_zh": "高效吸收核心知识",
+      "example": "Reading professional books in a quiet library helps you absorb core knowledge efficiently without constant distractions.",
+      "example_zh": "在安静的图书馆阅读专业书籍，能帮你不受持续干扰地高效吸收核心知识。"
     },
     {
-      "word": "foster",
-      "meaning": "v. 培养，促进（品质、能力等）",
-      "phrase": "foster a sense of responsibility",
-      "example": "Group community projects can help foster teenagers’ awareness of public welfare contribution."
+      "word": "retain",
+      "meaning": "v. 记住，长期保留（信息）",
+      "phrase": "retain key information for a long time",
+      "phrase_zh": "长时间记住关键信息",
+      "example": "Taking handwritten notes is a practical method to retain key information for a long time during review.",
+      "example_zh": "复习时手写笔记是能帮你长时间记住关键信息的实用方法。"
     },
     {
-      "word": "disengagement",
-      "meaning": "n. 脱离，不参与",
-      "phrase": "disengagement from public affairs",
-      "example": "Long-term immersion in short-form content often leads to young people’s disengagement from deep reading activities."
+      "word": "supplementary",
+      "meaning": "adj. 补充性的，辅助的",
+      "phrase": "supplementary learning resources",
+      "phrase_zh": "补充性学习资源",
+      "example": "The college learning center opens a special zone to provide supplementary learning resources for students with academic difficulties.",
+      "example_zh": "高校学习中心开辟了专属区域，为有学业困难的学生提供补充性学习资源。"
     },
     {
-      "word": "overlook",
-      "meaning": "v. 忽略，忽视",
-      "phrase": "overlook a critical blind spot",
-      "example": "Many part-time job applicants overlook the hidden trap of signing labor contracts without clear pay clauses."
+      "word": "replacement",
+      "meaning": "n. 替代物，替代方式",
+      "phrase": "a valid replacement for in-person interaction",
+      "phrase_zh": "线下互动的有效替代方式",
+      "example": "Online group discussions are convenient, but they are never a valid replacement for in-person interaction between research partners.",
+      "example_zh": "线上小组讨论很便捷，但绝对不能替代科研合作者之间的线下互动。"
     },
     {
-      "word": "perfunctory",
-      "meaning": "adj. 敷衍的，草率的",
-      "phrase": "perfunctory task performance",
-      "example": "The internship supervisor can easily tell when an intern is putting in perfunctory work on assigned tasks."
+      "word": "filter",
+      "meaning": "v. 筛选，过滤（信息、内容）",
+      "phrase": "filter low-quality online content",
+      "phrase_zh": "筛选低质量网络内容",
+      "example": "Teenagers should learn to filter low-quality online content to avoid being misled by exaggerated advertisements.",
+      "example_zh": "青少年应该学会筛选低质量的网络内容，避免被夸张的广告误导。"
     },
     {
-      "word": "transaction",
-      "meaning": "n. 交易，业务",
-      "phrase": "a transaction for mutual benefits",
-      "example": "Many young consumers avoid overpriced brand stores because they dislike the cold, profit-driven transaction vibe."
+      "word": "chunk",
+      "meaning": "n. 大块，相当大的数量",
+      "phrase": "large chunks of leisure time",
+      "phrase_zh": "大段闲暇时间",
+      "example": "Many undergraduates spend large chunks of leisure time honing their professional skills instead of mindlessly hanging out.",
+      "example_zh": "很多本科生把大段闲暇时间用来打磨专业技能，而不是无目的地闲逛。"
     },
     {
-      "word": "shift",
-      "meaning": "v. 转变，转移（重心、标准等）",
-      "phrase": "shift the focus from quantity to quality",
-      "example": "The career center decided to shift its guidance focus from resume polishing to long-term career planning for senior students."
+      "word": "addictive",
+      "meaning": "adj. 使人上瘾的，令人沉迷的",
+      "phrase": "addictive online entertainment content",
+      "phrase_zh": "易上瘾的网络娱乐内容",
+      "example": "The app sets a daily usage reminder to prevent young users from indulging in addictive online entertainment content.",
+      "example_zh": "该应用设置了每日使用提醒，防止年轻用户沉迷于易上瘾的网络娱乐内容。"
     },
     {
-      "word": "essence",
-      "meaning": "n. 本质，精髓",
-      "phrase": "return to the original essence",
-      "example": "The photography club adjusted its activity plan to return to the essence of recording daily life, rather than chasing viral social media content."
+      "word": "systematic",
+      "meaning": "adj. 系统的，成体系的",
+      "phrase": "systematic academic training",
+      "phrase_zh": "系统的学术训练",
+      "example": "Participating in the undergraduate innovation program helps students receive systematic academic training during their college years.",
+      "example_zh": "参与本科生创新项目能帮助学生在大学期间接受系统的学术训练。"
     }
   ],
   "longSentence": {
-    "sentence": "But this logic overlooks a critical blind spot: these credit-chasing participants usually go through the motions, building no real empathy for service recipients and gaining no practical skills, while equating volunteer work with a transaction for credits.",
+    "sentence": "But even if we admit a small number of high-quality clips carry useful information, most students fail to filter addictive entertainment content, eventually scrolling for hours without retaining structured knowledge.",
     "breakdown": {
-      "subject": "this logic",
-      "verb": "overlooks",
-      "object": "a critical blind spot",
-      "rest": "a colon followed by detailed explanation of the blind spot"
+      "subject": "most students",
+      "verb": "fail",
+      "object": "to filter addictive entertainment content",
+      "rest": "eventually scrolling for hours without retaining structured knowledge (present participle phrase as result adverbial)"
     },
     "secondClause": {
-      "subject": "these credit-chasing participants",
-      "verb": "go through",
-      "adverbial": "usually, with parallel present participle phrases as accompanying description (building no real empathy for service recipients, gaining no practical skills, while equating volunteer work with a transaction for credits)"
+      "subject": "we",
+      "verb": "admit",
+      "adverbial": "introduced by the concessive conjunction \"even if\", with the object clause \"a small number of high-quality clips carry useful information\""
     },
-    "zh": "但这一逻辑忽略了关键盲区：这些为学分参与的学生通常全程应付了事，既没有建立对服务对象的真正共情，也学不到实用技能，反而会把志愿工作等同于换取学分的交易。"
+    "zh": "但即便我们承认少量优质片段确实承载实用信息，多数学生也无法过滤掉令人上瘾的娱乐内容，最终刷了几小时却记不住任何成体系的知识。"
   },
   "grammar": {
-    "point": "现在分词作伴随状语",
-    "explanation": "当句子主语同时发出另一个次要的、和谓语动作同时发生的附带动作时，就可以用现在分词（doing）引导的短语放在句末，不用额外加连词或搭建新的主谓结构。",
-    "example": "Many college students spend over 2 hours a day scrolling short videos, wasting a large amount of time that should be reserved for exam review."
+    "point": "现在分词作自然结果状语",
+    "explanation": "当主句讲完一个已经发生的动作，后面接这个动作顺理成章带出的直接结果时，不用额外加so或者and连接，直接把表示结果的动词变成ing形式放在主句末尾，就能让句子更紧凑流畅，不用拆成两个独立句子。",
+    "example": "Many college students stay up late to cram for final exams, suffering from constant fatigue the whole next day."
   },
   "detailQuestions": [
     {
-      "question": "According to the first paragraph, what do nearly 60% of surveyed students admit?",
+      "question": "According to the defenders of short video learning, what is the core advantage of fragmented learning mentioned in the article?",
       "options": [
-        "A. They fully support the current volunteer hour credit rule in comprehensive evaluation",
-        "B. They have joined low-value activities just to meet the minimum volunteer hour requirement",
-        "C. They think distributing campus flyers is a highly meaningful volunteer experience",
-        "D. They are willing to pay money to meet the volunteer hour requirement without participating"
+        "A. It can completely replace systematic classroom teaching for most students",
+        "B. It fits students’ tight schedules without requiring large continuous time blocks",
+        "C. It helps students build a structured knowledge framework far more efficiently",
+        "D. It pushes students to join offline study groups on a regular basis"
       ],
       "answer": "B",
-      "explanation": "正确选项对应第一段明确提到的受访学生为满足最低时长要求参与低收获活动的内容；A错误，第一段提到不少学生认为这类活动是时间浪费，并非支持现有规则；C错误，原文指出这类发传单的活动是无实际收获的低价值活动，并非有意义；D错误，原文完全未提及花钱买时长的内容，属于常见的脑补陷阱。"
+      "explanation": "B选项对应第二段原文提到的碎片化学习适配紧凑课程表、无需腾出大段连续时间的表述，是正确答案。A选项错误，文中从未提及碎片化学习能完全替代课堂教学，属于读者自行脑补的极端表述；C选项错误，搭建结构化知识框架是反方指出的碎片化学习的核心盲区，并非正方提到的优势；D选项错误，全文未涉及线下学习小组的相关内容，属于无关干扰项。"
     },
     {
-      "question": "What is the author’s proposed solution to the current problem of low-value volunteer activities?",
+      "question": "What is the author’s final stance on treating short video clips as valid independent learning?",
       "options": [
-        "A. Completely remove all volunteer hour requirements from the comprehensive evaluation system",
-        "B. Increase the minimum required volunteer hours to filter out perfunctory participants",
-        "C. Adjust the evaluation standard to prioritize participation depth rather than total accumulated hours",
-        "D. Mandate all students to complete long-term off-campus community service projects"
+        "A. It should be fully promoted as the most time-efficient learning mode for all students",
+        "B. It can be treated as a supplementary trigger for learning rather than a replacement for systematic study",
+        "C. It is a total waste of time that should be completely prohibited across all campuses",
+        "D. It is equally effective as in-person classroom learning for the majority of users"
       ],
-      "answer": "C",
-      "explanation": "正确选项对应第三段提到的将评价标准从累计时长转向参与深度的建议；A错误，作者明确表示不主张完全取消志愿时长要求；B错误，原文未提及提高最低时长要求，反而提出要排除低价值的凑数任务；D错误，作者未要求强制学生参与校外长期服务，属于脱离原文的过度脑补陷阱。"
+      "answer": "B",
+      "explanation": "B选项对应第三段最后作者明确提出的立场，即短视频内容只能作为学习的补充触发渠道，不能替代成体系的专注学习，是正确答案。A选项错误，作者指出短视频容易让人沉迷、无法形成系统知识，并不认可它是最高效的学习模式；C选项错误，作者辩证看待短视频的价值，并未主张全面禁止，属于极端化的脑补内容；D选项错误，作者明确指出短视频学习无法替代系统学习，并不认为它和线下课堂学习效果相当。"
     }
   ],
   "translation": {
-    "zh": "不少人认为这类活动纯粹浪费时间，相关学分规则应当立刻废止。",
-    "en": "Many argue these activities are a total waste of time and the corresponding credit rule should be scrapped immediately."
+    "zh": "支持这种习惯的人还进一步提出，碎片化学习完全适配他们紧凑的课程表，学生可以在课间、等餐的间隙吸收知识，无需腾出大段连续时间。",
+    "en": "Defenders of this habit further claim that fragmented learning fits their tight class schedules perfectly, as they can absorb knowledge between classes or while waiting for meals, without blocking out large chunks of time."
   },
-  "generatedAt": "2026-12-07T16:52:08.005Z"
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T12:48:58.440Z"
 }
