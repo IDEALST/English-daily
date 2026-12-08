@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const OpenAI = require('openai');
 
 const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
@@ -168,6 +169,33 @@ function writeReport(report) {
   fs.renameSync(TMP_FILE, OUT_FILE);
 }
 
+function requestViaCurl(apiKey, model, messages) {
+  const body = JSON.stringify({
+    model: model,
+    temperature: 0.2,
+    max_tokens: 800,
+    messages: messages
+  });
+  const out = execFileSync('curl', [
+    '-sS', '--max-time', '120',
+    '-H', 'Authorization: Bearer ' + apiKey,
+    '-H', 'Content-Type: application/json',
+    '--data-binary', body,
+    BASE_URL + '/chat/completions'
+  ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 130000 });
+
+  let json;
+  try {
+    json = JSON.parse(out);
+  } catch (err) {
+    throw new Error('curl 返回不是 JSON：' + String(out).slice(0, 200));
+  }
+  if (json.error) throw new Error('API error: ' + (json.error.message || JSON.stringify(json.error)));
+  const content = json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+  if (!content) throw new Error('curl 返回中没有 content');
+  return content;
+}
+
 async function judge(apiKey, model, data, checks) {
   const client = new OpenAI({
     apiKey: apiKey,
@@ -176,21 +204,31 @@ async function judge(apiKey, model, data, checks) {
     maxRetries: 2
   });
 
-  const completion = await client.chat.completions.create({
-    model: model,
-    temperature: 0.2,
-    max_tokens: 800,
-    messages: [
-      { role: 'system', content: JUDGE_PROMPT },
-      { role: 'user', content: buildJudgeInput(data, checks) }
-    ]
-  });
+  const messages = [
+    { role: 'system', content: JUDGE_PROMPT },
+    { role: 'user', content: buildJudgeInput(data, checks) }
+  ];
 
-  const raw = completion
-    && completion.choices
-    && completion.choices[0]
-    && completion.choices[0].message
-    && completion.choices[0].message.content;
+  let raw;
+  try {
+    const completion = await client.chat.completions.create({
+      model: model,
+      temperature: 0.2,
+      max_tokens: 800,
+      messages: messages
+    });
+    raw = completion
+      && completion.choices
+      && completion.choices[0]
+      && completion.choices[0].message
+      && completion.choices[0].message.content;
+  } catch (err) {
+    const msg = String((err && err.message) || err);
+    if (!/Connection error|ECONNRESET|ECONNREFUSED|ETIMEDOUT|socket hang up|fetch failed|EAI_AGAIN/i.test(msg)) throw err;
+    // 与 generate.js 相同：runner 上 SDK 会被间歇性重置，curl 兜底。
+    console.log('[eval] SDK 连接失败，改用 curl 兜底…');
+    raw = requestViaCurl(apiKey, model, messages);
+  }
 
   if (!raw) throw new Error('裁判模型没有返回内容');
 
