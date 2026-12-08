@@ -1,11 +1,23 @@
 {
-  "ok": false,
+  "ok": true,
   "date": "2026-12-08",
-  "generatedAt": "2026-12-08T12:49:01.959Z",
+  "generatedAt": "2026-12-08T12:51:19.297Z",
   "model": "doubao-seed-2-1-lite-260915",
-  "error": "Connection error.",
-  "scores": null,
-  "total": null,
+  "scores": {
+    "vocabulary_match": 5,
+    "sentence_valid": 5,
+    "exercise_accuracy": 5,
+    "word_count": 5,
+    "difficulty_match": 5
+  },
+  "total": 25,
   "max": 25,
-  "suggestions": ""
+  "suggestions": "可适当补充核心词的真题语境示例，或增加1道推理类题目丰富练习层次。",
+  "evidence": {
+    "essayWordCount": 162,
+    "vocabularyCount": 10,
+    "missingWords": [],
+    "detailQuestionCount": 2,
+    "badAnswerIndexes": []
+  }
 }
