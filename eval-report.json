@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T12:51:19.297Z",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-08T16:54:08.203Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
@@ -12,11 +12,13 @@
   },
   "total": 25,
   "max": 25,
-  "suggestions": "可适当补充核心词的真题语境示例，或增加1道推理类题目丰富练习层次。",
+  "suggestions": "可将原文中“financial boundaries”调整为单数以精准匹配核心词，方便学习者对应记忆。",
   "evidence": {
-    "essayWordCount": 162,
+    "essayWordCount": 165,
     "vocabularyCount": 10,
-    "missingWords": [],
+    "missingWords": [
+      "boundary"
+    ],
     "detailQuestionCount": 2,
     "badAnswerIndexes": []
   }
