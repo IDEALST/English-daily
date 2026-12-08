@@ -344,6 +344,15 @@ async function generate() {
     throw new Error('JSON 解析失败（' + err.message + '）。原始输出片段：' + snippet);
   }
 
+  // 单词卡展示规范：word 一律转小写（模型偶尔会输出 Abandon / ABANDON）。
+  if (Array.isArray(data.vocabulary)) {
+    data.vocabulary.forEach(function (item) {
+      if (item && typeof item.word === 'string') {
+        item.word = item.word.trim().toLowerCase();
+      }
+    });
+  }
+
   validatePayload(data);
 
   // 给前端一个「这份内容是哪天生成的」，用于提示过期。

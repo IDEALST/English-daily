@@ -336,12 +336,18 @@ main{margin-top:18px}
 .vocab-card .link-back{justify-self:start;margin:2px 0 0}
 .vocab-word{
   font-family:var(--serif);
-  font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  font-size:12.5px;letter-spacing:.04em;
   color:#B08A6B;
 }
 .vocab-meaning{font-size:17px;font-weight:700;line-height:1.45;color:#3C332C}
 .vocab-phrase{font-family:var(--serif);font-style:italic;font-size:13px;color:#8C7C6C}
 .vocab-example{font-family:var(--serif);font-size:13px;line-height:1.65;color:#6F6255}
+.vocab-meaning,.vocab-phrase,.vocab-example,
+.detail-q,.detail-opt,.detail-exp,.trans-zh,
+.grammar-point,.grammar-explain,.long-zh,.fold summary span{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
 .spk.on{color:#7E9C72;background:var(--sage-soft);border-color:#D9E7D2}
 .vocab.on .spk{background:#F4EDFB;border-color:#E4D8F2;color:#8E77AE}
 
@@ -387,7 +393,7 @@ main{margin-top:18px}
   overflow-wrap:anywhere;
 }
 .parts{display:flex;flex-direction:column;gap:7px;margin:13px 0 0}
-.part{display:grid;grid-template-columns:46px 1fr;gap:9px;align-items:start}
+.part{display:grid;grid-template-columns:64px 1fr;gap:9px;align-items:start}
 .part dt{
   padding:2px 0;
   font-size:10.5px;font-weight:700;letter-spacing:.06em;
@@ -438,7 +444,7 @@ textarea{
   min-height:104px;
   padding:12px 13px;
   font-family:var(--serif);
-  font-size:15px;line-height:1.65;
+  font-size:16px;line-height:1.65;
   color:#3F352E;
   background:#FFFDFA;
   border:1px solid #EEDFCC;
@@ -597,6 +603,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   .v-flip{height:122px}
   .essay p{font-size:16px}
   .step{font-size:11.5px}
+  .part{grid-template-columns:56px 1fr;gap:7px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -796,25 +803,34 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     });
   }
 
-  /* ---------------- 连续打卡：昨天来过 +1，断签重置 1 ---------------- */
+  /* ---------------- 连续打卡：只在「完成当天全部动作」时累计 ---------------- */
 
-  var streak = store.read(STREAK_KEY, null, checkStreak);
+  var STREAK_STEPS = ['read', 'vocab', 'long', 'detail', 'trans'];
+
+  function wasCheckinYesterday() {
+    var saved = store.read('dsh-en-progress', null, isPlainObject);
+    if (!saved || typeof saved.date !== 'string') return false;
+    var savedNo = keyToDayNumber(saved.date);
+    if (savedNo === null || savedNo !== TODAY_NO - 1) return false;
+    return STREAK_STEPS.every(function (key) { return !!saved[key]; });
+  }
+
+  var streak = store.read(STREAK_KEY, null, checkStreak) || { last: '', days: 0 };
   var checkin = $('#checkin');
   var streakEl = $('#streak');
 
   (function initStreak() {
-    if (streak && streak.last !== TODAY) {
-      var lastNo = keyToDayNumber(streak.last);
-      var gap = lastNo === null ? 999 : TODAY_NO - lastNo;
-      streak = { last: TODAY, days: gap === 1 ? streak.days + 1 : 1 };
+    var lastNo = streak.last ? keyToDayNumber(streak.last) : null;
+    // 断签（最后完成日早于昨天）：旧连续记录作废，等今天完成重新从 1 开始。
+    if (lastNo !== null && lastNo < TODAY_NO - 1) {
+      streak = { last: streak.last, days: 0 };
       store.write(STREAK_KEY, streak);
-    } else if (!streak) {
-      streak = { last: TODAY, days: 1 };
-      store.write(STREAK_KEY, streak);
+    } else if (lastNo === null && !streak.last) {
+      streak.days = 0;
     }
   })();
 
-  streakEl.textContent = '连续 ' + streak.days + ' 天';
+  streakEl.textContent = '连续 ' + (streak.days || 0) + ' 天';
   $('#date-chip').textContent = bjLabel();
 
   /* 第几天：给错题本用的编号，不是内容切换 */
@@ -930,6 +946,14 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       if (done >= STEP_KEYS.length) {
         checkin.textContent = '今日已打卡';
         checkin.classList.add('ok');
+        // 只有当天全部完成才累计连续天数；昨天完成过才 +1，否则从 1 开始。
+        if (streak.last !== TODAY) {
+          var prevNo = streak.last ? keyToDayNumber(streak.last) : null;
+          streak.days = (prevNo !== null && prevNo === TODAY_NO - 1) ? (streak.days || 0) + 1 : 1;
+          streak.last = TODAY;
+          store.write(STREAK_KEY, streak);
+          if (streakEl) streakEl.textContent = '连续 ' + streak.days + ' 天';
+        }
       } else {
         checkin.textContent = '已完成 ' + done + '/' + STEP_KEYS.length;
         checkin.classList.remove('ok');
@@ -1009,7 +1033,15 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   var essaySentences = [];
 
   function text(str) {
-    return typeof str === 'string' ? str.trim() : '';
+    var s = typeof str === 'string' ? str.trim() : '';
+    return s
+      .replace(/\*\*([^*]+)\*\*/g, '$1')   // **bold**
+      .replace(/__([^_]+)__/g, '$1')        // __italic__
+      .replace(/\*([^*]+)\*/g, '$1')         // *italic*
+      .replace(/`([^`]+)`/g, '$1')           // `code`
+      .replace(/^#{1,6}\s*/gm, '')           // 行首标题号
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function setText(sel, value) {
@@ -1142,7 +1174,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
       var word = document.createElement('span');
       word.className = 'vocab-word';
-      word.textContent = text(item.word);
+      word.textContent = text(item.word).toLowerCase();
 
       var meaning = document.createElement('p');
       meaning.className = 'vocab-meaning';
@@ -1586,7 +1618,10 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   /* ---------------- 启动 ---------------- */
 
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState === 'visible' && !daily) load();
+    if (document.visibilityState !== 'visible') return;
+    // 跨零点回到前台：日期键已过期，直接重载以按新的一天重新初始化。
+    if (bjToday() !== TODAY) { window.location.reload(); return; }
+    if (!daily) load();
   });
 
   window.addEventListener('pagehide', function () {
