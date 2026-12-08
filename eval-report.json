@@ -1,23 +1,11 @@
 {
-  "ok": true,
+  "ok": false,
   "date": "2026-12-08",
-  "generatedAt": "2026-12-07T16:53:18.252Z",
+  "generatedAt": "2026-12-08T12:49:01.959Z",
   "model": "doubao-seed-2-1-lite-260915",
-  "scores": {
-    "vocabulary_match": 4,
-    "sentence_valid": 4,
-    "exercise_accuracy": 5,
-    "word_count": 5,
-    "difficulty_match": 4
-  },
-  "total": 22,
+  "error": "Connection error.",
+  "scores": null,
+  "total": null,
   "max": 25,
-  "suggestions": "可将核心词中2个六级超纲词替换为四级高频词，补全长难句第二分句的宾语拆解。",
-  "evidence": {
-    "essayWordCount": 163,
-    "vocabularyCount": 10,
-    "missingWords": [],
-    "detailQuestionCount": 2,
-    "badAnswerIndexes": []
-  }
+  "suggestions": ""
 }
