@@ -31,7 +31,7 @@ flowchart LR
 | `index.html` | 全部前端。560 行样式 + 880 行逻辑，全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
 | `generate.js` | 调模型、清洗输出、校验结构、原子写文件 | 改 schema 必须同步 `validatePayload` |
 | `eval.js` | 教研主任 Prompt 给当日内容打分，产出 `eval-report.json` | 改评分项要同步前端徽章 |
-| `eval-report.json` | 当日质检分（满分 20），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
+| `eval-report.json` | 当日质检分（满分 25），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
 | `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
 | `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
 | `retro/` | 复盘系统，见下 | — |
@@ -68,11 +68,12 @@ npm run check                        # 改动审核：语法 / 结构 / 五维�
 | `retro/weeks/` | 这周哪一次修得最冤？ | 每周日，5 分钟 |
 | `docs/LEARNING.md` | 我到底会了什么？有没有证据？ | 想不起来某处为什么这么写时；面试前 |
 | `docs/INTERVIEW.md` | 怎么把经历讲成故事？ | 面试前 |
+| `docs/PRD.md` | 为什么做、给谁做、不做什么、怎么算成功？ | 改功能前；面试前 |
 
 `retro/EXAMPLE-WEEK.md` 是一份手写的样板，说明「一份能用的复盘」长什么样。
 `retro/weeks/` 由机器独占，每次运行覆盖同名周 —— 手写的东西不要放进去。
 
 前两个是**失败驱动**：从踩过的坑倒推规则，只增不改。
-后两个是**能力驱动**：从代码证据正推掌握程度，诚实标注边界。
+后三个是**能力驱动**：从代码证据正推掌握程度，诚实标注边界。
 
 设计原则：**机器负责提议，人只做一步合并。** 复盘不是为了留档，是为了让下一个坑更早被发现。
