@@ -78,9 +78,12 @@ try {
     if (html.indexOf('id="' + id + '"') === -1) fail('缺少 id=' + id);
   });
 
-  const scriptCount = (html.match(/<script\b/g) || []).length;
-  if (scriptCount === 1) ok('单文件内联脚本（1 个 script）'); else fail('script 数量异常：' + scriptCount);
-  if (/<script[^>]+src=/i.test(html)) fail('出现外链脚本'); else ok('无外链脚本');
+  const inlineScripts = (html.match(/<script(?![^>]*\bsrc=)/g) || []).length;
+  if (inlineScripts === 1) ok('单文件内联脚本（1 个 inline script）'); else fail('内联 script 数量异常：' + inlineScripts);
+  if (/<script[^>]+src="https?:/i.test(html)) fail('出现远程外链脚本');
+  else ok('无远程外链脚本');
+  if (/<script[^>]+src="\.\/daily\.js"/.test(html)) ok('已接入 daily.js（file:// 兜底）');
+  else warn('未接入 daily.js，file:// 双击可能仍是空态');
   if (/<link[^>]+href="https?:/i.test(html)) fail('出现外部样式'); else ok('无外部样式');
   if (/\.vocab-card\s*\{/.test(html)) ok('新词汇卡样式存在'); else fail('缺少 .vocab-card 样式');
   if (/\.para-zh\s*\{/.test(html)) ok('分段译文折叠样式存在'); else fail('缺少 .para-zh 样式');

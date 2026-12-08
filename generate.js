@@ -32,7 +32,7 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - vocabulary：10 个四级核心词汇/短语，必须来自范文。
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
-     * 每个词必须给出 4 个字段：word（单词）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、example（脱离原文自造的例句，不要照抄原句）。
+     * 每个词必须给出 6 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）。短语与例句的中文必须一一对应，不要意译跑偏。
    - longSentence：从范文中挑 1 个典型长难句，给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
    - grammar：从范文中提炼 1 个语法点，用一句大白话讲清楚（避免老师腔），例句要换成与原文主题不同的新句子。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；answer 用 A/B/C/D 字母；explanation 说明为什么对、其他为什么错，并点出常见脑补陷阱。
@@ -54,7 +54,9 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
       "word": "word1",
       "meaning": "adj. 中文核心意思",
       "phrase": "核心短语/搭配",
-      "example": "脱离原文自造的例句"
+      "phrase_zh": "短语的中文翻译",
+      "example": "脱离原文自造的例句",
+      "example_zh": "例句的中文翻译"
     }
   ],
   "longSentence": {
@@ -182,6 +184,9 @@ function validatePayload(data) {
     assertString(item.meaning, 'vocabulary[' + index + '].meaning');
     assertString(item.phrase, 'vocabulary[' + index + '].phrase');
     assertString(item.example, 'vocabulary[' + index + '].example');
+    // 新字段：短语/例句的中文翻译。历史数据没有，做可选兼容；新生成应尽量都有。
+    if (item.phrase_zh != null) assertString(item.phrase_zh, 'vocabulary[' + index + '].phrase_zh');
+    if (item.example_zh != null) assertString(item.example_zh, 'vocabulary[' + index + '].example_zh');
   });
 
   if (!data.longSentence || typeof data.longSentence !== 'object') throw new Error('缺少 longSentence');
@@ -362,6 +367,13 @@ async function generate() {
   // 先写临时文件再原子改名，避免生成到一半时 daily.json 被写坏。
   fs.writeFileSync(TMP_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
   fs.renameSync(TMP_FILE, OUT_FILE);
+
+  // file:// 双击打开时 fetch 会被 CORS 拦；额外产出一份脚本版数据，供前端兜底。
+  fs.writeFileSync(
+    path.join(__dirname, 'daily.js'),
+    'window.__DAILY__ = ' + JSON.stringify(data) + ';\n',
+    'utf8'
+  );
 
   return data;
 }

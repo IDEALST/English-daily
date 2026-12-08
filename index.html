@@ -241,11 +241,11 @@ main{margin-top:18px}
 .essay-zh[hidden]{display:none}
 
 /* ---------------- 第二块：词汇（翻转卡） ---------------- */
-.vocab-list{display:flex;flex-direction:column;gap:9px}
+.vocab-list{display:flex;flex-direction:column;gap:10px}
 .vocab{position:relative;perspective:900px}
 .v-flip{
   position:relative;
-  display:block;width:100%;height:116px;
+  display:grid;width:100%;
   padding:0;
   text-align:left;
   background:transparent;
@@ -254,14 +254,16 @@ main{margin-top:18px}
   cursor:pointer;
   transform-style:preserve-3d;
   -webkit-transform-style:preserve-3d;
-  transition:transform .52s cubic-bezier(.3,1.1,.4,1);
+  transition:transform .5s cubic-bezier(.3,1.1,.4,1);
   -webkit-tap-highlight-color:transparent;
 }
 .vocab.on .v-flip{transform:rotateY(180deg)}
+/* 两个面叠在同一格：卡高取较高的一面，背面内容再长也不会被裁掉 */
 .v-face{
-  position:absolute;inset:0;
+  grid-area:1/1;
+  min-width:0;
   display:flex;flex-direction:column;justify-content:center;
-  padding:13px 56px 13px 14px;
+  padding:14px 52px 14px 15px;
   border-radius:16px;
   border:1px solid #F0E3D3;
   background:linear-gradient(160deg,#FFFDFA,#FFF8F1);
@@ -269,35 +271,53 @@ main{margin-top:18px}
   backface-visibility:hidden;
   overflow:hidden;
 }
-.v-front{gap:3px}
+.v-front{gap:4px}
 .v-back{
   transform:rotateY(180deg);
   background:linear-gradient(160deg,#FBF6FF,#F6F1FC);
   border-color:#E7DDF3;
-  padding:13px 50px 13px 14px;
-  gap:5px;
+  justify-content:flex-start;
+  gap:2px;
 }
+/* 正面：单词一律小写（不做任何 text-transform），核心意思用大字 */
 .v-word{
   font-family:var(--serif);
-  font-size:20px;font-weight:700;line-height:1.25;
-  color:#3C332C;
-  overflow-wrap:anywhere;
+  font-size:14px;font-weight:600;line-height:1.3;
+  letter-spacing:.04em;
+  color:#B08A6B;
+  text-transform:none;
+  overflow-wrap:anywhere;word-break:break-word;
 }
 .v-phonetic{font-size:12.5px;letter-spacing:.01em;color:#A89280}
-.v-hint{font-size:11px;color:#C4B2A0;margin-top:2px}
+.v-hint{font-size:11px;color:#C4B2A0;margin-top:3px}
 .v-meaning{
-  font-size:13.5px;font-weight:600;line-height:1.5;color:#5B4A78;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:19px;font-weight:700;line-height:1.45;color:#3C332C;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+/* 背面：英文在上，对应中文紧跟其下 */
+.v-phrase{
+  font-family:var(--serif);font-style:italic;
+  font-size:13.5px;line-height:1.55;color:#5B4A78;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.v-phrase-zh{
+  font-size:12.5px;line-height:1.55;color:#8A7969;
+  margin-bottom:5px;
+  overflow-wrap:anywhere;word-break:break-word;
 }
 .v-ex{
   font-family:var(--serif);
-  font-size:12.5px;line-height:1.5;color:#8B7C90;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:13px;line-height:1.6;color:#5C4B3D;
+  overflow-wrap:anywhere;word-break:break-word;
 }
+.v-ex-zh{
+  font-size:12.5px;line-height:1.6;color:#8A7969;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.v-empty{font-size:12.5px;line-height:1.6;color:#B3A292}
 .spk{
-  position:absolute;top:50%;right:4px;
-  width:44px;height:44px;
-  margin-top:-22px;
+  position:absolute;top:9px;right:9px;
+  width:40px;height:40px;
   display:grid;place-items:center;
   color:#B08A6B;
   background:#FFF6EC;
@@ -307,10 +327,9 @@ main{margin-top:18px}
   z-index:2;
   transition:transform .2s var(--spring),background-color .2s ease,color .2s ease;
 }
-.spk svg{width:19px;height:19px;display:block}
+.spk svg{width:18px;height:18px;display:block}
 .spk:active{transform:scale(.9)}
-.vocab .link-back{display:none;margin:6px 2px 0}
-.vocab.on .link-back{display:inline-flex}
+.vocab .link-back{margin:6px 2px 0}
 
 /* ---------- 分段文章 + 新词汇卡 ---------- */
 .para{margin:0 0 16px}
@@ -600,7 +619,8 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 @media (max-width:359px){
   .shell{padding:0 12px 30px}
   .card{padding:15px 13px 16px}
-  .v-flip{height:122px}
+  .v-face{padding:13px 48px 13px 13px}
+  .v-meaning{font-size:18px}
   .essay p{font-size:16px}
   .step{font-size:11.5px}
   .part{grid-template-columns:56px 1fr;gap:7px}
@@ -648,7 +668,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         <h2><span class="idx">02</span>核心词汇</h2>
         <span class="count" id="vocab-count"></span>
       </div>
-      <p class="hint">核心意思在上，短语与例句在下；点小喇叭听发音。</p>
+      <p class="hint">点一下卡片翻面：正面是单词和核心意思，背面是短语与例句；右上角小喇叭听发音。</p>
       <div class="vocab-list" id="vocab-list"></div>
     </section>
 
@@ -722,6 +742,8 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- file:// 兜底数据：由 generate.js 一起产出（window.__DAILY__ = {...}），双击打开也能看 -->
+<script src="./daily.js"></script>
 <script>
 (function () {
   'use strict';
@@ -772,11 +794,27 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   var TODAY = bjKey();
   var TODAY_NO = bjDayNumber();
 
+  /* ---------------- 小提示（放在存储之前：初始化阶段的写入失败也要能提示） ---------------- */
+
+  var toastEl = $('#toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    if (!toastEl) return false;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+    return true;
+  }
+
   /* ---------------- 本地存储 ---------------- */
 
   function isPlainObject(v) {
     return !!v && typeof v === 'object' && !Array.isArray(v);
   }
+
+  var storeWarned = false;
 
   var store = {
     read: function (key, fallback, check) {
@@ -789,7 +827,12 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       } catch (err) { return fallback; }
     },
     write: function (key, value) {
-      try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (err) { /* 隐身模式也能看 */ }
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // 隐私模式 / 存储被禁用：只提示一次，不反复弹，也不打断阅读。
+        if (!storeWarned && toast('当前浏览器无法保存记录，刷新后会丢')) storeWarned = true;
+      }
     }
   };
 
@@ -959,19 +1002,6 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         checkin.classList.remove('ok');
       }
     }
-  }
-
-  /* ---------------- 小提示 ---------------- */
-
-  var toastEl = $('#toast');
-  var toastTimer = null;
-
-  function toast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add('on');
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
   }
 
   /* ---------------- 发音：Web Speech API ---------------- */
@@ -1163,51 +1193,115 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     });
   }
 
+  /* ---------------- 词汇翻转卡 ---------------- */
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  /** 喇叭图标：用 createElementNS 画，不走 innerHTML */
+  function speakerIcon() {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+
+    var body = document.createElementNS(SVG_NS, 'path');
+    body.setAttribute('d', 'M4 9.6h3.1L12 5.5v13l-4.9-4.1H4z');
+    body.setAttribute('fill', 'currentColor');
+    body.setAttribute('opacity', '.9');
+
+    var wave = document.createElementNS(SVG_NS, 'path');
+    wave.setAttribute('d', 'M15.4 9.2a4 4 0 010 5.6M17.9 6.7a7.4 7.4 0 010 10.6');
+    wave.setAttribute('stroke', 'currentColor');
+    wave.setAttribute('stroke-width', '1.6');
+    wave.setAttribute('stroke-linecap', 'round');
+
+    svg.appendChild(body);
+    svg.appendChild(wave);
+    return svg;
+  }
+
+  function line(cls, value, lang) {
+    var el = document.createElement('span');
+    el.className = cls;
+    if (lang) el.lang = lang;
+    el.textContent = value;
+    return el;
+  }
+
   function renderVocab(list) {
     var box = $('#vocab-list');
-    box.innerHTML = '';
+    if (!box) return;
+    box.textContent = '';
     var total = list.length;
 
     list.forEach(function (item) {
+      var raw = item || {};
+      // 单词一律小写展示；朗读用同一个词。
+      var wordText = text(raw.word).toLowerCase();
+      var meaningText = text(raw.meaning);
+      var phraseText = text(raw.phrase);
+      var phraseZh = text(raw.phrase_zh);   // 旧数据没有这个字段：为空就不渲染
+      var exampleText = text(raw.example);
+      var exampleZh = text(raw.example_zh); // 同上
+
       var card = document.createElement('article');
-      card.className = 'vocab-card';
+      card.className = 'vocab';
 
-      var word = document.createElement('span');
-      word.className = 'vocab-word';
-      word.textContent = text(item.word).toLowerCase();
+      var flip = document.createElement('button');
+      flip.type = 'button';
+      flip.className = 'v-flip';
+      flip.setAttribute('aria-pressed', 'false');
+      flip.setAttribute('aria-label', '翻转词汇卡：' + (wordText || '单词'));
 
-      var meaning = document.createElement('p');
-      meaning.className = 'vocab-meaning';
-      meaning.textContent = text(item.meaning);
+      /* 正面：单词 + 核心意思（大字） */
+      var front = document.createElement('span');
+      front.className = 'v-face v-front';
+      front.appendChild(line('v-word', wordText, 'en'));
+      if (meaningText) front.appendChild(line('v-meaning', meaningText));
+      front.appendChild(line('v-hint', '点一下看短语与例句'));
 
-      var phrase = document.createElement('p');
-      phrase.className = 'vocab-phrase';
-      phrase.lang = 'en';
-      phrase.textContent = text(item.phrase);
+      /* 背面：短语 + 短语中文，例句 + 例句中文（中文紧跟对应英文） */
+      var back = document.createElement('span');
+      back.className = 'v-face v-back';
+      back.setAttribute('aria-hidden', 'true');
+      if (phraseText) {
+        back.appendChild(line('v-phrase', phraseText, 'en'));
+        if (phraseZh) back.appendChild(line('v-phrase-zh', phraseZh));
+      }
+      if (exampleText) {
+        back.appendChild(line('v-ex', exampleText, 'en'));
+        if (exampleZh) back.appendChild(line('v-ex-zh', exampleZh));
+      }
+      if (!phraseText && !exampleText) {
+        back.appendChild(line('v-empty', '这条还没有短语和例句'));
+      }
 
-      var example = document.createElement('p');
-      example.className = 'vocab-example';
-      example.lang = 'en';
-      example.textContent = text(item.example);
+      flip.appendChild(front);
+      flip.appendChild(back);
 
-      var spk = document.createElement('button');
-      spk.className = 'spk';
-      spk.type = 'button';
-      spk.setAttribute('aria-label', '朗读 ' + text(item.word));
-      spk.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-        + '<path d="M4 9.6h3.1L12 5.5v13l-4.9-4.1H4z" fill="currentColor" opacity=".9"/>'
-        + '<path d="M15.4 9.2a4 4 0 010 5.6M17.9 6.7a7.4 7.4 0 010 10.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
-        + '</svg>';
-      spk.addEventListener('click', function () {
-        speak(text(item.word), spk);
+      // 按钮原生支持 Enter / Space 触发 click，键盘翻转不需要额外监听。
+      flip.addEventListener('click', function () {
+        var on = !card.classList.contains('on');
+        card.classList.toggle('on', on);
+        flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        front.setAttribute('aria-hidden', on ? 'true' : 'false');
+        back.setAttribute('aria-hidden', on ? 'false' : 'true');
       });
 
+      var spk = document.createElement('button');
+      spk.type = 'button';
+      spk.className = 'spk';
+      spk.setAttribute('aria-label', '朗读 ' + (wordText || '单词'));
+      spk.appendChild(speakerIcon());
+      // 喇叭是卡片的兄弟节点而不是子节点，点击不会冒泡到翻转按钮上；再显式断一次保险。
+      spk.addEventListener('click', function (e) {
+        e.stopPropagation();
+        speak(wordText, spk);
+      });
+
+      card.appendChild(flip);
       card.appendChild(spk);
-      card.appendChild(word);
-      card.appendChild(meaning);
-      if (text(item.phrase)) card.appendChild(phrase);
-      if (text(item.example)) card.appendChild(example);
-      card.appendChild(backLink('回看原文', item.word));
+      card.appendChild(backLink('回看原文', raw.word));
       box.appendChild(card);
     });
 
@@ -1555,10 +1649,17 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   var loading = false;
 
+  /** file:// 兜底数据：generate.js 会把同一份内容写成 window.__DAILY__。 */
+  function fallbackDaily() {
+    var data = window.__DAILY__;
+    return hasShape(data) ? data : null;
+  }
+
   /** 教研质检徽章：读取 eval-report.json，失败静默（不打扰阅读）。 */
   function loadQuality(dataDate) {
     var chip = $('#quality-chip');
-    if (!chip || typeof window.fetch !== 'function') return;
+    // file:// 下 fetch 必然报错并污染控制台，直接跳过；徽章本来就只是锦上添花。
+    if (!chip || typeof window.fetch !== 'function' || window.location.protocol === 'file:') return;
     window.fetch('./eval-report.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1588,13 +1689,28 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     if (loading) return;
     loading = true;
 
-    var tip = window.location.protocol === 'file:'
-      ? '直接双击打开时浏览器会拦住本地数据读取，用本地服务器打开就能看到今天的文章。'
+    var isFile = window.location.protocol === 'file:';
+    var tip = isFile
+      ? '双击打开时浏览器会拦住本地 JSON 读取；等仓库里生成 daily.js 之后，双击也能直接看。'
       : '';
 
-    if (typeof window.fetch !== 'function') {
+    /** fetch 不可用或失败时的统一出口：有 window.__DAILY__ 就直接渲染。 */
+    function useFallback() {
+      var data = fallbackDaily();
       loading = false;
-      showPlaceholder('今日文章准备中', '这个浏览器有点旧，换一个再来看今天的文章。', tip);
+      if (data) {
+        daily = data;
+        renderAll(data);
+        return;
+      }
+      showPlaceholder('今日文章准备中', '今天的内容还在路上，晚点再来看看。', tip);
+    }
+
+    // file:// 下 fetch 一定被拦，先走兜底数据，避免控制台报错。
+    if (isFile) { useFallback(); return; }
+
+    if (typeof window.fetch !== 'function') {
+      useFallback();
       return;
     }
 
@@ -1609,10 +1725,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         loading = false;
         renderAll(data);
       })
-      .catch(function () {
-        loading = false;
-        showPlaceholder('今日文章准备中', '今天的内容还在路上，晚点再来看看。', tip);
-      });
+      .catch(function () { useFallback(); });
   }
 
   /* ---------------- 启动 ---------------- */
