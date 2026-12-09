@@ -1,24 +1,22 @@
 {
   "ok": true,
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-08T16:54:08.203Z",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-09T16:53:45.451Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 4,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 5
   },
-  "total": 25,
+  "total": 24,
   "max": 25,
-  "suggestions": "可将原文中“financial boundaries”调整为单数以精准匹配核心词，方便学习者对应记忆。",
+  "suggestions": "修正长难句第二分句的成分标注错误，明确note后that从句为宾语而非状语。",
   "evidence": {
-    "essayWordCount": 165,
+    "essayWordCount": 163,
     "vocabularyCount": 10,
-    "missingWords": [
-      "boundary"
-    ],
+    "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": []
   }
