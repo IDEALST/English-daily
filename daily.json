@@ -1,154 +1,154 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否该为了避免社交孤立硬凑超出生活费预算的聚餐消费",
-      "en": "Whether College Students Should Stretch Their Budget to Join Group Dinners to Avoid Social Isolation"
+      "zh": "大学生提交课程作业时是否必须强制披露AI工具的使用情况",
+      "en": "Whether College Students Should Be Required to Disclose AI Tool Use in All Course Assignment Submissions"
     },
     "paragraphs": [
       {
-        "en": "Nowadays, group dinners with shared bills have become a default social ritual for most college students. Many insist that refusing a slightly over-budget dinner will make them appear stingy, pushing them to the edge of peer groups. Some even squeeze daily grocery budgets to cover these occasional social costs to fit in.",
-        "zh": "如今，AA制聚餐已成为多数大学生默认的社交仪式。很多学生坚持认为，拒绝一次略微超预算的聚餐会让自己显得小气，进而被排挤到同伴群体的边缘。部分学生甚至会压缩日常伙食费，来覆盖这类偶发社交开销，以此融入集体。"
+        "en": "A growing number of universities are drafting policies that mandate full disclosure of AI tool use for all submitted coursework, a move that splits the student body sharply. Critics of the rule argue it represents unnecessary administrative overreach that erodes personal academic autonomy.",
+        "zh": "越来越多的高校正在起草政策，要求所有提交的课程作业必须完全披露AI工具的使用情况，这一举措在学生群体中引发了严重分歧。反对该规则的人认为，这是不必要的行政干预，会侵蚀个人的学术自主权。"
       },
       {
-        "en": "Defenders argue that college years are a key window to build connections beneficial for future career. They will say spending extra yuan on dinners is a low-cost investment in interpersonal resources, far more worthwhile than saving small amounts and being excluded from key information sharing. But this ignores a hidden trade-off: constant overspending traps students in superficial temporary connections, rather than deep trust-based friendships.",
-        "zh": "这类做法的支持者认为，大学阶段是建立对未来职业发展有益的社交联结的关键窗口期。他们会说，在聚餐上多花一点钱是对人际资源的低成本投资，远比攒下零碎小钱、被排除在关键信息分享圈之外更有价值。但这一观点忽略了一个隐性代价：持续超支参与社交活动往往会让学生困在表面、临时的社交关系里，而非建立基于信任的深厚友谊。"
+        "en": "Opponents point out that AI is now a built-in function of common software like word processors, grammar checkers, and citation generators. They argue that asking students to draw clear lines between allowed and reportable AI use creates an unreasonable compliance burden that distracts from core learning goals.",
+        "zh": "反对者指出，AI如今是文字处理器、语法检查器、参考文献生成工具等常用软件的内置功能。他们认为，要求学生明确划分允许使用和需要上报的AI使用场景，会造成不合理的合规负担，分散大家对核心学习目标的注意力。"
       },
       {
-        "en": "There is no absolute rule that students must either join every over-budget dinner or cut off all social ties. The reasonable choice is to openly state budget limits when planning dinners, seek peer groups respecting real financial boundaries, rather than performing a false image of ease to fit in.",
-        "zh": "其实没有什么绝对规则要求学生要么参加所有超预算聚餐、要么彻底切断所有社交联结。更理性的选择是在规划聚餐时坦诚说明自己的预算上限，寻找尊重真实财务边界的同伴群体，而非为了融入刻意打造出手阔绰的虚假形象。"
+        "en": "Supporters of the rule might concede that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure, but note that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills. This does not mean blanket bans on AI access, but targeted disclosure rules for high-impact content generation, paired with clear, student-friendly guidance for what counts as reportable use.",
+        "zh": "支持该规则的一方或许会承认，拼写纠错、参考文献排版这类常规低风险的AI操作无需正式披露，但他们也指出，若在作业核心内容生成环节使用生成式AI却不上报，会消解课程作业的本质意义：培养持续的批判性思维与问题解决能力。这并非要全面禁止AI的使用权限，而是针对高影响的内容生成环节制定有针对性的披露规则，配套清晰、对学生友好的指引，明确哪些使用场景需要上报。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "ritual",
-      "meaning": "n. （固定的）社交惯例，仪式",
-      "phrase": "social ritual",
-      "phrase_zh": "社交惯例",
-      "example": "For many young office workers, grabbing a cup of iced milk tea after work is a daily ritual.",
-      "example_zh": "对很多年轻上班族来说，下班之后买一杯冰奶茶是每日的固定习惯。"
+      "word": "mandate",
+      "meaning": "v. 强制规定，命令要求",
+      "phrase": "mandate full disclosure of academic work",
+      "phrase_zh": "要求对学术作品进行完全披露",
+      "example": "The teaching office will mandate full disclosure of group project contributions to avoid free-riding.",
+      "example_zh": "教务处将要求完整披露小组作业的个人贡献，避免有人搭便车。"
     },
     {
-      "word": "stingy",
-      "meaning": "adj. 小气的，吝啬的",
-      "phrase": "appear stingy",
-      "phrase_zh": "显得小气",
-      "example": "The community volunteer never appears stingy when donating supplies to families in need.",
-      "example_zh": "这位社区志愿者在给困难家庭捐物资的时候从来不会显得小气。"
+      "word": "autonomy",
+      "meaning": "n. 自主权，自治权",
+      "phrase": "erode personal academic autonomy",
+      "phrase_zh": "侵蚀个人学术自主权",
+      "example": "Flexible course arrangements can better support students' learning autonomy.",
+      "example_zh": "灵活的课程安排能更好地支持学生的学习自主权。"
     },
     {
-      "word": "squeeze",
-      "meaning": "v. 压缩（预算、空间），挤入",
-      "phrase": "squeeze the budget",
-      "phrase_zh": "压缩预算",
-      "example": "To save for a summer research project, she squeezed her monthly shopping budget for two months.",
-      "example_zh": "为了攒钱参加暑期科研项目，她连续两个月压缩了月度购物预算。"
+      "word": "overreach",
+      "meaning": "n. 过度干预，越权行为",
+      "phrase": "administrative overreach",
+      "phrase_zh": "行政越权，行政过度干预",
+      "example": "The student union criticized the new dress code as unnecessary overreach into personal choice.",
+      "example_zh": "学生会批评新出台的着装规范是对个人选择的不必要过度干预。"
     },
     {
-      "word": "window",
-      "meaning": "n. （开展有利行动的）窗口期",
-      "phrase": "key window to do sth",
-      "phrase_zh": "做某事的关键窗口期",
-      "example": "The first three weeks of a new semester is a key window to sign up for campus electives.",
-      "example_zh": "新学期的前三周是报名校园选修课的关键窗口期。"
+      "word": "built-in",
+      "meaning": "adj. 内置的，内嵌的",
+      "phrase": "built-in function of common software",
+      "phrase_zh": "常用软件的内置功能",
+      "example": "The new note-taking app has a built-in tool that can generate concise study outlines.",
+      "example_zh": "这款新的笔记应用有一个内置工具，可以生成简洁的学习大纲。"
     },
     {
-      "word": "interpersonal",
-      "meaning": "adj. 人际的，人与人之间的",
-      "phrase": "interpersonal resources",
-      "phrase_zh": "人际资源",
-      "example": "Regular participation in academic salons helps students accumulate valuable interpersonal resources.",
-      "example_zh": "定期参与学术沙龙能帮助学生积累宝贵的人际资源。"
+      "word": "compliance",
+      "meaning": "n. 合规，遵从",
+      "phrase": "compliance burden",
+      "phrase_zh": "合规负担",
+      "example": "Many small online shops complain that the complicated registration rules create huge compliance burdens.",
+      "example_zh": "很多小型网店抱怨复杂的注册规则带来了沉重的合规负担。"
     },
     {
-      "word": "exclude",
-      "meaning": "v. 把……排斥在外，排除",
-      "phrase": "be excluded from",
-      "phrase_zh": "被排除在……之外",
-      "example": "Students who fail to submit weekly assignments may be excluded from the final exam list.",
-      "example_zh": "没有提交每周作业的学生可能会被排除在期末考试名单之外。"
+      "word": "distract",
+      "meaning": "v. 使分心，转移注意力",
+      "phrase": "distract sb from core learning goals",
+      "phrase_zh": "使某人从核心学习目标上分神",
+      "example": "Constant pop-up notifications on study apps can easily distract students from deep focus.",
+      "example_zh": "学习应用上持续弹出的通知很容易让学生从深度专注的状态中分神。"
     },
     {
-      "word": "trade-off",
-      "meaning": "n. 权衡，取舍代价",
-      "phrase": "hidden trade-off",
-      "phrase_zh": "隐性的取舍代价",
-      "example": "Many remote workers fail to notice the hidden trade-off between flexible schedules and blurred work-life boundaries.",
-      "example_zh": "很多远程办公的人没有注意到弹性工作制和模糊的工作生活边界之间的隐性取舍代价。"
+      "word": "concede",
+      "meaning": "v. （不情愿地）承认，认可",
+      "phrase": "concede that a view has partial merit",
+      "phrase_zh": "承认某一观点有部分合理性",
+      "example": "Most experienced debaters will concede that their opponents make some reasonable points before making counterarguments.",
+      "example_zh": "大部分经验丰富的辩手在提出反驳前，都会承认对方的部分观点是合理的。"
     },
     {
-      "word": "superficial",
-      "meaning": "adj. 肤浅的，表面的",
-      "phrase": "superficial connection",
-      "phrase_zh": "表面的社交联结",
-      "example": "Most contacts we make at large industry conferences are only superficial connections.",
-      "example_zh": "我们在大型行业会议上认识的大多数人脉都只是表面关系。"
+      "word": "erode",
+      "meaning": "v. 逐渐削弱，侵蚀",
+      "phrase": "erode the value of practical learning",
+      "phrase_zh": "消解实践学习的价值",
+      "example": "Long-term lack of hands-on practice will gradually erode students' professional competence.",
+      "example_zh": "长期缺乏实操练习会逐渐削弱学生的专业能力。"
     },
     {
-      "word": "absolute",
-      "meaning": "adj. 绝对的，不容置疑的",
-      "phrase": "absolute rule",
-      "phrase_zh": "绝对规则",
-      "example": "There is no absolute rule that high test scores guarantee a promising career.",
-      "example_zh": "没有什么绝对规则说高分就能保证光明的职业发展。"
+      "word": "targeted",
+      "meaning": "adj. 有针对性的，定向的",
+      "phrase": "targeted disclosure rules",
+      "phrase_zh": "有针对性的披露规则",
+      "example": "The career center offers targeted interview guidance for students applying for corporate positions.",
+      "example_zh": "职业发展中心为申请企业岗位的学生提供有针对性的面试指导。"
     },
     {
-      "word": "boundary",
-      "meaning": "n. 边界，界限",
-      "phrase": "financial boundary",
-      "phrase_zh": "财务边界",
-      "example": "Healthy friendships require clear financial boundaries between close friends.",
-      "example_zh": "健康的友谊需要亲密好友之间有清晰的财务边界。"
+      "word": "pair",
+      "meaning": "v. 使配套，搭配",
+      "phrase": "pair clear guidance with flexible rules",
+      "phrase_zh": "将清晰指引与灵活规则相配套",
+      "example": "The new campus fitness program pairs free access to gyms with customized exercise plans for new members.",
+      "example_zh": "新的校园健身项目将免费健身房权限与为新会员定制的锻炼计划配套提供。"
     }
   ],
   "longSentence": {
-    "sentence": "They will say spending extra yuan on dinners is a low-cost investment in interpersonal resources, far more worthwhile than saving small amounts and being excluded from key information sharing.",
+    "sentence": "Supporters of the rule might concede that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure, but note that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills.",
     "breakdown": {
-      "subject": "They",
-      "verb": "will say",
-      "object": "the object clause 'spending extra yuan on dinners is a low-cost investment in interpersonal resources'",
-      "rest": "the comparative modifier 'far more worthwhile than saving small amounts and being excluded from key information sharing'"
+      "subject": "Supporters of the rule",
+      "verb": "might concede",
+      "object": "that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure",
+      "rest": "The modal verb 'might' conveys a tentative, open-minded tone, setting up the subsequent counterpoint to opposing views."
     },
     "secondClause": {
-      "subject": "spending extra yuan on dinners",
-      "verb": "is",
-      "adverbial": "far more worthwhile than saving small amounts and being excluded from key information sharing"
+      "subject": "Supporters of the rule (omitted to avoid repetitive reference)",
+      "verb": "note",
+      "adverbial": "that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills"
     },
-    "zh": "他们会说，在聚餐上多花一点钱是对人际资源的低成本投资，远比攒下零碎小钱、被排除在关键信息分享圈之外更有价值。"
+    "zh": "支持该规则的一方或许会承认，拼写纠错、参考文献排版这类常规低风险的AI操作无需正式披露，但他们也指出，若在作业核心内容生成环节使用生成式AI却不上报，会消解课程作业的本质意义：培养持续的批判性思维与问题解决能力。"
   },
   "grammar": {
-    "point": "现在分词作自然结果状语",
-    "explanation": "如果主句描述的动作会顺理成章带出后续结果，就可以把这个结果用doing的形式放在句尾，不用额外加连接词，让句子表达更紧凑流畅",
-    "example": "The newly upgraded campus canteen extends its opening hour to 11 p.m., meeting the needs of students who stay late to review lessons."
+    "point": "过去分词作后置定语",
+    "explanation": "放在名词后面的过去分词可以替代完整的定语从句，表达被动含义，让句子更简洁，不用重复写which/that is的冗余结构。",
+    "example": "The new campus recycling program, paired with clear sorting guides, has cut waste output by 30% this semester."
   },
   "detailQuestions": [
     {
-      "question": "According to the first paragraph, why do some college students choose to squeeze their daily grocery budgets for group dinners?",
+      "question": "根据反对强制AI披露规则的学生观点，他们认为该政策的核心问题是什么？",
       "options": [
-        "A. They want to taste high-end food at well-known restaurants",
-        "B. They fear being perceived as stingy and pushed to the edge of peer groups",
-        "C. They aim to build long-term business connections with senior classmates",
-        "D. They plan to save money for other high-value social activities"
+        "A. 该政策会迫使学生完全停止使用常用学术软件",
+        "B. 该政策会造成不合理的合规负担，让学生偏离核心学习目标",
+        "C. 该政策给了教师随意压低学生作业分数的权力",
+        "D. 该政策没有区分低风险和高风险的AI使用场景"
       ],
       "answer": "B",
-      "explanation": "正确选项B对应第一段核心表述：拒绝略超预算的聚餐会让自己显得小气，被排挤到同伴群体边缘。A选项错误，原文从未提及追求高端餐厅美食，属于无中生有；C选项错误，建立职业联结是第二段支持者的观点，不在第一段的表述范围内，属于跨段错位；D选项错误，压缩伙食费是为了支付聚餐费用，而非为其他活动攒钱，属于逻辑颠倒。常见陷阱是考生容易把第二段提到的职业发展价值错当成第一段学生选择超支的原因。"
+      "explanation": "选项B对应第二段中反对者提出的核心观点：强制要求学生划分AI使用场景会造成不合理的合规负担，分散学生对核心学习目标的注意力，为正确答案。选项A属于过度脑补，反对者从未提出该规则会迫使学生完全弃用常用学术软件；选项C是脱离原文的无根据联想，文中并未提及教师滥用评分权的内容；选项D是第三段中规则支持者提出的改进方向，并非反对者的核心论点，属于常见的段落错位陷阱。"
     },
     {
-      "question": "What is the author’s core stance on stretching personal budgets for over-budget group dinners?",
+      "question": "规则支持者对AI披露要求持有的有条件立场是什么？",
       "options": [
-        "A. Fully supportive, as it brings irreplaceable long-term career benefits",
-        "B. Totally critical, as it is an irresponsible waste of daily living funds",
-        "C. Selectively supportive, as long as students can access key information from dinners",
-        "D. Pragmatically open, as long as students set clear budget boundaries with peers"
+        "A. 作业中所有类型的AI使用无论影响大小都必须披露",
+        "B. 应该全面禁止AI工具，防止学生跳过认知练习环节",
+        "C. 只有高影响的核心内容生成需要披露，配套清晰的学生指引",
+        "D. 学生应该完全自主决定是否披露自己的AI使用情况"
       ],
-      "answer": "D",
-      "explanation": "正确选项D对应第三段作者提出的理性方案：坦诚说明预算上限，寻找尊重真实财务边界的同伴，而非为了融入刻意装阔。A选项错误，这是反方支持者的立场，不是作者的态度；B选项错误，作者并未完全否定所有超预算聚餐的价值，只是反对为了虚假社交形象硬凑开销，属于过度解读；C选项错误，作者明确反驳了‘交换关键信息’的价值，指出这种超支换来的只是表面关系，属于对反方观点的错位认同。常见陷阱是考生容易把作者对反方观点的转述当成作者自身的立场。"
+      "answer": "C",
+      "explanation": "选项C对应第三段中支持者提出的有条件立场：不全面禁止AI使用，仅针对高影响的核心内容生成环节设置披露规则，配套清晰易懂的学生指引，为正确答案。选项A属于绝对化脑补，支持者明确承认低风险的常规AI操作无需披露；选项B与原文立场完全相反，支持者明确反对全面禁止AI；选项D是对“有条件立场”的歪曲，支持者主张明确的规则约束，而非完全由学生自主决定是否披露。"
     }
   ],
   "translation": {
-    "zh": "如今，AA制聚餐已成为多数大学生默认的社交仪式。",
-    "en": "Nowadays, group dinners with shared bills have become a default social ritual for most college students."
+    "zh": "反对该规则的人认为，这是不必要的行政干预，会侵蚀个人的学术自主权。",
+    "en": "Critics of the rule argue it represents unnecessary administrative overreach that erodes personal academic autonomy."
   },
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-08T16:52:52.934Z"
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-09T16:52:53.246Z"
 }
