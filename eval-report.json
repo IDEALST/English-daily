@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-09T16:53:45.451Z",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T16:53:26.068Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
     "sentence_valid": 4,
     "exercise_accuracy": 5,
-    "word_count": 5,
+    "word_count": 4,
     "difficulty_match": 5
   },
-  "total": 24,
+  "total": 23,
   "max": 25,
-  "suggestions": "修正长难句第二分句的成分标注错误，明确note后that从句为宾语而非状语。",
+  "suggestions": "长难句第二分句拆解需补充宾语perfunctory participation，可微调正文删1-2个非核心词符合词数要求。",
   "evidence": {
-    "essayWordCount": 163,
+    "essayWordCount": 172,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
