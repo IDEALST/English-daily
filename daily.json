@@ -1,154 +1,154 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生提交课程作业时是否必须强制披露AI工具的使用情况",
-      "en": "Whether College Students Should Be Required to Disclose AI Tool Use in All Course Assignment Submissions"
+      "zh": "大学生是否需要为了社交联结强迫自己参加无意义的集体聚餐",
+      "en": "Should College Students Force Themselves to Join Meaningless Group Dinners to Maintain Social Connections"
     },
     "paragraphs": [
       {
-        "en": "A growing number of universities are drafting policies that mandate full disclosure of AI tool use for all submitted coursework, a move that splits the student body sharply. Critics of the rule argue it represents unnecessary administrative overreach that erodes personal academic autonomy.",
-        "zh": "越来越多的高校正在起草政策，要求所有提交的课程作业必须完全披露AI工具的使用情况，这一举措在学生群体中引发了严重分歧。反对该规则的人认为，这是不必要的行政干预，会侵蚀个人的学术自主权。"
+        "en": "Many college students today hold that joining every group dinner organized by their class or club is a mandatory social duty to avoid being labeled as an outsider. They believe skipping these casual gatherings will gradually erase their presence in the shared social circle, making it hard to seek help when they need group support later.",
+        "zh": "如今许多大学生认为，参加班级或社团组织的每一次聚餐都是必须完成的社交义务，否则就会被贴上不合群的标签。他们觉得缺席这类非正式聚会会慢慢消解自己在共同社交圈的存在感，日后需要群体支持时也很难获得帮助。"
       },
       {
-        "en": "Opponents point out that AI is now a built-in function of common software like word processors, grammar checkers, and citation generators. They argue that asking students to draw clear lines between allowed and reportable AI use creates an unreasonable compliance burden that distracts from core learning goals.",
-        "zh": "反对者指出，AI如今是文字处理器、语法检查器、参考文献生成工具等常用软件的内置功能。他们认为，要求学生明确划分允许使用和需要上报的AI使用场景，会造成不合理的合规负担，分散大家对核心学习目标的注意力。"
+        "en": "Defenders of mandatory dinner attendance will argue that these casual, unstructured gatherings are the best chance to build deep, unscripted bonds that formal meetings cannot create. But they ignore a core fact: forced attendance often leads to perfunctory participation, where people scroll through their phones silently instead of communicating genuinely, draining both time and limited living allowances without generating any real emotional connection.",
+        "zh": "支持必须参加聚餐的人会辩称，这类无固定流程的轻松聚会是建立深度、自然联结的最佳渠道，是正式会议无法替代的。但他们忽略了一个核心事实：强迫参与往往会导致敷衍应付，参与者只会默默刷手机而非真诚交流，既浪费时间、花掉有限的生活费，也无法建立任何真实的情感联结。"
       },
       {
-        "en": "Supporters of the rule might concede that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure, but note that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills. This does not mean blanket bans on AI access, but targeted disclosure rules for high-impact content generation, paired with clear, student-friendly guidance for what counts as reportable use.",
-        "zh": "支持该规则的一方或许会承认，拼写纠错、参考文献排版这类常规低风险的AI操作无需正式披露，但他们也指出，若在作业核心内容生成环节使用生成式AI却不上报，会消解课程作业的本质意义：培养持续的批判性思维与问题解决能力。这并非要全面禁止AI的使用权限，而是针对高影响的内容生成环节制定有针对性的披露规则，配套清晰、对学生友好的指引，明确哪些使用场景需要上报。"
+        "en": "That does not mean we should cut off all group dinner invitations entirely. It is far more reasonable to selectively join small, topic-focused gatherings with people we actually feel comfortable with, rather than attending every large, unplanned dinner just to avoid social exclusion. This approach protects our limited budget and social connection quality.",
+        "zh": "这并不意味着我们要完全拒绝所有聚餐邀请。更合理的做法是选择性参加和真正相处舒服的人组织的、有明确主题的小范围聚会，而非为了避免被社交排斥就去参加每一场无规划的大型聚餐。这种方式既能保护我们有限的预算，也能保障社交联结的质量。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "mandate",
-      "meaning": "v. 强制规定，命令要求",
-      "phrase": "mandate full disclosure of academic work",
-      "phrase_zh": "要求对学术作品进行完全披露",
-      "example": "The teaching office will mandate full disclosure of group project contributions to avoid free-riding.",
-      "example_zh": "教务处将要求完整披露小组作业的个人贡献，避免有人搭便车。"
+      "word": "mandatory",
+      "meaning": "adj. 强制的，义务的",
+      "phrase": "mandatory social duty",
+      "phrase_zh": "强制性的社交义务",
+      "example": "Attending the new student orientation is mandatory for all first-year registered students.",
+      "example_zh": "所有已注册的大一新生都必须参加新生入学导向活动。"
     },
     {
-      "word": "autonomy",
-      "meaning": "n. 自主权，自治权",
-      "phrase": "erode personal academic autonomy",
-      "phrase_zh": "侵蚀个人学术自主权",
-      "example": "Flexible course arrangements can better support students' learning autonomy.",
-      "example_zh": "灵活的课程安排能更好地支持学生的学习自主权。"
+      "word": "label",
+      "meaning": "v. 把…归类，贴标签于",
+      "phrase": "label sb. as an outsider",
+      "phrase_zh": "把某人归类为局外人",
+      "example": "Teachers should not label students with lower grades as unmotivated without digging into their actual learning difficulties.",
+      "example_zh": "老师不应该在没有深入了解学生实际学习困难的情况下，就把成绩较差的学生归类为没有上进心的人。"
     },
     {
-      "word": "overreach",
-      "meaning": "n. 过度干预，越权行为",
-      "phrase": "administrative overreach",
-      "phrase_zh": "行政越权，行政过度干预",
-      "example": "The student union criticized the new dress code as unnecessary overreach into personal choice.",
-      "example_zh": "学生会批评新出台的着装规范是对个人选择的不必要过度干预。"
+      "word": "erase",
+      "meaning": "v. 消除，抹去",
+      "phrase": "erase one’s presence in the circle",
+      "phrase_zh": "消解某人在圈子里的存在感",
+      "example": "Long periods of absence from group activities will easily erase your presence in the class’s shared memory.",
+      "example_zh": "长期缺席集体活动很容易消解你在班级共同记忆里的存在感。"
     },
     {
-      "word": "built-in",
-      "meaning": "adj. 内置的，内嵌的",
-      "phrase": "built-in function of common software",
-      "phrase_zh": "常用软件的内置功能",
-      "example": "The new note-taking app has a built-in tool that can generate concise study outlines.",
-      "example_zh": "这款新的笔记应用有一个内置工具，可以生成简洁的学习大纲。"
+      "word": "perfunctory",
+      "meaning": "adj. 敷衍的，马虎的",
+      "phrase": "perfunctory participation",
+      "phrase_zh": "敷衍的参与",
+      "example": "The survey results are unreliable because most respondents gave perfunctory answers within seconds of opening the page.",
+      "example_zh": "这个调查结果并不可靠，因为大部分受访者打开页面几秒就给出了敷衍的回答。"
     },
     {
-      "word": "compliance",
-      "meaning": "n. 合规，遵从",
-      "phrase": "compliance burden",
-      "phrase_zh": "合规负担",
-      "example": "Many small online shops complain that the complicated registration rules create huge compliance burdens.",
-      "example_zh": "很多小型网店抱怨复杂的注册规则带来了沉重的合规负担。"
+      "word": "genuinely",
+      "meaning": "adv. 真诚地，真正地",
+      "phrase": "communicate genuinely with others",
+      "phrase_zh": "和他人真诚交流",
+      "example": "You don’t need to pretend to like popular topics to make friends; communicating genuinely is far more effective.",
+      "example_zh": "你不需要假装喜欢热门话题来交朋友，真诚交流的效果要好得多。"
     },
     {
-      "word": "distract",
-      "meaning": "v. 使分心，转移注意力",
-      "phrase": "distract sb from core learning goals",
-      "phrase_zh": "使某人从核心学习目标上分神",
-      "example": "Constant pop-up notifications on study apps can easily distract students from deep focus.",
-      "example_zh": "学习应用上持续弹出的通知很容易让学生从深度专注的状态中分神。"
+      "word": "drain",
+      "meaning": "v. 消耗，耗尽（精力、时间、金钱）",
+      "phrase": "drain time and money",
+      "phrase_zh": "消耗时间和金钱",
+      "example": "Frequent unplanned shopping sprees can drain most of the part-time earnings students make each month.",
+      "example_zh": "频繁的无计划购物狂欢会耗掉学生每月兼职赚的大部分收入。"
     },
     {
-      "word": "concede",
-      "meaning": "v. （不情愿地）承认，认可",
-      "phrase": "concede that a view has partial merit",
-      "phrase_zh": "承认某一观点有部分合理性",
-      "example": "Most experienced debaters will concede that their opponents make some reasonable points before making counterarguments.",
-      "example_zh": "大部分经验丰富的辩手在提出反驳前，都会承认对方的部分观点是合理的。"
+      "word": "allowance",
+      "meaning": "n. （定期发放的）零用钱，生活费",
+      "phrase": "monthly living allowance",
+      "phrase_zh": "每月生活费",
+      "example": "Many students track their daily expenses to avoid overspending their monthly living allowance.",
+      "example_zh": "很多学生会记录日常开销，避免超支每月的生活费。"
     },
     {
-      "word": "erode",
-      "meaning": "v. 逐渐削弱，侵蚀",
-      "phrase": "erode the value of practical learning",
-      "phrase_zh": "消解实践学习的价值",
-      "example": "Long-term lack of hands-on practice will gradually erode students' professional competence.",
-      "example_zh": "长期缺乏实操练习会逐渐削弱学生的专业能力。"
+      "word": "selectively",
+      "meaning": "adv. 有选择地，选择性地",
+      "phrase": "selectively participate in activities",
+      "phrase_zh": "有选择地参加活动",
+      "example": "As a junior student, you should selectively participate in internships that match your future career plans.",
+      "example_zh": "作为大三学生，你应该有选择地参加和未来职业规划匹配的实习。"
     },
     {
-      "word": "targeted",
-      "meaning": "adj. 有针对性的，定向的",
-      "phrase": "targeted disclosure rules",
-      "phrase_zh": "有针对性的披露规则",
-      "example": "The career center offers targeted interview guidance for students applying for corporate positions.",
-      "example_zh": "职业发展中心为申请企业岗位的学生提供有针对性的面试指导。"
+      "word": "exclusion",
+      "meaning": "n. 排斥，排除在外",
+      "phrase": "social exclusion",
+      "phrase_zh": "社交排斥",
+      "example": "Overly strict membership rules often lead to unnecessary social exclusion for interested students.",
+      "example_zh": "过于严格的入会规则往往会对感兴趣的学生造成不必要的社交排斥。"
     },
     {
-      "word": "pair",
-      "meaning": "v. 使配套，搭配",
-      "phrase": "pair clear guidance with flexible rules",
-      "phrase_zh": "将清晰指引与灵活规则相配套",
-      "example": "The new campus fitness program pairs free access to gyms with customized exercise plans for new members.",
-      "example_zh": "新的校园健身项目将免费健身房权限与为新会员定制的锻炼计划配套提供。"
+      "word": "approach",
+      "meaning": "n. 方法，方式",
+      "phrase": "practical approach to socializing",
+      "phrase_zh": "社交的实用方法",
+      "example": "A low-pressure approach to socializing helps introverted students build connections without feeling anxious.",
+      "example_zh": "低压力的社交方法能帮助内向的学生在不感到焦虑的情况下建立联结。"
     }
   ],
   "longSentence": {
-    "sentence": "Supporters of the rule might concede that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure, but note that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills.",
+    "sentence": "But they ignore a core fact: forced attendance often leads to perfunctory participation, where people scroll through their phones silently instead of communicating genuinely, draining both time and limited living allowances without generating any real emotional connection.",
     "breakdown": {
-      "subject": "Supporters of the rule",
-      "verb": "might concede",
-      "object": "that routine low-stakes AI operations like spelling correction or reference formatting need no formal disclosure",
-      "rest": "The modal verb 'might' conveys a tentative, open-minded tone, setting up the subsequent counterpoint to opposing views."
+      "subject": "they",
+      "verb": "ignore",
+      "object": "a core fact",
+      "rest": "冒号后接同位语从句，具体解释核心事实的具体内容"
     },
     "secondClause": {
-      "subject": "Supporters of the rule (omitted to avoid repetitive reference)",
-      "verb": "note",
-      "adverbial": "that unreported generative AI use for core assignment content erodes the whole point of coursework: building sustained critical thinking and problem-solving skills"
+      "subject": "forced attendance",
+      "verb": "leads to",
+      "adverbial": "where引导的定语从句修饰perfunctory participation，以及现在分词短语draining time and allowances作伴随状语，补充说明敷衍参与带来的负面结果"
     },
-    "zh": "支持该规则的一方或许会承认，拼写纠错、参考文献排版这类常规低风险的AI操作无需正式披露，但他们也指出，若在作业核心内容生成环节使用生成式AI却不上报，会消解课程作业的本质意义：培养持续的批判性思维与问题解决能力。"
+    "zh": "但他们忽略了一个核心事实：强迫参与往往会导致敷衍应付，参与者只会默默刷手机而非真诚交流，既浪费时间、花掉有限的生活费，也无法建立任何真实的情感联结。"
   },
   "grammar": {
-    "point": "过去分词作后置定语",
-    "explanation": "放在名词后面的过去分词可以替代完整的定语从句，表达被动含义，让句子更简洁，不用重复写which/that is的冗余结构。",
-    "example": "The new campus recycling program, paired with clear sorting guides, has cut waste output by 30% this semester."
+    "point": "现在分词作伴随状语",
+    "explanation": "当主句的主语同时发出两个动作时，可以把次要的动作用doing的形式放在句末，不用加额外连词就能体现两个动作同步发生，让句子更简洁流畅。",
+    "example": "Many campus volunteer teams hold weekly community service events, attracting hundreds of students who want to contribute to public welfare."
   },
   "detailQuestions": [
     {
-      "question": "根据反对强制AI披露规则的学生观点，他们认为该政策的核心问题是什么？",
+      "question": "According to the first paragraph, what concern do many college students have about skipping group dinners?",
       "options": [
-        "A. 该政策会迫使学生完全停止使用常用学术软件",
-        "B. 该政策会造成不合理的合规负担，让学生偏离核心学习目标",
-        "C. 该政策给了教师随意压低学生作业分数的权力",
-        "D. 该政策没有区分低风险和高风险的AI使用场景"
+        "A. It will immediately make them the most unpopular person in their class",
+        "B. It will gradually reduce their presence in the social circle and make it hard to seek group support later",
+        "C. It will force them to complete all assigned group tasks entirely on their own",
+        "D. It will take away their chance to win scholarships awarded by student clubs"
       ],
       "answer": "B",
-      "explanation": "选项B对应第二段中反对者提出的核心观点：强制要求学生划分AI使用场景会造成不合理的合规负担，分散学生对核心学习目标的注意力，为正确答案。选项A属于过度脑补，反对者从未提出该规则会迫使学生完全弃用常用学术软件；选项C是脱离原文的无根据联想，文中并未提及教师滥用评分权的内容；选项D是第三段中规则支持者提出的改进方向，并非反对者的核心论点，属于常见的段落错位陷阱。"
+      "explanation": "定位第一段，原文明确提到“skipping these casual gatherings will gradually erase their presence in the shared social circle, making it hard to seek help when they need group support later”，与B选项表述完全匹配。错项分析：A选项的“immediately make them the most unpopular”属于过度脑补，原文仅提到可能被贴上不合群标签，并未说会立刻成为最不受欢迎的人；C选项的“force them to complete all tasks alone”是无中生有，原文只是说日后需要支持时难获得帮助，并非所有任务都要独自完成；D选项的“win club scholarships”是完全脱离原文的常识联想，原文未提及奖学金相关内容。"
     },
     {
-      "question": "规则支持者对AI披露要求持有的有条件立场是什么？",
+      "question": "What approach to group dinner invitations does the author recommend?",
       "options": [
-        "A. 作业中所有类型的AI使用无论影响大小都必须披露",
-        "B. 应该全面禁止AI工具，防止学生跳过认知练习环节",
-        "C. 只有高影响的核心内容生成需要披露，配套清晰的学生指引",
-        "D. 学生应该完全自主决定是否披露自己的AI使用情况"
+        "A. Reject all group dinner invitations completely to save time and money",
+        "B. Attend every large group dinner to avoid being excluded from the social circle",
+        "C. Selectively join small, comfortable gatherings with compatible people rather than attending all unplanned large dinners",
+        "D. Only attend dinners organized by course instructors rather than student-run clubs"
       ],
       "answer": "C",
-      "explanation": "选项C对应第三段中支持者提出的有条件立场：不全面禁止AI使用，仅针对高影响的核心内容生成环节设置披露规则，配套清晰易懂的学生指引，为正确答案。选项A属于绝对化脑补，支持者明确承认低风险的常规AI操作无需披露；选项B与原文立场完全相反，支持者明确反对全面禁止AI；选项D是对“有条件立场”的歪曲，支持者主张明确的规则约束，而非完全由学生自主决定是否披露。"
+      "explanation": "定位第三段，原文提到“It is far more reasonable to selectively join small, topic-focused gatherings with people we actually feel comfortable with, rather than attending every large, unplanned dinner just to avoid social exclusion”，与C选项表述一致。错项分析：A选项的“reject all invitations”是对原文的误解，原文开头明确指出“这并不意味着我们要完全拒绝所有聚餐邀请”；B选项是原文反驳的极端做法，并非作者推荐的方式；D选项的“only attend instructor-organized dinners”属于无中生有，原文从未提及聚餐的组织主体属性。"
     }
   ],
   "translation": {
-    "zh": "反对该规则的人认为，这是不必要的行政干预，会侵蚀个人的学术自主权。",
-    "en": "Critics of the rule argue it represents unnecessary administrative overreach that erodes personal academic autonomy."
+    "zh": "这种方式既能保护我们有限的预算，也能保障社交联结的质量。",
+    "en": "This approach protects our limited budget and social connection quality."
   },
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-09T16:52:53.246Z"
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T16:52:33.921Z"
 }
