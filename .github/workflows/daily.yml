@@ -48,8 +48,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add daily.json daily.js
+          # vocab-log.json 首次生成前可能不存在；存在才 add，避免 git add 报 pathspec 错。
+          if [ -f vocab-log.json ]; then git add vocab-log.json; fi
           if git diff --cached --quiet; then
-            echo "daily.json / daily.js 没有变化，跳过提交"
+            echo "daily.json / daily.js / vocab-log.json 没有变化，跳过提交"
           else
             git commit -m "chore: update daily essay data"
             git push

@@ -1,5 +1,6 @@
 node_modules/
 .daily.json.tmp
+.vocab-log.json.tmp
 __t5.html
 .env
 .env.*

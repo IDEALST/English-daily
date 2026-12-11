@@ -28,11 +28,12 @@ flowchart LR
 
 | 文件 | 作用 | 改它的风险 |
 |---|---|---|
-| `index.html` | 全部前端。560 行样式 + 880 行逻辑，全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
+| `index.html` | 全部前端。约 1800 行，CSS/JS 全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
 | `generate.js` | 调模型、清洗输出、校验结构、原子写文件 | 改 schema 必须同步 `validatePayload` |
 | `eval.js` | 教研主任 Prompt 给当日内容打分，产出 `eval-report.json` | 改评分项要同步前端徽章 |
 | `eval-report.json` | 当日质检分（满分 25），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
 | `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
+| `vocab-log.json` | 历史词汇积累日志（按 date 幂等追加，机器人维护） | 手改会被下次生成覆盖；结构见 `HANDOFF.md` §3.5 |
 | `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
 | `retro/` | 复盘系统，见下 | — |
 

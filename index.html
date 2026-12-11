@@ -315,6 +315,12 @@ main{margin-top:18px}
   overflow-wrap:anywhere;word-break:break-word;
 }
 .v-empty{font-size:12.5px;line-height:1.6;color:#B3A292}
+/* 近义表达：只在数据带 synonyms 时出现；旧数据没有该字段时不渲染 */
+.v-syn{
+  font-size:12px;line-height:1.55;color:#8A7969;
+  margin-top:4px;
+  overflow-wrap:anywhere;word-break:break-word;
+}
 .spk{
   position:absolute;top:9px;right:9px;
   width:40px;height:40px;
@@ -540,6 +546,61 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 .wrong-line{font-size:12.5px;line-height:1.7;color:#7B6A5C;overflow-wrap:anywhere}
 .wrong-line b{font-weight:600;color:#9A8877}
 .wrong-empty{font-size:12.5px;line-height:1.75;color:#A08D7C}
+/* 「展开更多 / 收起」：样式自包含，不复用错题本条目类 */
+.wrong-more{
+  display:block;width:100%;
+  margin-top:10px;padding:9px 12px;
+  font-size:12.5px;line-height:1.5;color:#9A8877;
+  text-align:center;
+  background:rgba(255,253,248,.66);
+  border:1px solid #EFE4D6;border-radius:12px;
+  cursor:pointer;
+}
+.wrong-more:active{background:#FFF6EC}
+
+/* ---------------- 复习往期词汇 ---------------- */
+.rev-grid{display:grid;gap:10px}
+.rev-card{position:relative}
+.rev-flip{
+  display:grid;width:100%;
+  margin:0;padding:0;
+  text-align:left;
+  background:none;border:0;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.rev-face{
+  grid-area:1/1;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  padding:12px 14px;
+  border-radius:14px;border:1px solid #F0E3D3;
+  background:#FFFDFA;
+  overflow:hidden;
+}
+.rev-back{display:none;border-color:#E7DDF3;background:#FAF7FD}
+.rev-card.on .rev-back{display:flex}
+.rev-card.on .rev-front{display:none}
+.rev-word{
+  font-family:var(--serif);
+  font-size:14px;font-weight:600;line-height:1.3;letter-spacing:.04em;
+  color:#B08A6B;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-meaning{
+  font-size:16px;font-weight:700;line-height:1.45;color:#3C332C;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-phrase{
+  font-family:var(--serif);font-style:italic;
+  font-size:13px;line-height:1.55;color:#5B4A78;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-syn{
+  font-size:12.5px;line-height:1.55;color:#8A7969;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-empty{font-size:12.5px;line-height:1.75;color:#A08D7C}
+.rev-loading{font-size:12.5px;line-height:1.75;color:#BBA894}
 
 /* ---------------- 细节定位 ---------------- */
 .essay-s{transition:background .45s ease}
@@ -664,8 +725,8 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       <span class="qchip" id="quality-chip" hidden></span>
     </div>
     <nav class="steps" aria-label="今天的四个小动作">
-      <a class="step" href="#sec-article" data-step="read"><b>01</b><span>精读</span></a>
-      <a class="step" href="#sec-vocab" data-step="vocab"><b>02</b><span>词汇</span></a>
+      <a class="step" href="#sec-vocab" data-step="vocab"><b>01</b><span>词汇</span></a>
+      <a class="step" href="#sec-article" data-step="read"><b>02</b><span>精读</span></a>
       <a class="step" href="#sec-long" data-step="long"><b>03</b><span>长句</span></a>
       <a class="step" href="#sec-detail" data-step="detail"><b>04</b><span>细节</span></a>
       <a class="step" href="#sec-trans" data-step="trans"><b>05</b><span>翻译</span></a>
@@ -674,21 +735,21 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   <main id="main" hidden>
 
-    <section class="card" id="sec-article">
-      <div class="card-head">
-        <h2><span class="idx">01</span>静读原文</h2>
-        <span class="count">每段可展开对照译文</span>
-      </div>
-      <div class="essay" id="essay-en"></div>
-    </section>
-
     <section class="card" id="sec-vocab">
       <div class="card-head">
-        <h2><span class="idx">02</span>核心词汇</h2>
+        <h2><span class="idx">01</span>核心词汇</h2>
         <span class="count" id="vocab-count"></span>
       </div>
       <p class="hint">点一下卡片翻面：正面是单词和核心意思，背面是短语与例句；右上角小喇叭听发音。</p>
       <div class="vocab-list" id="vocab-list"></div>
+    </section>
+
+    <section class="card" id="sec-article">
+      <div class="card-head">
+        <h2><span class="idx">02</span>静读原文</h2>
+        <span class="count">每段可展开对照译文</span>
+      </div>
+      <div class="essay" id="essay-en"></div>
     </section>
 
     <section class="card" id="sec-long">
@@ -746,6 +807,13 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       <details class="fold" id="fold-wrong">
         <summary><span>错题本<em id="wrong-count"> 0</em></span><i aria-hidden="true"></i></summary>
         <div class="fold-body" id="wrong-list"></div>
+      </details>
+    </section>
+
+    <section class="card quiet" id="sec-review">
+      <details class="fold" id="fold-review">
+        <summary><span>复习往期词汇</span><i aria-hidden="true"></i></summary>
+        <div class="fold-body" id="review-body"></div>
       </details>
     </section>
 
@@ -929,6 +997,10 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     renderWrongBook();
   }
 
+  /* 默认只展示前 WRONG_SHOW 条；超出时给「展开更多」按钮，可展开到全部（上限 MAX_WRONG）。 */
+  var WRONG_SHOW = 10;
+  var wrongExpanded = false;
+
   function renderWrongBook() {
     var box = $('#wrong-list');
     var count = $('#wrong-count');
@@ -946,7 +1018,11 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     }
 
     box.innerHTML = '';
-    wrongBook.slice(0, 12).forEach(function (item) {
+    // 存储上限是 MAX_WRONG；手工塞进来的数据也按这个上限截断，避免渲染超量。
+    var total = Math.min(wrongBook.length, MAX_WRONG);
+    var shown = wrongExpanded ? total : Math.min(WRONG_SHOW, total);
+
+    wrongBook.slice(0, shown).forEach(function (item) {
       var wrap = document.createElement('div');
       wrap.className = 'wrong-item';
 
@@ -983,6 +1059,18 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       wrap.appendChild(answer);
       box.appendChild(wrap);
     });
+
+    if (total > WRONG_SHOW) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'wrong-more';
+      more.textContent = wrongExpanded ? '收起' : '展开更多（' + (total - WRONG_SHOW) + '）';
+      more.addEventListener('click', function () {
+        wrongExpanded = !wrongExpanded;
+        renderWrongBook();
+      });
+      box.appendChild(more);
+    }
   }
 
   /* ---------------- 四个小动作的完成状态 ---------------- */
@@ -1027,37 +1115,49 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     }
   }
 
-  /* ---------------- 发音：Web Speech API ---------------- */
+  /* ---------------- 发音：Web Speech API（加固版，不改 UI） ---------------- */
 
   var cachedVoice = null;
+  var synthSupported = ('speechSynthesis' in window) &&
+    (typeof window.SpeechSynthesisUtterance === 'function');
 
   function pickVoice() {
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return null;
+    if (!synthSupported) return null;
     if (cachedVoice) return cachedVoice;
     var voices = [];
     try { voices = window.speechSynthesis.getVoices() || []; } catch (err) { voices = []; }
     if (!voices.length) return null;
-    var prefer = ['en-US', 'en-GB', 'en-AU', 'en'];
-    for (var i = 0; i < prefer.length; i++) {
-      for (var j = 0; j < voices.length; j++) {
-        if (String(voices[j].lang || '').toLowerCase().indexOf(prefer[i].toLowerCase()) === 0) {
-          cachedVoice = voices[j];
-          return cachedVoice;
-        }
+
+    var prefer = ['en-us', 'en-gb', 'en-au', 'en-ca', 'en'];
+    var i, j, lang;
+    // 1) 按优先级精确匹配英文音色
+    for (i = 0; i < prefer.length; i++) {
+      for (j = 0; j < voices.length; j++) {
+        lang = String(voices[j].lang || '').toLowerCase();
+        if (lang.indexOf(prefer[i]) === 0) { cachedVoice = voices[j]; return cachedVoice; }
       }
     }
-    cachedVoice = voices[0];
-    return cachedVoice;
+    // 2) 兜底：只接受英文音色，绝不把中文/其他语言 voice 缓存给英文朗读
+    for (j = 0; j < voices.length; j++) {
+      lang = String(voices[j].lang || '').toLowerCase();
+      if (lang.indexOf('en') === 0) { cachedVoice = voices[j]; return cachedVoice; }
+    }
+    return null;
   }
 
   function speak(text, btn) {
     if (!text) return;
-    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') {
+    if (!synthSupported) {
       toast('这个浏览器暂时读不出声，换个浏览器试试');
       return;
     }
+
     var synth = window.speechSynthesis;
-    try { synth.cancel(); } catch (err) { /* 忽略 */ }
+    try {
+      synth.cancel();
+      // iOS / 微信 WKWebView 切后台后队列可能处于 suspended，先恢复再朗读
+      if (typeof synth.resume === 'function') synth.resume();
+    } catch (err) { /* 忽略 */ }
 
     var utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'en-US';
@@ -1066,19 +1166,38 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     var voice = pickVoice();
     if (voice) utter.voice = voice;
 
-    if (btn) {
-      utter.onstart = function () { btn.classList.add('on'); };
-    }
+    if (btn) utter.onstart = function () { btn.classList.add('on'); };
     var clear = function () { if (btn) btn.classList.remove('on'); };
     utter.onend = clear;
-    utter.onerror = clear;
+    utter.onerror = function (e) {
+      clear();
+      // 静默失败时给出反馈；不抛新错，不影响打卡 / 错题本 / 连续天数 / 访问量逻辑
+      if (e && e.error === 'not-allowed') {
+        toast('浏览器未允许语音朗读，请在系统设置里放开');
+      } else if (!voice) {
+        toast('当前设备缺少英文发音引擎，建议用 Safari 或 Chrome 打开');
+      }
+    };
 
-    try { synth.speak(utter); } catch (err) { clear(); }
+    try {
+      synth.speak(utter);
+    } catch (err) {
+      clear();
+      toast('朗读失败，请再点一次喇叭');
+    }
   }
 
-  if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+  if (synthSupported && typeof window.speechSynthesis.addEventListener === 'function') {
     window.speechSynthesis.addEventListener('voiceschanged', function () { cachedVoice = null; });
   }
+
+  // 从后台回前台：恢复可能被挂起的朗读队列（iOS / 微信切聊天后常见）
+  document.addEventListener('visibilitychange', function () {
+    if (!synthSupported) return;
+    if (document.visibilityState === 'visible') {
+      try { window.speechSynthesis.resume(); } catch (err) { /* 忽略 */ }
+    }
+  });
 
   /* ---------------- 数据 ---------------- */
 
@@ -1266,6 +1385,10 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       var phraseZh = text(raw.phrase_zh);   // 旧数据没有这个字段：为空就不渲染
       var exampleText = text(raw.example);
       var exampleZh = text(raw.example_zh); // 同上
+      // 近义表达：可选字段（0–2 项），缺失或空数组都不渲染
+      var synList = Array.isArray(raw.synonyms)
+        ? raw.synonyms.map(function (s) { return text(s); }).filter(Boolean)
+        : [];
 
       var card = document.createElement('article');
       card.className = 'vocab';
@@ -1295,7 +1418,8 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         back.appendChild(line('v-ex', exampleText, 'en'));
         if (exampleZh) back.appendChild(line('v-ex-zh', exampleZh));
       }
-      if (!phraseText && !exampleText) {
+      if (synList.length) back.appendChild(line('v-syn', '近义：' + synList.join(' / ')));
+      if (!phraseText && !exampleText && !synList.length) {
         back.appendChild(line('v-empty', '这条还没有短语和例句'));
       }
 
@@ -1489,46 +1613,87 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         .trim();
     }
 
-    /* 判分：归一化词干 + 少量同义替换，避免合理改写被判错 */
-    var SYNONYMS = {
-      mirror: 'mirror', reflection: 'mirror',
-      shortcut: 'shortcut', 'easy': 'easy',
-      convenience: 'ease', ease: 'ease',
-      stop: 'stop', cease: 'stop', quit: 'stop',
-      become: 'become', turn: 'become',
-      ban: 'forbid', forbid: 'forbid',
-      defend: 'defend', justify: 'defend'
-    };
+    /* 动态别名表：从当天 vocabulary 的 word ↔ synonyms 构建，不再维护硬编码字典。
+       多词短语不拆开映射——只登记能安全归一的单词 token。
+       已登记过的 token 不覆盖，避免把别的词的 canonical 改掉。 */
+    function buildAliasTable(vocabList) {
+      var table = {};
+      var entries = [];
+      (Array.isArray(vocabList) ? vocabList : []).forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var base = stem(normalize(item.word));
+        if (!base || base.indexOf(' ') !== -1) return;
+        entries.push({ base: base, synonyms: Array.isArray(item.synonyms) ? item.synonyms : [] });
+        if (!table[base]) table[base] = base;
+      });
+      entries.forEach(function (entry) {
+        entry.synonyms.forEach(function (syn) {
+          var norm = normalize(syn);
+          if (!norm || norm.indexOf(' ') !== -1) return; // 多词短语不乱拆
+          var token = stem(norm);
+          if (!token || table[token]) return;             // 不覆盖已有映射
+          table[token] = entry.base;
+        });
+      });
+      return table;
+    }
+
+    var ALIAS = buildAliasTable(daily && daily.vocabulary);
+    var PASS_SCORE = 0.7;
+    var SHORT_SENTENCE_TOKENS = 8;   // 参考句少于 8 个 token 时启用短句兜底
+    var SHORT_PASS_SCORE = 0.5;      // 短句 bigram 阈值降低，避免漏 1 个句中词就被误杀
+    var SHORT_RECALL = 0.7;          // 短句另看 token 召回率（词干/同义词归一后）
+    var SHORT_RECALL_MIN_SCORE = 0.3; // 召回兜底也要求至少有一点相邻词序，防"词全对但语序全乱"
 
     function tokenize(str) {
       return normalize(str).split(' ').filter(Boolean).map(function (word) {
         var s = stem(word);
-        return SYNONYMS[s] || s;
+        return ALIAS[s] || s;
       });
     }
 
-    function closeEnough(a, b) {
-      if (a === b) return true;
-      if (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)) return true;
-      return false;
+    /* 相邻 token 二元组；保留重复出现（多重集），避免同一个 bigram 被重复计分。 */
+    function bigrams(tokens) {
+      var out = [];
+      for (var i = 0; i + 1 < tokens.length; i++) {
+        out.push(tokens[i] + ' ' + tokens[i + 1]);
+      }
+      return out;
     }
 
-    function similarity(yours) {
-      var mine = tokenize(yours);
-      var ref = tokenize(answer);
-      if (!mine.length || !ref.length) return 0;
+    /* 参考词的 token 召回率（多重集）：短句漏 1 个句中词时，bigram 会掉得厉害，
+       但召回率仍能反映「大部分词都写对了」，作为短句的补充通过条件。 */
+    function tokenRecall(mine, ref) {
       var pool = mine.slice();
       var hit = 0;
-      ref.forEach(function (word) {
-        for (var i = 0; i < pool.length; i++) {
-          if (closeEnough(pool[i], word)) {
-            hit += 1;
-            pool.splice(i, 1);
-            return;
-          }
-        }
+      ref.forEach(function (token) {
+        var idx = pool.indexOf(token);
+        if (idx !== -1) { hit += 1; pool.splice(idx, 1); }
       });
-      return hit / ref.length;
+      return ref.length ? hit / ref.length : 0;
+    }
+
+    /* bigram 重叠率 = 命中 bigram 数 / 参考 bigram 数；同时返回短句兜底需要的召回率与参考词数。
+       参考句不足 2 个 token 时没有 bigram，退回精确归一化匹配。 */
+    function similarity(yours) {
+      var ref = tokenize(answer);
+      var mine = tokenize(yours);
+      if (ref.length < 2) {
+        var exact = normalize(yours) === normalize(answer) ? 1 : 0;
+        return { score: exact, recall: exact, refLen: ref.length };
+      }
+      var refBigrams = bigrams(ref);
+      var score = 0;
+      if (refBigrams.length && mine.length) {
+        var pool = bigrams(mine);
+        var hit = 0;
+        refBigrams.forEach(function (bg) {
+          var idx = pool.indexOf(bg);
+          if (idx !== -1) { hit += 1; pool.splice(idx, 1); }
+        });
+        score = hit / refBigrams.length;
+      }
+      return { score: score, recall: tokenRecall(mine, ref), refLen: ref.length };
     }
 
     function say(msg, warn) {
@@ -1547,19 +1712,26 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
       var mine = normalize(yours);
       var ref = normalize(answer);
-      var ratio = similarity(yours);
+      var sim = similarity(yours);
+      var ratio = sim.score;
+      var isShort = sim.refLen < SHORT_SENTENCE_TOKENS;
+      var passByScore = ratio >= (isShort ? SHORT_PASS_SCORE : PASS_SCORE);
+      var passByRecall = isShort && sim.recall >= SHORT_RECALL && ratio >= SHORT_RECALL_MIN_SCORE;
       state.trans = true;
       syncSteps();
       reveal();
 
       if (mine === ref) {
         say('一字不差，这句归你了。', false);
-        return;
+        return;                                   // 通过：不写错题本
       }
 
-      if (ratio >= 0.7) {
-        say('意思已经很接近了，再抠一下搭配和语序就更稳。', true);
-      } else if (ratio >= 0.35) {
+      if (passByScore || passByRecall) {
+        say('语序和用词都对上了，这句算过。再抠一下搭配就更稳。', false);
+        return;                                   // 通过：绝对不写错题本
+      }
+
+      if (ratio >= 0.35) {
         say('骨架有了，看看参考里是怎么把它拼顺的。', true);
       } else {
         say('别急，先看参考译文的骨架，回头再写一遍。', true);
@@ -1600,6 +1772,138 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   bindFold('#fold-long', 'long');
   bindFold('#fold-grammar', 'long');
+
+  /* ---------------- 复习往期词汇 ----------------
+     懒加载：只有用户展开面板才 fetch；同一会话成功拉取后缓存，不重复请求。
+     卡片是新类（.rev-*），不复用词汇卡 / 错题本 / 发音的任何类名语义。
+     没有数据 / fetch 失败 / file:// 一律显示「正在积累中」，不抛错、不污染控制台。 */
+
+  var REVIEW_MAX = 10;
+  var reviewState = { loaded: false, loading: false };
+
+  function reviewSay(box, msg, cls) {
+    box.textContent = '';
+    var p = document.createElement('p');
+    p.className = cls || 'rev-empty';
+    p.textContent = msg;
+    box.appendChild(p);
+  }
+
+  /** 按 word 去重（保留首次出现），再随机抽最多 REVIEW_MAX 个。 */
+  function pickReviewItems(raw) {
+    if (!Array.isArray(raw)) {
+      console.warn('[review] vocab-log.json 不是数组，已忽略');
+      return [];
+    }
+    var seen = {};
+    var unique = [];
+    raw.forEach(function (item) {
+      if (!item || typeof item !== 'object') return;
+      var word = text(item.word).toLowerCase();
+      if (!word || seen[word]) return;
+      seen[word] = true;
+      unique.push({
+        word: word,
+        meaning: text(item.meaning),
+        phrase: text(item.phrase),
+        synonyms: Array.isArray(item.synonyms)
+          ? item.synonyms.map(function (s) { return text(s); }).filter(Boolean)
+          : []
+      });
+    });
+    // Fisher-Yates 洗牌
+    for (var i = unique.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = unique[i]; unique[i] = unique[j]; unique[j] = tmp;
+    }
+    return unique.slice(0, REVIEW_MAX);
+  }
+
+  function renderReviewCards(box, items) {
+    box.textContent = '';
+    if (!items.length) { reviewSay(box, '正在积累中'); return; }
+
+    var grid = document.createElement('div');
+    grid.className = 'rev-grid';
+
+    items.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'rev-card';
+
+      var flip = document.createElement('button');
+      flip.type = 'button';
+      flip.className = 'rev-flip';
+      flip.setAttribute('aria-pressed', 'false');
+      flip.setAttribute('aria-label', '翻转复习卡：' + item.word);
+
+      var front = document.createElement('span');
+      front.className = 'rev-face rev-front';
+      front.appendChild(line('rev-word', item.word, 'en'));
+      if (item.meaning) front.appendChild(line('rev-meaning', item.meaning));
+
+      var back = document.createElement('span');
+      back.className = 'rev-face rev-back';
+      back.setAttribute('aria-hidden', 'true');
+      if (item.phrase) back.appendChild(line('rev-phrase', item.phrase, 'en'));
+      if (item.synonyms.length) back.appendChild(line('rev-syn', '近义：' + item.synonyms.join(' / ')));
+      if (!item.phrase && !item.synonyms.length) back.appendChild(line('rev-empty', '这条还没有短语和近义'));
+
+      flip.appendChild(front);
+      flip.appendChild(back);
+      flip.addEventListener('click', function () {
+        var on = !card.classList.contains('on');
+        card.classList.toggle('on', on);
+        flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+        front.setAttribute('aria-hidden', on ? 'true' : 'false');
+        back.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+
+      card.appendChild(flip);
+      grid.appendChild(card);
+    });
+
+    box.appendChild(grid);
+  }
+
+  function loadReview() {
+    var box = $('#review-body');
+    if (!box || reviewState.loading || reviewState.loaded) return;
+
+    // file:// 下 fetch 必然失败并在控制台留错误：直接给空态，保持控制台干净。
+    if (typeof window.fetch !== 'function' || window.location.protocol === 'file:') {
+      reviewState.loaded = true;
+      reviewSay(box, '正在积累中');
+      return;
+    }
+
+    reviewState.loading = true;
+    reviewSay(box, '正在加载…', 'rev-loading');
+
+    window.fetch('./vocab-log.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (raw) {
+        reviewState.loading = false;
+        reviewState.loaded = true;
+        renderReviewCards(box, pickReviewItems(raw));
+      })
+      .catch(function () {
+        reviewState.loading = false;
+        reviewState.loaded = true;
+        reviewSay(box, '正在积累中');
+      });
+  }
+
+  (function bindReview() {
+    var fold = $('#fold-review');
+    if (!fold) return;
+    // 不传 step key：复习面板不参与当天五步完成度。
+    fold.addEventListener('toggle', function () {
+      if (fold.open) loadReview();
+    });
+  })();
 
   /* ---------------- 空态 ---------------- */
 

@@ -18,6 +18,8 @@ const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
 const DEFAULT_MODEL = 'doubao-seed-2-1-pro-260628';
 const OUT_FILE = path.join(__dirname, 'daily.json');
 const TMP_FILE = path.join(__dirname, '.daily.json.tmp');
+const VOCAB_LOG_FILE = process.env.VOCAB_LOG_FILE || path.join(__dirname, 'vocab-log.json');
+const VOCAB_LOG_TMP = path.join(path.dirname(VOCAB_LOG_FILE), '.vocab-log.json.tmp');
 
 const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教练。请为当代大学生生成一份“每日英文精读”。
 
@@ -32,10 +34,10 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - vocabulary：10 个四级核心词汇/短语，必须来自范文。
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
-     * 每个词必须给出 6 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）。短语与例句的中文必须一一对应，不要意译跑偏。
+     * 每个词必须给出 7 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）、synonyms（该词在本文语境下的 1–2 个英文近义表达/同义替换，词性一致；确实没有合适近义词时给空数组）。短语与例句的中文必须一一对应，不要意译跑偏。
    - longSentence：从范文中挑 1 个典型长难句，给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
-   - grammar：从范文中提炼 1 个语法点，用一句大白话讲清楚（避免老师腔），例句要换成与原文主题不同的新句子。
-   - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；answer 用 A/B/C/D 字母；explanation 说明为什么对、其他为什么错，并点出常见脑补陷阱。
+   - grammar：必须解析本次 longSentence 中的 1 个语法现象（只从这一句里取，不要从范文其他句子另取，也不要随机生成一个与长难句无关的语法点）；用一句大白话讲清楚（避免老师腔）；explanation 必须点明该现象在 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
+   - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
 4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。
 
@@ -56,7 +58,8 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
       "phrase": "核心短语/搭配",
       "phrase_zh": "短语的中文翻译",
       "example": "脱离原文自造的例句",
-      "example_zh": "例句的中文翻译"
+      "example_zh": "例句的中文翻译",
+      "synonyms": ["compressed", "abridged"]
     }
   ],
   "longSentence": {
@@ -66,16 +69,16 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
     "zh": "中文翻译"
   },
   "grammar": {
-    "point": "语法点名称",
-    "explanation": "一句大白话讲解",
-    "example": "与原文主题不同的新例句"
+    "point": "longSentence 中的语法现象名称（必须来自该句）",
+    "explanation": "一句大白话讲解：该现象在 longSentence 中的位置/成分或词形变化",
+    "example": "与原文主题不同、但演示同一语法点的新例句"
   },
   "detailQuestions": [
     {
-      "question": "针对原文细节的单选题",
+      "question": "What is the main idea of the second paragraph?",
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
       "answer": "B",
-      "explanation": "为什么对、其他为什么错"
+      "explanation": "中文解析：为什么对、其他为什么错"
     }
   ],
   "translation": {
@@ -123,6 +126,43 @@ function shouldSkipToday() {
   if (!stored) return false;
   // 等于今天说明已生成；大于今天（时钟回拨/未来数据）同样跳过，避免重复扣费。
   return stored >= todayInChina();
+}
+
+/**
+ * vocab-log.json：历史词汇积累日志（扁平数组，一条一个词）。
+ * 结构：[{ date, word, meaning, phrase, synonyms }]
+ * 幂等：同一天重跑时先移除该日旧条目，再整体写回，避免重复堆积。
+ */
+function readVocabLog() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(VOCAB_LOG_FILE, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    if (err.code !== 'ENOENT') {
+      console.warn('[daily] vocab-log.json 读取失败，将重建：' + err.message);
+    }
+    return [];
+  }
+}
+
+function appendTodayVocabToLog(data) {
+  const date = data.date || todayInChina();
+  const existing = readVocabLog().filter(function (entry) {
+    return entry && entry.date !== date;
+  });
+  const today = (Array.isArray(data.vocabulary) ? data.vocabulary : []).map(function (item) {
+    return {
+      date: date,
+      word: item.word,
+      meaning: item.meaning,
+      phrase: item.phrase,
+      synonyms: Array.isArray(item.synonyms) ? item.synonyms : []
+    };
+  });
+  const merged = existing.concat(today);
+  fs.writeFileSync(VOCAB_LOG_TMP, JSON.stringify(merged, null, 2) + '\n', 'utf8');
+  fs.renameSync(VOCAB_LOG_TMP, VOCAB_LOG_FILE);
+  return merged.length;
 }
 
 /** 模型常常不听话地加 Markdown 围栏：先清洗，再截取最外层 JSON 对象。 */
@@ -187,6 +227,15 @@ function validatePayload(data) {
     // 新字段：短语/例句的中文翻译。历史数据没有，做可选兼容；新生成应尽量都有。
     if (item.phrase_zh != null) assertString(item.phrase_zh, 'vocabulary[' + index + '].phrase_zh');
     if (item.example_zh != null) assertString(item.example_zh, 'vocabulary[' + index + '].example_zh');
+    // 新字段：英文近义表达（可选，1–2 个；旧数据没有）。前端已渲染近义行；旧数据缺字段时回落空数组。
+    if (item.synonyms != null) {
+      if (!Array.isArray(item.synonyms) || item.synonyms.length > 2) {
+        throw new Error('vocabulary[' + index + '].synonyms 必须是数组（最多 2 项）');
+      }
+      item.synonyms.forEach(function (synonym, synonymIndex) {
+        assertString(synonym, 'vocabulary[' + index + '].synonyms[' + synonymIndex + ']');
+      });
+    }
   });
 
   if (!data.longSentence || typeof data.longSentence !== 'object') throw new Error('缺少 longSentence');
@@ -222,7 +271,15 @@ function validatePayload(data) {
   data.detailQuestions.forEach(function (item, index) {
     if (!item || typeof item !== 'object') throw new Error('detailQuestions[' + index + '] 不是对象');
     assertString(item.question, 'detailQuestions[' + index + '].question');
+    if (/[\u4e00-\u9fff]/.test(item.question)) {
+      throw new Error('detailQuestions[' + index + '].question 不得含中文字符（必须为英文）：' + item.question);
+    }
     assertStringArray(item.options, 'detailQuestions[' + index + '].options', 4);
+    item.options.forEach(function (option, optionIndex) {
+      if (/[\u4e00-\u9fff]/.test(option)) {
+        throw new Error('detailQuestions[' + index + '].options[' + optionIndex + '] 不得含中文字符（必须为英文）：' + option);
+      }
+    });
     assertString(item.answer, 'detailQuestions[' + index + '].answer');
     assertString(item.explanation, 'detailQuestions[' + index + '].explanation');
   });
@@ -375,6 +432,15 @@ async function generate() {
     'utf8'
   );
 
+  // 历史词汇积累：每日 10 词追加到 vocab-log.json；同一天重跑会替换当日条目。
+  // 日志属于辅助产物，写失败只告警，不影响当日内容发布。
+  try {
+    const total = appendTodayVocabToLog(data);
+    console.log('[daily] vocab-log.json 已更新：今日 ' + data.vocabulary.length + ' 词，累计 ' + total + ' 条');
+  } catch (logErr) {
+    console.warn('[daily] vocab-log.json 更新失败（不影响今日内容）：' + logErr.message);
+  }
+
   return data;
 }
 
@@ -419,6 +485,7 @@ module.exports = {
   extractJsonObject: extractJsonObject,
   validatePayload: validatePayload,
   requestViaCurl: requestViaCurl,
+  appendTodayVocabToLog: appendTodayVocabToLog,
   SYSTEM_PROMPT: SYSTEM_PROMPT,
   DEFAULT_MODEL: DEFAULT_MODEL
 };
