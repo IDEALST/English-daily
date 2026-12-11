@@ -1,154 +1,198 @@
 {
   "article": {
     "topic": {
-      "zh": "大学生是否需要为了社交联结强迫自己参加无意义的集体聚餐",
-      "en": "Should College Students Force Themselves to Join Meaningless Group Dinners to Maintain Social Connections"
+      "zh": "大学生是否应当在常规课程作业中无限制使用AI生成工具",
+      "en": "Should College Students Use AI Generative Tools Without Restrictions for Routine Course Assignments"
     },
     "paragraphs": [
       {
-        "en": "Many college students today hold that joining every group dinner organized by their class or club is a mandatory social duty to avoid being labeled as an outsider. They believe skipping these casual gatherings will gradually erase their presence in the shared social circle, making it hard to seek help when they need group support later.",
-        "zh": "如今许多大学生认为，参加班级或社团组织的每一次聚餐都是必须完成的社交义务，否则就会被贴上不合群的标签。他们觉得缺席这类非正式聚会会慢慢消解自己在共同社交圈的存在感，日后需要群体支持时也很难获得帮助。"
+        "en": "Nowadays, a growing number of college students use generative AI tools like ChatGPT to brainstorm, organize notes, or even draft full short essays for general courses. A subset of learners argues that such time-efficient tools should be applied without any restrictions to all routine course assignments.",
+        "zh": "如今，越来越多大学生使用ChatGPT这类生成式AI工具开展头脑风暴、整理笔记，甚至为通识课程撰写完整的短篇论文。一部分学习者认为，这类高效工具应当不受任何限制地应用于所有常规课程作业。"
       },
       {
-        "en": "Defenders of mandatory dinner attendance will argue that these casual, unstructured gatherings are the best chance to build deep, unscripted bonds that formal meetings cannot create. But they ignore a core fact: forced attendance often leads to perfunctory participation, where people scroll through their phones silently instead of communicating genuinely, draining both time and limited living allowances without generating any real emotional connection.",
-        "zh": "支持必须参加聚餐的人会辩称，这类无固定流程的轻松聚会是建立深度、自然联结的最佳渠道，是正式会议无法替代的。但他们忽略了一个核心事实：强迫参与往往会导致敷衍应付，参与者只会默默刷手机而非真诚交流，既浪费时间、花掉有限的生活费，也无法建立任何真实的情感联结。"
+        "en": "Proponents of unrestricted use put forward their strongest rationale: AI frees students from tedious, low-value repetitive tasks, leaving more energy for in-depth research or major skill training.",
+        "zh": "支持无限制使用的人提出了最有力的理由：AI能将学生从繁琐、低价值的重复劳动中解放出来，让他们有更多精力投入到深度科研或者本专业的技能训练中。"
       },
       {
-        "en": "That does not mean we should cut off all group dinner invitations entirely. It is far more reasonable to selectively join small, topic-focused gatherings with people we actually feel comfortable with, rather than attending every large, unplanned dinner just to avoid social exclusion. This approach protects our limited budget and social connection quality.",
-        "zh": "这并不意味着我们要完全拒绝所有聚餐邀请。更合理的做法是选择性参加和真正相处舒服的人组织的、有明确主题的小范围聚会，而非为了避免被社交排斥就去参加每一场无规划的大型聚餐。这种方式既能保护我们有限的预算，也能保障社交联结的质量。"
+        "en": "Opponents of strict restrictions might claim that even if students directly submit AI-generated drafts, they still polish the text and absorb core arguments, so the practice is not academic dishonesty. But this argument overlooks a critical blind spot: routine assignments aim to build independent logical reasoning habits, a muscle memory that cannot develop if students outsource core thinking to AI.",
+        "zh": "反对严格限制的人可能会声称，即便学生直接提交AI生成的草稿，他们在过程中也会润色文本、吸收核心观点，因此这种行为算不上学术不端。但这一论点忽略了一个关键盲区：常规作业的初衷是培养独立的逻辑思考习惯，这种“思维肌肉记忆”如果学生把核心思考环节外包给AI，根本无法建立。"
+      },
+      {
+        "en": "A reasonable middle ground is not to ban AI entirely, but to set clear usage rules: AI is allowed for brainstorming, while all AI-assisted content must be marked, and core argumentation and writing must be completed independently.",
+        "zh": "一种合理的折中立场并非完全禁止AI，而是制定清晰的使用规则：AI可以用于头脑风暴，但所有借助AI生成的内容必须明确标注，核心的论证与写作环节必须独立完成。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "mandatory",
-      "meaning": "adj. 强制的，义务的",
-      "phrase": "mandatory social duty",
-      "phrase_zh": "强制性的社交义务",
-      "example": "Attending the new student orientation is mandatory for all first-year registered students.",
-      "example_zh": "所有已注册的大一新生都必须参加新生入学导向活动。"
+      "word": "subset",
+      "meaning": "n. （某一群体中的）一小部分，子集",
+      "phrase": "a subset of",
+      "phrase_zh": "一小部分，……的子集",
+      "example": "A subset of first-year students choose to take advanced elective courses to meet their academic curiosity.",
+      "example_zh": "一小部分大一学生选择修读高阶选修课，满足自身的学术好奇心。",
+      "synonyms": [
+        "a segment of",
+        "a portion of"
+      ]
     },
     {
-      "word": "label",
-      "meaning": "v. 把…归类，贴标签于",
-      "phrase": "label sb. as an outsider",
-      "phrase_zh": "把某人归类为局外人",
-      "example": "Teachers should not label students with lower grades as unmotivated without digging into their actual learning difficulties.",
-      "example_zh": "老师不应该在没有深入了解学生实际学习困难的情况下，就把成绩较差的学生归类为没有上进心的人。"
+      "word": "time-efficient",
+      "meaning": "adj. 省时高效的",
+      "phrase": "time-efficient method",
+      "phrase_zh": "省时高效的方法",
+      "example": "Using a shared online to-do list is a time-efficient method to track progress on group projects.",
+      "example_zh": "使用共享在线待办清单是追踪小组项目进度的省时高效的方法。",
+      "synonyms": [
+        "time-saving",
+        "streamlined"
+      ]
     },
     {
-      "word": "erase",
-      "meaning": "v. 消除，抹去",
-      "phrase": "erase one’s presence in the circle",
-      "phrase_zh": "消解某人在圈子里的存在感",
-      "example": "Long periods of absence from group activities will easily erase your presence in the class’s shared memory.",
-      "example_zh": "长期缺席集体活动很容易消解你在班级共同记忆里的存在感。"
+      "word": "proponent",
+      "meaning": "n. （某观点的）支持者，拥护者",
+      "phrase": "proponent of",
+      "phrase_zh": "……的支持者",
+      "example": "Many senior students are proponents of taking part-time roles related to their majors before graduation.",
+      "example_zh": "很多大四学生支持在毕业前从事与专业相关的兼职工作。",
+      "synonyms": [
+        "supporter",
+        "advocate"
+      ]
     },
     {
-      "word": "perfunctory",
-      "meaning": "adj. 敷衍的，马虎的",
-      "phrase": "perfunctory participation",
-      "phrase_zh": "敷衍的参与",
-      "example": "The survey results are unreliable because most respondents gave perfunctory answers within seconds of opening the page.",
-      "example_zh": "这个调查结果并不可靠，因为大部分受访者打开页面几秒就给出了敷衍的回答。"
+      "word": "rationale",
+      "meaning": "n. （行为的）根本理由，逻辑依据",
+      "phrase": "core rationale",
+      "phrase_zh": "核心理由",
+      "example": "The core rationale for extending campus library hours is to meet students' late-night study needs.",
+      "example_zh": "延长校园图书馆开放时间的核心理由是满足学生深夜自习的需求。",
+      "synonyms": [
+        "reasoning",
+        "justification"
+      ]
     },
     {
-      "word": "genuinely",
-      "meaning": "adv. 真诚地，真正地",
-      "phrase": "communicate genuinely with others",
-      "phrase_zh": "和他人真诚交流",
-      "example": "You don’t need to pretend to like popular topics to make friends; communicating genuinely is far more effective.",
-      "example_zh": "你不需要假装喜欢热门话题来交朋友，真诚交流的效果要好得多。"
+      "word": "tedious",
+      "meaning": "adj. 单调乏味的，冗长烦人的",
+      "phrase": "tedious task",
+      "phrase_zh": "枯燥乏味的任务",
+      "example": "Sorting hundreds of paper course materials for departmental archives can be a tedious task for student volunteers.",
+      "example_zh": "为院系档案整理上百份纸质课程材料对学生志愿者来说可能是个枯燥的任务。",
+      "synonyms": [
+        "boring",
+        "monotonous"
+      ]
     },
     {
-      "word": "drain",
-      "meaning": "v. 消耗，耗尽（精力、时间、金钱）",
-      "phrase": "drain time and money",
-      "phrase_zh": "消耗时间和金钱",
-      "example": "Frequent unplanned shopping sprees can drain most of the part-time earnings students make each month.",
-      "example_zh": "频繁的无计划购物狂欢会耗掉学生每月兼职赚的大部分收入。"
+      "word": "repetitive",
+      "meaning": "adj. 重复的，反复性的",
+      "phrase": "repetitive work",
+      "phrase_zh": "重复性工作",
+      "example": "Spending too much time on repetitive data entry tasks can reduce students' motivation for learning.",
+      "example_zh": "花费太多时间在重复性的数据录入任务上会降低学生的学习动力。",
+      "synonyms": [
+        "repeated",
+        "routine"
+      ]
     },
     {
-      "word": "allowance",
-      "meaning": "n. （定期发放的）零用钱，生活费",
-      "phrase": "monthly living allowance",
-      "phrase_zh": "每月生活费",
-      "example": "Many students track their daily expenses to avoid overspending their monthly living allowance.",
-      "example_zh": "很多学生会记录日常开销，避免超支每月的生活费。"
+      "word": "overlook",
+      "meaning": "v. 忽略，忽视",
+      "phrase": "overlook key factors",
+      "phrase_zh": "忽略关键因素",
+      "example": "Many job applicants overlook the importance of customizing resumes for each position they apply for.",
+      "example_zh": "很多求职者忽略了为申请的每个岗位定制简历的重要性。",
+      "synonyms": [
+        "neglect",
+        "ignore"
+      ]
     },
     {
-      "word": "selectively",
-      "meaning": "adv. 有选择地，选择性地",
-      "phrase": "selectively participate in activities",
-      "phrase_zh": "有选择地参加活动",
-      "example": "As a junior student, you should selectively participate in internships that match your future career plans.",
-      "example_zh": "作为大三学生，你应该有选择地参加和未来职业规划匹配的实习。"
+      "word": "critical",
+      "meaning": "adj. 关键的，至关重要的",
+      "phrase": "critical component",
+      "phrase_zh": "关键组成部分",
+      "example": "Emotional regulation is a critical component of maintaining healthy roommate relationships in college.",
+      "example_zh": "情绪调节是维系大学健康室友关系的关键组成部分。",
+      "synonyms": [
+        "key",
+        "crucial"
+      ]
     },
     {
-      "word": "exclusion",
-      "meaning": "n. 排斥，排除在外",
-      "phrase": "social exclusion",
-      "phrase_zh": "社交排斥",
-      "example": "Overly strict membership rules often lead to unnecessary social exclusion for interested students.",
-      "example_zh": "过于严格的入会规则往往会对感兴趣的学生造成不必要的社交排斥。"
+      "word": "outsource",
+      "meaning": "v. 外包，将工作交由外部完成",
+      "phrase": "outsource tasks to",
+      "phrase_zh": "把任务外包给……",
+      "example": "Some small student-run clubs choose to outsource promotional design work to freelance creators to cut costs.",
+      "example_zh": "一些学生运营的小型社团会选择把宣传设计工作外包给自由创作者以削减成本。",
+      "synonyms": [
+        "delegate",
+        "contract out"
+      ]
     },
     {
-      "word": "approach",
-      "meaning": "n. 方法，方式",
-      "phrase": "practical approach to socializing",
-      "phrase_zh": "社交的实用方法",
-      "example": "A low-pressure approach to socializing helps introverted students build connections without feeling anxious.",
-      "example_zh": "低压力的社交方法能帮助内向的学生在不感到焦虑的情况下建立联结。"
+      "word": "assisted",
+      "meaning": "adj. 辅助完成的，受协助的",
+      "phrase": "AI-assisted learning",
+      "phrase_zh": "AI辅助学习",
+      "example": "Many modern language courses integrate AI-assisted practice modules to help students improve their pronunciation.",
+      "example_zh": "如今很多现代语言课程整合了AI辅助练习模块，帮助学生提升发音水平。",
+      "synonyms": [
+        "supported",
+        "aided"
+      ]
     }
   ],
   "longSentence": {
-    "sentence": "But they ignore a core fact: forced attendance often leads to perfunctory participation, where people scroll through their phones silently instead of communicating genuinely, draining both time and limited living allowances without generating any real emotional connection.",
+    "sentence": "But this argument overlooks a critical blind spot: routine assignments aim to build independent logical reasoning habits, a muscle memory that cannot develop if students outsource core thinking to AI.",
     "breakdown": {
-      "subject": "they",
-      "verb": "ignore",
-      "object": "a core fact",
-      "rest": "冒号后接同位语从句，具体解释核心事实的具体内容"
+      "subject": "this argument",
+      "verb": "overlooks",
+      "object": "a critical blind spot",
+      "rest": "colon-introduced explanatory content about the core value of routine assignments"
     },
     "secondClause": {
-      "subject": "forced attendance",
-      "verb": "leads to",
-      "adverbial": "where引导的定语从句修饰perfunctory participation，以及现在分词短语draining time and allowances作伴随状语，补充说明敷衍参与带来的负面结果"
+      "subject": "routine assignments",
+      "verb": "aim",
+      "adverbial": "to build independent logical reasoning habits, a muscle memory that cannot develop if students outsource core thinking to AI"
     },
-    "zh": "但他们忽略了一个核心事实：强迫参与往往会导致敷衍应付，参与者只会默默刷手机而非真诚交流，既浪费时间、花掉有限的生活费，也无法建立任何真实的情感联结。"
+    "zh": "但这一论点忽略了一个关键盲区：常规作业的初衷是培养独立的逻辑推理习惯，这种“思维肌肉记忆”如果学生将核心思考环节外包给AI，根本无法形成。"
   },
   "grammar": {
-    "point": "现在分词作伴随状语",
-    "explanation": "当主句的主语同时发出两个动作时，可以把次要的动作用doing的形式放在句末，不用加额外连词就能体现两个动作同步发生，让句子更简洁流畅。",
-    "example": "Many campus volunteer teams hold weekly community service events, attracting hundreds of students who want to contribute to public welfare."
+    "point": "名词短语作同位语补充说明前文抽象概念",
+    "explanation": "在这个长难句中，名词短语“a muscle memory”紧跟在前面的抽象概念“independent logical reasoning habits”之后，充当同位语成分，把抽象的思考习惯具象化为大众熟悉的“肌肉记忆”概念，后续的定语从句直接修饰这个同位语，让解释更有层次感。",
+    "example": "Many new college students feel anxious about public speaking, a soft skill that requires consistent practice to master."
   },
   "detailQuestions": [
     {
-      "question": "According to the first paragraph, what concern do many college students have about skipping group dinners?",
+      "question": "What claim is put forward by the subset of learners mentioned in the first paragraph?",
       "options": [
-        "A. It will immediately make them the most unpopular person in their class",
-        "B. It will gradually reduce their presence in the social circle and make it hard to seek group support later",
-        "C. It will force them to complete all assigned group tasks entirely on their own",
-        "D. It will take away their chance to win scholarships awarded by student clubs"
+        "A. AI tools should be used without any restrictions for all routine course assignments",
+        "B. AI tools are unsuitable for drafting short essays for general courses",
+        "C. AI tools can only be used to organize notes for professional courses",
+        "D. AI tools will replace traditional course assignments in the near future"
       ],
-      "answer": "B",
-      "explanation": "定位第一段，原文明确提到“skipping these casual gatherings will gradually erase their presence in the shared social circle, making it hard to seek help when they need group support later”，与B选项表述完全匹配。错项分析：A选项的“immediately make them the most unpopular”属于过度脑补，原文仅提到可能被贴上不合群标签，并未说会立刻成为最不受欢迎的人；C选项的“force them to complete all tasks alone”是无中生有，原文只是说日后需要支持时难获得帮助，并非所有任务都要独自完成；D选项的“win club scholarships”是完全脱离原文的常识联想，原文未提及奖学金相关内容。"
+      "answer": "A",
+      "explanation": "A选项对应第一段第二句的核心观点，是正确答案。B选项错误，第一段明确提到学生已经使用AI撰写通识课短文，并未否定AI在这类场景的适用性；C选项错误，文中没有提到AI的使用范围仅限专业课笔记整理；D选项错误，全文没有提及AI会取代传统作业，这是考生容易脑补的日常认知陷阱。"
     },
     {
-      "question": "What approach to group dinner invitations does the author recommend?",
+      "question": "What is the key blind spot of the argument from opponents of strict AI restrictions?",
       "options": [
-        "A. Reject all group dinner invitations completely to save time and money",
-        "B. Attend every large group dinner to avoid being excluded from the social circle",
-        "C. Selectively join small, comfortable gatherings with compatible people rather than attending all unplanned large dinners",
-        "D. Only attend dinners organized by course instructors rather than student-run clubs"
+        "A. They ignore that AI tools often generate factually incorrect content for assignments",
+        "B. They ignore that routine assignments are designed to build independent thinking habits",
+        "C. They ignore that most students lack the skills to properly polish AI-generated drafts",
+        "D. They ignore that academic dishonesty is severely punished by college authorities"
       ],
-      "answer": "C",
-      "explanation": "定位第三段，原文提到“It is far more reasonable to selectively join small, topic-focused gatherings with people we actually feel comfortable with, rather than attending every large, unplanned dinner just to avoid social exclusion”，与C选项表述一致。错项分析：A选项的“reject all invitations”是对原文的误解，原文开头明确指出“这并不意味着我们要完全拒绝所有聚餐邀请”；B选项是原文反驳的极端做法，并非作者推荐的方式；D选项的“only attend instructor-organized dinners”属于无中生有，原文从未提及聚餐的组织主体属性。"
+      "answer": "B",
+      "explanation": "B选项对应第三段提到的核心反驳内容，是正确答案。A选项错误，文中从未讨论AI生成内容的事实准确性问题；C选项错误，文中没有提到学生不具备润色AI草稿的能力；D选项错误，全文没有提及学校对学术不端的处罚力度，这是考生容易代入日常认知的脑补陷阱。"
     }
   ],
   "translation": {
-    "zh": "这种方式既能保护我们有限的预算，也能保障社交联结的质量。",
-    "en": "This approach protects our limited budget and social connection quality."
+    "zh": "AI能将学生从繁琐、低价值的重复劳动中解放出来，让他们有更多精力投入到深度科研或者本专业的技能训练中。",
+    "en": "AI frees students from tedious, low-value repetitive tasks, leaving more energy for in-depth research or major skill training."
   },
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-10T16:52:33.921Z"
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-11T16:52:30.800Z"
 }
