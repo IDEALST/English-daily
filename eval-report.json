@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-10T16:53:26.068Z",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-11T16:53:03.731Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 4,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
-    "word_count": 4,
+    "word_count": 5,
     "difficulty_match": 5
   },
-  "total": 23,
+  "total": 25,
   "max": 25,
-  "suggestions": "长难句第二分句拆解需补充宾语perfunctory participation，可微调正文删1-2个非核心词符合词数要求。",
+  "suggestions": "可在长难句拆解中明确标注同位语结构，进一步提升语法讲解的清晰度。",
   "evidence": {
-    "essayWordCount": 172,
+    "essayWordCount": 170,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
