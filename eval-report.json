@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-11T16:53:03.731Z",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-12T16:54:11.723Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 3,
     "exercise_accuracy": 5,
-    "word_count": 5,
-    "difficulty_match": 5
+    "word_count": 2,
+    "difficulty_match": 4
   },
-  "total": 25,
+  "total": 19,
   "max": 25,
-  "suggestions": "可在长难句拆解中明确标注同位语结构，进一步提升语法讲解的清晰度。",
+  "suggestions": "精简正文至150-170词，修正长难句第二分句的从句成分标注（将状语改为宾语）。",
   "evidence": {
-    "essayWordCount": 170,
+    "essayWordCount": 184,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
