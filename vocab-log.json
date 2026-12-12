@@ -98,5 +98,105 @@
       "supported",
       "aided"
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "tension",
+    "meaning": "n. 矛盾，紧张关系",
+    "phrase": "tensions around a controversial issue",
+    "synonyms": [
+      "conflict",
+      "friction"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "niche",
+    "meaning": "adj. 小众的，面向特定小群体的",
+    "phrase": "niche interest",
+    "synonyms": [
+      "specialized",
+      "targeted"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "proponent",
+    "meaning": "n. 支持者，拥护者",
+    "phrase": "proponent of a policy",
+    "synonyms": [
+      "supporter",
+      "advocate"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "mandatory",
+    "meaning": "adj. 强制的，必须遵守的",
+    "phrase": "mandatory rule",
+    "synonyms": [
+      "compulsory",
+      "required"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "monopolize",
+    "meaning": "v. 垄断，独占",
+    "phrase": "monopolize campus resources",
+    "synonyms": [
+      "dominate",
+      "control"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "suffocate",
+    "meaning": "v. 扼杀，压制（创造力、活力等）",
+    "phrase": "suffocate creativity",
+    "synonyms": [
+      "stifle",
+      "suppress"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "unregulated",
+    "meaning": "adj. 未受监管的，无约束的",
+    "phrase": "unregulated off-campus social events",
+    "synonyms": [
+      "uncontrolled",
+      "unsupervised"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "trigger",
+    "meaning": "v. 引发，触发",
+    "phrase": "trigger frustration",
+    "synonyms": [
+      "cause",
+      "spark"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "cap",
+    "meaning": "v. 限制，设定上限",
+    "phrase": "cap weekly event frequency",
+    "synonyms": [
+      "limit",
+      "restrict"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "balance",
+    "meaning": "v. 平衡，兼顾",
+    "phrase": "balance competing demands",
+    "synonyms": [
+      "equalize",
+      "stabilize"
+    ]
   }
 ]
