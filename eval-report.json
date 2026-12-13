@@ -1,18 +1,18 @@
 {
   "ok": true,
   "date": "2026-12-13",
-  "generatedAt": "2026-12-12T16:54:11.723Z",
+  "generatedAt": "2026-12-13T06:50:33.778Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
     "sentence_valid": 3,
     "exercise_accuracy": 5,
     "word_count": 2,
-    "difficulty_match": 4
+    "difficulty_match": 5
   },
-  "total": 19,
+  "total": 20,
   "max": 25,
-  "suggestions": "精简正文至150-170词，修正长难句第二分句的从句成分标注（将状语改为宾语）。",
+  "suggestions": "精简范文词数至150-170区间，修正长难句第二分句的成分标注错误。",
   "evidence": {
     "essayWordCount": 184,
     "vocabularyCount": 10,
