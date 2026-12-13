@@ -698,7 +698,7 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 /* ---------------- 站内反馈：独立 fb-* 命名空间，绝不复用翻译反馈 .feedback ---------------- */
 body.fb-lock{overflow:hidden}
 .fb-fab{
-  position:fixed;z-index:120;
+  position:fixed;z-index:9999;pointer-events:auto;
   right:calc(16px + env(safe-area-inset-right,0px));
   bottom:calc(16px + env(safe-area-inset-bottom,0px));
   width:46px;height:46px;
@@ -711,13 +711,17 @@ body.fb-lock{overflow:hidden}
   border-radius:50%;
   box-shadow:0 8px 22px rgba(126,93,66,.22),0 2px 5px rgba(126,93,66,.10);
   cursor:pointer;
+  /* 独立合成层：滚动时位置只由 CSS 决定，不再被任何 JS 改 bottom */
+  transform:translate3d(0,0,0);
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
   transition:transform .28s var(--spring),opacity .2s ease;
 }
-.fb-fab:hover{transform:translateY(-2px)}
-.fb-fab:active{transform:scale(.93)}
-.fb-fab.fb-away{opacity:0;pointer-events:none;transform:translateY(16px)}
+.fb-fab:hover{transform:translate3d(0,-2px,0)}
+.fb-fab:active{transform:translate3d(0,0,0) scale(.93)}
 .feedback-modal{
-  position:fixed;inset:0;z-index:200;
+  position:fixed;inset:0;z-index:10000;
   display:flex;align-items:flex-end;justify-content:center;
 }
 .fb-backdrop{
@@ -2400,7 +2404,6 @@ body.fb-lock{overflow:hidden}
     var busy = false;
     var closeTimer = null;
     var lastFocus = null;
-    var awayFrame = null;
 
     function setStatus(msg, isErr) {
       statusEl.textContent = msg || '';
@@ -2419,7 +2422,6 @@ body.fb-lock{overflow:hidden}
       if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
       lastFocus = document.activeElement;
       modal.hidden = false;
-      fab.classList.remove('fb-away');
       document.body.classList.add('fb-lock');
       clearHints();
       var first = form.querySelector('input[name="q1_like"]');
@@ -2555,38 +2557,6 @@ body.fb-lock{overflow:hidden}
     document.addEventListener('touchmove', function (e) {
       if (!modal.hidden && panel && !panel.contains(e.target)) e.preventDefault();
     }, { passive: false });
-
-    // 悬浮按钮自动避开按钮/链接/输入框：优先贴右下角，压到控件就挪到最近的空位。
-    var FB_SLOTS = [16, 192, 60, 236, 104, 148, 280];
-    function guardFab() {
-      if (awayFrame) return;
-      awayFrame = window.requestAnimationFrame(function () {
-        awayFrame = null;
-        if (!modal.hidden) { fab.classList.remove('fb-away'); return; }
-        var oldPointer = fab.style.pointerEvents;
-        var oldBottom = fab.style.bottom;
-        fab.style.pointerEvents = 'none';
-        var chosen = null;
-        for (var i = 0; i < FB_SLOTS.length; i++) {
-          fab.style.bottom = 'calc(' + FB_SLOTS[i] + 'px + env(safe-area-inset-bottom,0px))';
-          var rect = fab.getBoundingClientRect();
-          var under = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-          var hit = under && under.closest ? under.closest('button, a, input, textarea, select, label') : null;
-          if (!hit) { chosen = FB_SLOTS[i]; break; }
-        }
-        fab.style.pointerEvents = oldPointer;
-        if (chosen === null) {
-          fab.style.bottom = oldBottom;
-          fab.classList.add('fb-away');
-        } else {
-          fab.style.bottom = 'calc(' + chosen + 'px + env(safe-area-inset-bottom,0px))';
-          fab.classList.remove('fb-away');
-        }
-      });
-    }
-    window.addEventListener('scroll', guardFab, { passive: true });
-    window.addEventListener('resize', guardFab);
-    guardFab();
   }
 
   /* ---------------- 启动 ---------------- */

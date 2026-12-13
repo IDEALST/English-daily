@@ -4,6 +4,11 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.5.3] - 2026-12-13
+
+- Bugfix: 移动端反馈悬浮按钮快速滚动跳闪；根因是既有 `guardFab` 的 scroll/resize 监听每帧改 `style.bottom`。删除该避让 JS，改为纯 CSS fixed + `translate3d` + `will-change` + `z-index:9999`；弹窗 z-index 提到 10000。
+- Note: FAB 不再自动避让底部控件，可能压住少量控件；如需避让改用 CSS 留白，不再加滚动监听。
+
 ## [v0.5.2] - 2026-12-13
 
 - Bugfix: `workflow_dispatch` 增加 `force` 输入；当天已生成时也能手动重跑，不必手改 `daily.json` 的 date。
@@ -86,7 +91,8 @@
 | v0.4.0 | 反馈弹窗 | 站内反馈弹窗 + Web3Forms 提交 |
 | v0.5.0 | 长短句大修 | 长短句硬约束 + 自动质检/重写 + 低质量徽章 |
 | v0.5.1 | 移动发音 | 移动端发音双通道（audio + 有道） |
-| v0.5.2 | 本次变更 | 手动触发 force 输入 + QA 修正 |
+| v0.5.2 | 手动触发 | 手动触发 force 输入 + QA 修正 |
+| v0.5.3 | 本次变更 | 反馈 FAB 滚动跳闪修复（纯 CSS 固定层） |
 
 ## 已知边界（不阻塞）
 
