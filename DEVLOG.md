@@ -4,6 +4,11 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.5.4] - 2026-12-13
+
+- UI: 单词卡正面主词放大到 36–40px 加粗；`synonyms` 从背面移到正面单词下方（14px 浅灰、逗号分隔）；背面移除 synonyms 并增加 phrase/example 间距；长词/长近义换行保护。
+- Note: 复习卡仍保留背面 `rev-syn`；长词在 320 宽会折行但不会溢出。
+
 ## [v0.5.3] - 2026-12-13
 
 - Bugfix: 移动端反馈悬浮按钮快速滚动跳闪；根因是既有 `guardFab` 的 scroll/resize 监听每帧改 `style.bottom`。删除该避让 JS，改为纯 CSS fixed + `translate3d` + `will-change` + `z-index:9999`；弹窗 z-index 提到 10000。
@@ -92,7 +97,8 @@
 | v0.5.0 | 长短句大修 | 长短句硬约束 + 自动质检/重写 + 低质量徽章 |
 | v0.5.1 | 移动发音 | 移动端发音双通道（audio + 有道） |
 | v0.5.2 | 手动触发 | 手动触发 force 输入 + QA 修正 |
-| v0.5.3 | 本次变更 | 反馈 FAB 滚动跳闪修复（纯 CSS 固定层） |
+| v0.5.3 | 反馈按钮 | 反馈 FAB 滚动跳闪修复（纯 CSS 固定层） |
+| v0.5.4 | 本次变更 | 单词卡 UI：主词放大、近义移到正面、背面减负 |
 
 ## 已知边界（不阻塞）
 
