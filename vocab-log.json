@@ -101,102 +101,102 @@
   },
   {
     "date": "2026-12-13",
-    "word": "grumble",
-    "meaning": "v. 抱怨，嘟囔",
-    "phrase": "grumble about sth",
+    "word": "condensed",
+    "meaning": "adj. 浓缩的，精简的",
+    "phrase": "condensed review notes",
     "synonyms": [
-      "complain",
-      "moan"
+      "abridged",
+      "compressed"
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "word": "ditch",
+    "meaning": "v. 抛弃，舍弃",
+    "phrase": "ditch outdated study methods",
+    "synonyms": [
+      "abandon",
+      "discard"
     ]
   },
   {
     "date": "2026-12-13",
     "word": "trivial",
-    "meaning": "adj. 琐碎的，微不足道的",
-    "phrase": "trivial daily tasks",
+    "meaning": "adj. 琐碎的，无关紧要的",
+    "phrase": "trivial daily annoyances",
     "synonyms": [
-      "petty",
-      "minor"
+      "minor",
+      "insignificant"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "tangible",
-    "meaning": "adj. 切实的，有形的",
-    "phrase": "tangible benefits",
+    "word": "trigger",
+    "meaning": "v. 触发，唤起",
+    "phrase": "trigger positive learning motivation",
     "synonyms": [
-      "concrete",
-      "material"
+      "spark",
+      "activate"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "mandatory",
-    "meaning": "adj. 强制的，法定要求的",
-    "phrase": "mandatory attendance",
+    "word": "hybrid",
+    "meaning": "adj. 混合的，杂糅的",
+    "phrase": "hybrid learning model",
     "synonyms": [
-      "compulsory",
-      "required"
+      "combined",
+      "blended"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "nurture",
-    "meaning": "v. 培养，培育",
-    "phrase": "nurture creative thinking",
+    "word": "erase",
+    "meaning": "v. 消除，抹去",
+    "phrase": "erase existing memory traces",
     "synonyms": [
-      "foster",
-      "cultivate"
+      "remove",
+      "efface"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "cultivate",
-    "meaning": "v. 养成，培育",
-    "phrase": "cultivate healthy habits",
+    "word": "scribble",
+    "meaning": "n. 潦草的笔记，随手涂鸦",
+    "phrase": "classroom scribbles",
     "synonyms": [
-      "develop",
-      "foster"
+      "jottings",
+      "doodles"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "cynical",
-    "meaning": "adj. 不信任的，愤世嫉俗的",
-    "phrase": "cynical attitude toward sth",
+    "word": "reserve",
+    "meaning": "v. 预留，留出",
+    "phrase": "reserve time for targeted practice",
     "synonyms": [
-      "skeptical",
-      "distrustful"
+      "allocate",
+      "set aside"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "scrap",
-    "meaning": "v. 废弃，取消",
-    "phrase": "scrap outdated rules",
+    "word": "rough",
+    "meaning": "adj. 粗略的，大致的",
+    "phrase": "rough draft outline",
     "synonyms": [
-      "abolish",
-      "eliminate"
+      "approximate",
+      "sketchy"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "hollow",
-    "meaning": "adj. 空洞的，无实际意义的",
-    "phrase": "hollow promises",
+    "word": "free up",
+    "meaning": "phrasal v. 腾出，释放（时间、空间）",
+    "phrase": "free up personal schedule",
     "synonyms": [
-      "empty",
-      "meaningless"
-    ]
-  },
-  {
-    "date": "2026-12-13",
-    "word": "chase",
-    "meaning": "v. 追逐，追求",
-    "phrase": "chase short-term gains",
-    "synonyms": [
-      "pursue",
-      "hunt"
+      "liberate",
+      "make available"
     ]
   }
 ]
