@@ -101,39 +101,39 @@
   },
   {
     "date": "2026-12-13",
-    "word": "tension",
-    "meaning": "n. 矛盾，紧张关系",
-    "phrase": "tensions around a controversial issue",
+    "word": "grumble",
+    "meaning": "v. 抱怨，嘟囔",
+    "phrase": "grumble about sth",
     "synonyms": [
-      "conflict",
-      "friction"
+      "complain",
+      "moan"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "niche",
-    "meaning": "adj. 小众的，面向特定小群体的",
-    "phrase": "niche interest",
+    "word": "trivial",
+    "meaning": "adj. 琐碎的，微不足道的",
+    "phrase": "trivial daily tasks",
     "synonyms": [
-      "specialized",
-      "targeted"
+      "petty",
+      "minor"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "proponent",
-    "meaning": "n. 支持者，拥护者",
-    "phrase": "proponent of a policy",
+    "word": "tangible",
+    "meaning": "adj. 切实的，有形的",
+    "phrase": "tangible benefits",
     "synonyms": [
-      "supporter",
-      "advocate"
+      "concrete",
+      "material"
     ]
   },
   {
     "date": "2026-12-13",
     "word": "mandatory",
-    "meaning": "adj. 强制的，必须遵守的",
-    "phrase": "mandatory rule",
+    "meaning": "adj. 强制的，法定要求的",
+    "phrase": "mandatory attendance",
     "synonyms": [
       "compulsory",
       "required"
@@ -141,62 +141,62 @@
   },
   {
     "date": "2026-12-13",
-    "word": "monopolize",
-    "meaning": "v. 垄断，独占",
-    "phrase": "monopolize campus resources",
+    "word": "nurture",
+    "meaning": "v. 培养，培育",
+    "phrase": "nurture creative thinking",
     "synonyms": [
-      "dominate",
-      "control"
+      "foster",
+      "cultivate"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "suffocate",
-    "meaning": "v. 扼杀，压制（创造力、活力等）",
-    "phrase": "suffocate creativity",
+    "word": "cultivate",
+    "meaning": "v. 养成，培育",
+    "phrase": "cultivate healthy habits",
     "synonyms": [
-      "stifle",
-      "suppress"
+      "develop",
+      "foster"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "unregulated",
-    "meaning": "adj. 未受监管的，无约束的",
-    "phrase": "unregulated off-campus social events",
+    "word": "cynical",
+    "meaning": "adj. 不信任的，愤世嫉俗的",
+    "phrase": "cynical attitude toward sth",
     "synonyms": [
-      "uncontrolled",
-      "unsupervised"
+      "skeptical",
+      "distrustful"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "trigger",
-    "meaning": "v. 引发，触发",
-    "phrase": "trigger frustration",
+    "word": "scrap",
+    "meaning": "v. 废弃，取消",
+    "phrase": "scrap outdated rules",
     "synonyms": [
-      "cause",
-      "spark"
+      "abolish",
+      "eliminate"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "cap",
-    "meaning": "v. 限制，设定上限",
-    "phrase": "cap weekly event frequency",
+    "word": "hollow",
+    "meaning": "adj. 空洞的，无实际意义的",
+    "phrase": "hollow promises",
     "synonyms": [
-      "limit",
-      "restrict"
+      "empty",
+      "meaningless"
     ]
   },
   {
     "date": "2026-12-13",
-    "word": "balance",
-    "meaning": "v. 平衡，兼顾",
-    "phrase": "balance competing demands",
+    "word": "chase",
+    "meaning": "v. 追逐，追求",
+    "phrase": "chase short-term gains",
     "synonyms": [
-      "equalize",
-      "stabilize"
+      "pursue",
+      "hunt"
     ]
   }
 ]

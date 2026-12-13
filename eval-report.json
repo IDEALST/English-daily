@@ -1,23 +1,43 @@
 {
   "ok": true,
   "date": "2026-12-13",
-  "generatedAt": "2026-12-13T06:50:33.778Z",
+  "generatedAt": "2026-12-13T08:09:14.194Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
     "sentence_valid": 3,
     "exercise_accuracy": 5,
-    "word_count": 2,
+    "word_count": 5,
     "difficulty_match": 5
   },
-  "total": 20,
+  "total": 23,
   "max": 25,
-  "suggestions": "精简范文词数至150-170区间，修正长难句第二分句的成分标注错误。",
+  "suggestions": "修正长难句的主系表拆解错误，明确第二分句的状语归属，保障语法讲解准确性。",
   "evidence": {
-    "essayWordCount": 184,
+    "essayWordCount": 154,
     "vocabularyCount": 10,
-    "missingWords": [],
+    "missingWords": [
+      "chase"
+    ],
     "detailQuestionCount": 2,
-    "badAnswerIndexes": []
-  }
+    "badAnswerIndexes": [],
+    "wordCountOutOfRange": false,
+    "sentenceStats": {
+      "sentenceCount": 10,
+      "short15": 8,
+      "long30": 1,
+      "shortRatio": 0.8,
+      "avgWords": 15.4,
+      "bannedOpenings": [],
+      "duplicateOpenings": [],
+      "styleViolation": false
+    }
+  },
+  "low_quality": false,
+  "style_violation": false,
+  "forced": false,
+  "attempts": 1,
+  "retried": false,
+  "draft_total": 23,
+  "final_total": 23
 }
