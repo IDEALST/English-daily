@@ -2271,7 +2271,7 @@ body.fb-lock{overflow:hidden}
           return;
         }
         var total = Number(report.total);
-        var max = Number(report.max) || 25;
+        var max = Number(report.max) || 35;
         if (!isFinite(total)) return;
         if (report.low_quality === true || report.forced === true) {
           chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';

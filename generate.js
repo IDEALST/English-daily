@@ -45,7 +45,7 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
      * 每个词必须给出 7 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）、synonyms（该词在本文语境下的 1–2 个英文近义表达/同义替换，词性一致；确实没有合适近义词时给空数组）。短语与例句的中文必须一一对应，不要意译跑偏。
-   - longSentence：从范文中挑 1 个典型长难句（必须就是全文唯一超过 30 词的那句；如果没有 >30 词句子，选最复杂的复合句），给出主句主干拆解（subject / verb / object / rest）和中文翻译。拆解规则：按主句第一个谓语拆；若动词是系动词（grow / become / seem 等），object 写「表语/主语补足语：...」而不是硬写宾语；rest 放状语/补语等剩余成分。如果句子有第二个并列谓语，再补 secondClause（subject / verb / adverbial）；adverbial 写该分句剩余成分，并用「宾语：/状语：/补语：」标注，不要把第一分句的状语塞进第二分句。
+   - longSentence：从范文中挑 1 个典型长难句（必须就是全文唯一超过 30 词的那句；如果没有 >30 词句子，选最复杂的复合句），给出主句主干拆解（subject / verb / object / rest）和中文翻译。拆解规则：按主句第一个谓语拆；若动词是系动词（grow / become / seem 等），object 写「表语/主语补足语：...」而不是硬写宾语；rest 放状语/补语等剩余成分。如果句子有第二个并列谓语，再补 secondClause（subject / verb / adverbial）；adverbial 写该分句剩余成分，并用「宾语：/状语：/补语：」标注，不要把第一分句的状语塞进第二分句。**如果句子有 3 个及以上并列谓语**：breakdown 拆第一个，secondClause 拆第二个；其余谓语全部写进 secondClause.adverbial，并用「第三谓语：reserve ...；宾语：...」逐项标注，动词用原形，不得用 -ing 形式冒充谓语。
    - grammar：grammar.point 必须是本次 longSentence 中实际出现的一个**具体**语法结构（如“which 指代整个主句”“not until 的倒装结构”“when 从句中的一般现在时被动”），不能是泛泛的“虚拟语气”“被动语态”；用一句大白话解释这个结构在这句话里为什么这样用，不要教科书定义；explanation 必须能对应到 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
