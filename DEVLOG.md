@@ -1,0 +1,88 @@
+# DEVLOG · English Daily
+
+> 版本演进记录：只写"能讲清楚为什么"的节点，不逐条搬运 commit。
+> 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
+> 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
+
+## [v0.5.1] - 2026-12-13
+
+- Bugfix: 移动端（iOS Safari / Android / 微信内置）Web Speech 完全无声；改为移动端单例 `<audio>` + 有道 `dictvoice?audio=...&type=2`，PC 继续用 `speechSynthesis`。
+- UI: 喇叭播放中高亮、防连点；`ended` / `error` / 8s 超时复位；失败 toast「发音加载失败」。
+- Note: 有道是第三方公共接口，无 SLA；上线前需真机验证 iOS / 微信 / Android。
+
+## [v0.5.0] - 2026-12-13
+
+- Feature: 生成 Prompt 增加长短句硬约束：约 60% 简单句/短句、40% 复合句，最多 1 句 >30 词；禁止模板化/重复开头（含昨天首句）；至少 1 处设问/反问。
+- Feature: `generate.js` 生成后直接调用 `eval.js` 评分；总分 <21 或句式硬伤时，把裁判建议作为 Feedback 自动重写 1 次；仍低/失败则强制标记 `forced` / `low_quality`。
+- Evals: `eval.js` 新增 `sentenceStats`、`wordCountOutOfRange` 与确定性 `applyStyleGate`；`eval-report.json` 新增 `attempts` / `retried` / `forced` / `badge_note` / `draft_total` / `final_total`。
+- UI: 质检徽章对低质量内容显示黄/红「今日文章难度偏高，酌情阅读」；反馈 Q4 placeholder 改为「比如：今天的长难句太多啦，读不懂...」。
+- Ops: workflow 改为 `generate.js` 内含质检，`daily.json` / `daily.js` / `eval-report.json` / `vocab-log.json` 一次提交。
+
+## [v0.4.0] - 2026-12-13
+
+- Feature: 站内原生反馈弹窗（4 题：喜欢度 / 难度 / 改进多选 / 文本），Web3Forms 异步提交；24h LocalStorage 防刷；成功 1.5s 自动关闭并重置，失败保留内容。
+- UI: 右下角 💬 浮动按钮 + 底部毛玻璃弹窗；独立 `.feedback-modal` / `.fb-*` 命名空间，不污染现有 `.feedback`。
+- Config: `index.html` 的 `WEB3FORMS_ACCESS_KEY` 填入公开表单 key（可轮换）；未新增依赖/外链。
+- Note: 提交测试全程 mock `window.fetch`，未向 Web3Forms 发真实请求。
+
+## [v0.3.1] - 2026-12-13
+
+- Docs: 新增本 `DEVLOG.md`，并把"提交前必须先更新 DEVLOG"写进 `AGENTS.md` 与 `README.md`。
+- Ops: 自动生成恢复稳定；12-13 内容已带 `synonyms`（10/10），`vocab-log.json` 累计 20 条（12-12 / 12-13），「复习往期词汇」面板开始有真实数据。
+- Note: 12-13 `eval-report` 为 19/25，质检链路正常；低分项按需再调 prompt。
+
+## [v0.3.0] - 2026-12-11
+
+- Feature: 翻译判分从 unigram 词袋改为 **Bigram 重叠率**；`>=0.7` 通过且不写错题本，`<0.7` 才写。
+- Feature: 错题本默认 10 条 + 「展开更多」（上限 60）；新增「复习往期词汇」折叠面板（懒加载 `vocab-log.json`，随机 10 张翻转卡）。
+- Feature: 单词卡背面展示动态 `synonyms`；判分改用当天词汇动态别名表，删除硬编码 `SYNONYMS`。
+- Feature: `generate.js` 为每个词生成 `synonyms`（0–2 个），并维护 `vocab-log.json` 历史日志；`daily.yml` 条件提交该文件。
+- Bugfix: iOS Safari / 微信内置浏览器发音失效（英文 voice 选择、`resume()`、错误提示）。
+- Bugfix: 阅读题语言漂移——`question` / `options` 强制英文，`validatePayload` 增加 CJK 硬校验。
+- Bugfix: DOM 顺序调整为「单词卡 → 精读文章」；修复短句 bigram 误杀（<8 token 阈值 0.5 + token 召回兜底）。
+- Prompt/Evals: `grammar` 强制解析当日 `longSentence` 中的语法现象，不再随机另取；`explanation` 必须对应句中的位置/成分/词形变化。
+- Refactor: 判分别名表从硬编码字典改为从 `daily.vocabulary` 动态构建；多词 synonyms 不拆。
+
+## [v0.2.0] - 2026-12-08
+
+- Feature: 页脚 Abacus 累计访问量徽章（失败隐藏）；恢复单词翻转卡的 `phrase_zh` / `example_zh`。
+- Feature: 5 维质检（`eval.js`）+ 质量分徽章；质检满分契约统一为 25，页面上限兜底 `max || 25`。
+- Feature: `check.js` 静态审核闸门；分段文章（3–4 段）+ 每段对照译文。
+- Bugfix: eval 裁判 SDK 连接失败时 curl 兜底；320/390 溢出、Markdown 残留、单词大写、LocalStorage 写失败提示。
+- Refactor: 连续天数改为「当天 5 个动作全部完成才 +1」。
+- Docs: `docs/PRD.md` v0.2、HANDOFF、`retro/LESSONS.md`、LEARNING / INTERVIEW。
+- CI: Node 20、IPv4 DNS、北京时间幂等；SDK 连接失败自动切 curl。
+
+## [v0.1.0] - 2026-12-02
+
+- Init: GitHub Actions 每日流水线（豆包 → `daily.json` → GitHub Pages），单文件前端零构建。
+- Feature: `daily.json` schema v2（段落、长难句、细节题、翻译、回链）。
+- Feature: `workflow_dispatch` 手动触发；12-04 起改由外部 cron（cron-job.org）约北京 00:50 dispatch，原生 `schedule` 移除。
+- Bugfix: 幂等按北京时间判断；SDK `Connection error` 自动 curl 兜底；Node 版本固定 20。
+- Docs: 复盘机制、`docs/LEARNING.md`、`docs/INTERVIEW.md`。
+- Known: 12-04 当天 `detailQuestions` 曾生成中文，12-11 修复并加硬校验。
+
+## [v0.0.1] - 2026-11-14
+
+- Init: 单文件英语微习惯网页原型（单词卡、长难句、阅读、翻译、错题本、连续打卡）。
+- Feature: LocalStorage 错题本 / 连续天数 / 每日 10 词。
+
+---
+
+## 附：关键提交
+
+| 版本 | 提交 | 说明 |
+|---|---|---|
+| v0.1.0 | `9459c2d` / `1a28cf0` | AI 每日精读流水线；schema v2 + 细节题/回链 |
+| v0.2.0 | `3fe7c61` / `6016b5e` / `949a015` | 段落 + 5 维质检 + 静态闸门；访问量徽章；满分 25 + PRD |
+| v0.3.0 | `b95b091` | Bigram 判分、复习面板、synonyms、vocab-log、grammar 绑定、发音/DOM 修复 |
+| v0.3.1 | 文档变更 | DEVLOG + 提交前自动记录规则 |
+| v0.4.0 | 反馈弹窗 | 站内反馈弹窗 + Web3Forms 提交 |
+| v0.5.0 | 长短句大修 | 长短句硬约束 + 自动质检/重写 + 低质量徽章 |
+| v0.5.1 | 本次变更 | 移动端发音双通道（audio + 有道） |
+
+## 已知边界（不阻塞）
+
+- Bigram 长句阈值 0.7；短句（<8 token）0.5 + token 召回 0.7 兜底。
+- 多词 `synonyms` 短语不参与判分别名映射（只做展示）。
+- `vocab-log.json` 不存在时，复习面板首次展开会有一次 404 network 记录，页面显示「正在积累中」。

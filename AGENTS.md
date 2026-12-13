@@ -24,6 +24,7 @@
 5. **改 `.github/workflows/` 下的任何东西，commit message 必须写"为什么"。**
    写"更新 cron"不算，要写"整点触发会被延迟，改到 :37"。
 6. **不确定就说不确定。** 不要猜着写一条看起来能跑的代码。这个项目已经有六条踩坑记录是这么来的。
+7. **提交前必须更新 `DEVLOG.md`。** 每次完成大的功能迭代或 Bug 修复，在 `git commit` 之前先读取并追加更新 `DEVLOG.md`（Feature / Bugfix / Refactor / Docs），与代码放在同一次 commit 里；不要等事后补。纯数据/typo 可在当天条目补一行，不必新开版本。
 
 ## 提交信息规范
 
@@ -38,3 +39,4 @@
 - [ ] 改了 `daily.json` 结构的话，`validatePayload` 和 `render*` 都跟着改了
 - [ ] 没有新增依赖
 - [ ] 没有把 secrets 写进代码
+- [ ] 大的 feature/fix 已更新 `DEVLOG.md`，并与代码同一次 commit

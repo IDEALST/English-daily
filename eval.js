@@ -3,7 +3,7 @@
 /**
  * 每日内容质检（Evals）
  * 读取 daily.json，调用豆包模型扮演「四级教研主任」按 Rubric 打分，
- * 输出 eval-report.json（满分 20）。
+ * 输出 eval-report.json（满分 25）；由 generate.js 调用，也可手动运行。
  *
  * 本地运行：
  *   DOUBAO_API_KEY=xxx node eval.js
@@ -21,6 +21,7 @@ const OUT_FILE = path.join(__dirname, 'eval-report.json');
 const TMP_FILE = path.join(__dirname, '.eval-report.tmp.json');
 
 const MAX_SCORE = 25;
+const LOW_SCORE_THRESHOLD = 21;
 
 const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负责给「每日精读」内容做质检。
 请严格按下面的 Rubric 给内容打分，每项 1-5 分（1=差，3=合格，5=优秀）：
@@ -30,6 +31,7 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
 3. exercise_accuracy：细节题的答案是否唯一，解析是否正确，干扰项是否合理（有没有“原文没提”的脑补项）。
 4. word_count：全文词数是否在 150-170 之间（参考给出的客观词数，容忍连字符/缩写的差异）。
 5. difficulty_match：整体难度是否符合“大学英语四级偏上”。如果大量出现六级/考研超纲词、长难句过于晦涩，或反过来通篇初中词汇，都要打低分。
+   同时必须看客观句长统计：如果超过 30 词的句子多于 1 句、短句（≤15 词）比例低于 55%、出现模板化开头（With the development of / While some people / Nowadays / In recent years / In modern society）或段首重复，difficulty_match 必须 ≤2；如果通篇长难句、几乎没有短句，给 1 分。
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释：
 {
@@ -69,6 +71,59 @@ function countWords(text) {
   return String(text || '').trim().split(/\s+/).filter(Boolean).length;
 }
 
+function essaySentences(data) {
+  const text = essayText(data).replace(/\s+/g, ' ').trim();
+  if (!text) return [];
+  return text.split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+}
+
+/**
+ * 句长/句式硬指标：给裁判提供事实，也供 generate 的自纠错做确定性判断。
+ * 约束：约 60% 短句；最多 1 句 >30 词；段首不重复；禁止模板化开头。
+ */
+function sentenceStats(data) {
+  const sentences = essaySentences(data);
+  const lengths = sentences.map(countWords);
+  const total = sentences.length;
+  const short15 = lengths.filter(function (n) { return n <= 15; }).length;
+  const long30 = lengths.filter(function (n) { return n > 30; }).length;
+  const shortRatio = total ? short15 / total : 0;
+  const avgWords = total ? lengths.reduce(function (a, b) { return a + b; }, 0) / total : 0;
+
+  const paragraphs = data && data.article && Array.isArray(data.article.paragraphs)
+    ? data.article.paragraphs
+    : [];
+  const counts = {};
+  const banned = [];
+  paragraphs.forEach(function (p) {
+    const text = String((p && p.en) || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    const words = text.split(' ');
+    const two = words.slice(0, 2).join(' ').toLowerCase();
+    if (two) counts[two] = (counts[two] || 0) + 1;
+    const four = words.slice(0, 4).join(' ').toLowerCase().replace(/^[^a-z]+/, '');
+    if (/^(with the development|while some people|nowadays|in recent years|in modern society)/.test(four)) {
+      banned.push(four);
+    }
+  });
+  const duplicateOpenings = Object.keys(counts).filter(function (key) { return counts[key] > 1; });
+  const styleViolation = long30 > 1
+    || (total >= 4 && shortRatio < 0.55)
+    || duplicateOpenings.length > 0
+    || banned.length > 0;
+
+  return {
+    sentenceCount: total,
+    short15: short15,
+    long30: long30,
+    shortRatio: Math.round(shortRatio * 100) / 100,
+    avgWords: Math.round(avgWords * 10) / 10,
+    bannedOpenings: banned,
+    duplicateOpenings: duplicateOpenings,
+    styleViolation: styleViolation
+  };
+}
+
 /** 词形命中：允许 -s/-es/-ed/-ing/-ly 等简单变形，按词干前缀匹配。 */
 function wordAppears(word, text) {
   const w = String(word || '').toLowerCase().trim();
@@ -97,12 +152,15 @@ function objectiveChecks(data) {
     if (options.length < 4 || 'ABCD'.indexOf(answer) === -1) badAnswers.push(idx + 1);
   });
 
+  const essayWords = countWords(essay);
   return {
-    essayWordCount: countWords(essay),
+    essayWordCount: essayWords,
     vocabularyCount: words.length,
     missingWords: missing,
     detailQuestionCount: details.length,
-    badAnswerIndexes: badAnswers
+    badAnswerIndexes: badAnswers,
+    wordCountOutOfRange: essayWords < 150 || essayWords > 170,
+    sentenceStats: sentenceStats(data)
   };
 }
 
@@ -149,8 +207,21 @@ function normalizeScores(scores) {
   return out;
 }
 
+/** 确定性兜底：句式硬伤/词数越界时，主动压低对应维度，避免裁判手软放行。 */
+function applyStyleGate(scores, checks) {
+  const out = Object.assign({}, scores);
+  if (checks && checks.sentenceStats && checks.sentenceStats.styleViolation) {
+    out.difficulty_match = Math.min(out.difficulty_match, 2);
+  }
+  if (checks && checks.wordCountOutOfRange) {
+    out.word_count = Math.min(out.word_count, 2);
+  }
+  return out;
+}
+
 function buildReport(data, scores, suggestions, model, checks) {
   const total = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
+  const styleViolation = !!(checks && checks.sentenceStats && checks.sentenceStats.styleViolation);
   return {
     ok: true,
     date: data.date || todayInChina(),
@@ -160,7 +231,9 @@ function buildReport(data, scores, suggestions, model, checks) {
     total: total,
     max: MAX_SCORE,
     suggestions: String(suggestions || '').trim().slice(0, 120),
-    evidence: checks
+    evidence: checks,
+    low_quality: total < LOW_SCORE_THRESHOLD || styleViolation,
+    style_violation: styleViolation
   };
 }
 
@@ -245,6 +318,32 @@ async function judge(apiKey, model, data, checks) {
   };
 }
 
+/** 完整评测：客观检测 → 裁判打分 → 确定性风格/词数压低 → 报告。 */
+async function evaluate(data, apiKey, model) {
+  const checks = objectiveChecks(data);
+  const result = await judge(apiKey, model, data, checks);
+  const scores = applyStyleGate(result.scores, checks);
+  return buildReport(data, scores, result.suggestions, model, checks);
+}
+
+function buildFailureReport(data, model, err) {
+  let checks = null;
+  try { checks = data ? objectiveChecks(data) : null; } catch (e) { checks = null; }
+  return {
+    ok: false,
+    date: (data && data.date) || todayInChina(),
+    generatedAt: new Date().toISOString(),
+    model: model,
+    error: String(err && err.message ? err.message : err).slice(0, 300),
+    scores: null,
+    total: null,
+    max: MAX_SCORE,
+    suggestions: '',
+    evidence: checks,
+    low_quality: false
+  };
+}
+
 async function main() {
   const apiKey = process.env.DOUBAO_API_KEY;
   const model = process.env.DOUBAO_MODEL || DEFAULT_MODEL;
@@ -252,16 +351,14 @@ async function main() {
 
   try {
     const data = readDaily();
-    const checks = objectiveChecks(data);
 
     if (!apiKey) throw new Error('缺少环境变量 DOUBAO_API_KEY');
 
-    const result = await judge(apiKey, model, data, checks);
-    const report = buildReport(data, result.scores, result.suggestions, model, checks);
+    const report = await evaluate(data, apiKey, model);
     writeReport(report);
 
     console.log('[eval] 评分：' + JSON.stringify(report.scores));
-    console.log('[eval] 总分：' + report.total + '/' + MAX_SCORE);
+    console.log('[eval] 总分：' + report.total + '/' + MAX_SCORE + (report.low_quality ? '（偏低）' : ''));
     console.log('[eval] 建议：' + report.suggestions);
     console.log('[eval] 已写入：' + OUT_FILE + '（耗时 ' + Math.round((Date.now() - startedAt) / 1000) + 's）');
     process.exit(0);
@@ -270,19 +367,9 @@ async function main() {
     const message = err && err.message ? err.message : String(err);
     console.error('[eval] 评测失败：' + message);
     try {
-      let date = todayInChina();
-      try { date = readDaily().date || date; } catch (e) { /* ignore */ }
-      writeReport({
-        ok: false,
-        date: date,
-        generatedAt: new Date().toISOString(),
-        model: model,
-        error: message.slice(0, 300),
-        scores: null,
-        total: null,
-        max: MAX_SCORE,
-        suggestions: ''
-      });
+      let data = null;
+      try { data = readDaily(); } catch (e) { data = null; }
+      writeReport(buildFailureReport(data, model, err));
       console.log('[eval] 已写入失败报告：' + OUT_FILE);
     } catch (writeErr) {
       console.error('[eval] 写报告也失败：' + (writeErr && writeErr.message));
@@ -300,6 +387,14 @@ module.exports = {
   extractJsonObject: extractJsonObject,
   normalizeScores: normalizeScores,
   objectiveChecks: objectiveChecks,
+  sentenceStats: sentenceStats,
+  applyStyleGate: applyStyleGate,
+  buildReport: buildReport,
+  buildFailureReport: buildFailureReport,
+  evaluate: evaluate,
+  writeReport: writeReport,
   wordAppears: wordAppears,
-  countWords: countWords
+  countWords: countWords,
+  LOW_SCORE_THRESHOLD: LOW_SCORE_THRESHOLD,
+  MAX_SCORE: MAX_SCORE
 };

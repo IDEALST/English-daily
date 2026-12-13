@@ -695,8 +695,121 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
 
+/* ---------------- 站内反馈：独立 fb-* 命名空间，绝不复用翻译反馈 .feedback ---------------- */
+body.fb-lock{overflow:hidden}
+.fb-fab{
+  position:fixed;z-index:120;
+  right:calc(16px + env(safe-area-inset-right,0px));
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  padding:0;
+  font-size:21px;line-height:1;
+  color:#7A5337;
+  background:linear-gradient(160deg,#FFFAF1,#F7DCC4);
+  border:1px solid #EFCDB0;
+  border-radius:50%;
+  box-shadow:0 8px 22px rgba(126,93,66,.22),0 2px 5px rgba(126,93,66,.10);
+  cursor:pointer;
+  transition:transform .28s var(--spring),opacity .2s ease;
+}
+.fb-fab:hover{transform:translateY(-2px)}
+.fb-fab:active{transform:scale(.93)}
+.fb-fab.fb-away{opacity:0;pointer-events:none;transform:translateY(16px)}
+.feedback-modal{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.fb-backdrop{
+  position:absolute;inset:0;
+  background:rgba(54,43,35,.42);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  animation:fade .22s ease;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .fb-backdrop{background:rgba(54,43,35,.68)}
+}
+.fb-panel{
+  position:relative;
+  width:100%;max-width:480px;
+  max-height:min(86vh,760px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));
+  background:#FFFDF8;
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -14px 44px rgba(90,63,43,.20),0 2px 8px rgba(90,63,43,.08);
+  animation:fbUp .32s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes fbUp{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:540px){
+  /* 简报要求「从底部弹出」：桌面端也保持 bottom sheet，不改成居中弹窗 */
+  .feedback-modal{padding:0 20px}
+  .fb-panel{border-radius:28px 28px 0 0;max-height:min(88vh,720px)}
+}
+.fb-head{display:flex;align-items:flex-start;gap:12px}
+.fb-title{flex:1;margin:0;font-size:18px;line-height:1.4;font-weight:700;color:#4A3C32}
+.fb-sub{margin:5px 0 0;font-size:12px;line-height:1.5;color:var(--sub)}
+.fb-close{
+  flex:0 0 auto;width:34px;height:34px;
+  display:grid;place-items:center;padding:0;
+  font-size:18px;line-height:1;color:var(--sub);
+  background:#FBF4EA;border:1px solid var(--line);border-radius:50%;
+  cursor:pointer;
+}
+.fb-form{margin-top:16px}
+.fb-field{min-width:0;margin:0 0 16px;padding:0;border:0}
+.fb-legend{
+  display:block;width:100%;padding:0;margin:0 0 8px;
+  font-size:13.5px;line-height:1.5;font-weight:700;color:#4A3C32;
+}
+.fb-legend small{margin-left:4px;font-size:11.5px;font-weight:500;color:var(--faint)}
+.fb-options{display:flex;flex-wrap:wrap;gap:8px}
+.fb-option{position:relative;display:inline-flex;cursor:pointer}
+.fb-option input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.fb-opt-text{
+  display:inline-flex;align-items:center;gap:5px;
+  min-height:40px;padding:8px 12px;
+  font-size:13px;color:#6E5D4F;
+  background:#FFF9F0;border:1px solid var(--line);border-radius:12px;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.fb-option input:checked + .fb-opt-text{
+  color:#7A4F33;background:var(--accent-soft);border-color:#E6BFA0;
+  box-shadow:0 2px 8px rgba(192,138,99,.12);
+}
+.fb-option input:focus-visible + .fb-opt-text{outline:2px solid var(--accent);outline-offset:2px}
+.fb-textarea{
+  display:block;width:100%;min-height:86px;
+  padding:11px 12px;resize:vertical;
+  font-size:13.5px;line-height:1.6;color:var(--ink);
+  background:#FFFDF8;border:1px solid var(--line);border-radius:14px;
+}
+.fb-textarea::placeholder{color:#C8B7A6}
+.fb-textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,138,99,.10)}
+.fb-error{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:#C26860}
+.fb-status{
+  margin:0 0 10px;padding:10px 12px;
+  font-size:13px;line-height:1.6;color:#55704F;
+  background:var(--sage-soft);border-radius:12px;
+}
+.fb-status.fb-err{color:#A5584C;background:#FCEBE6}
+.fb-submit{
+  width:100%;min-height:46px;
+  font-size:14px;font-weight:700;color:#6B4B33;
+  background:linear-gradient(160deg,#F9E4D1,#F3D2B6);
+  border:1px solid #EACBAE;border-radius:14px;
+  box-shadow:0 6px 14px rgba(192,138,99,.14);
+  cursor:pointer;
+  transition:transform .2s var(--spring),opacity .2s ease;
+}
+.fb-submit:active{transform:scale(.99)}
+.fb-submit:disabled{opacity:.6;cursor:default;transform:none}
+
 @media (max-width:359px){
   .shell{padding:0 12px 30px}
+  .fb-panel{padding-left:14px;padding-right:14px;border-radius:24px 24px 0 0}
+  .fb-opt-text{min-height:38px;padding:7px 9px;font-size:12.5px}
   .card{padding:15px 13px 16px}
   .v-face{padding:13px 48px 13px 13px}
   .v-meaning{font-size:18px}
@@ -832,12 +945,67 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="tts-audio" preload="auto" aria-hidden="true"></audio>
+
+<!-- 站内反馈：独立命名空间，与上方四个学习模块完全解耦 -->
+<button class="fb-fab" id="fb-fab" type="button" aria-label="打开反馈问卷" aria-haspopup="dialog" aria-controls="feedback-modal">💬</button>
+
+<div class="feedback-modal" id="feedback-modal" hidden>
+  <div class="fb-backdrop" id="fb-backdrop"></div>
+  <div class="fb-panel" role="dialog" aria-modal="true" aria-labelledby="fb-title" aria-describedby="fb-sub">
+    <div class="fb-head">
+      <div>
+        <h2 class="fb-title" id="fb-title">给我一点小反馈</h2>
+        <p class="fb-sub" id="fb-sub">两分钟就好，你的建议会让明天的它更好用。</p>
+      </div>
+      <button class="fb-close" id="fb-close" type="button" aria-label="关闭反馈弹窗">×</button>
+    </div>
+    <form class="fb-form" id="fb-form" novalidate>
+      <fieldset class="fb-field">
+        <legend class="fb-legend" id="fb-q1">1. 你觉得这款小工具对你的胃口吗？<small>必填</small></legend>
+        <div class="fb-options">
+          <label class="fb-option"><input type="radio" name="q1_like" value="挺喜欢的"><span class="fb-opt-text">😍 挺喜欢的</span></label>
+          <label class="fb-option"><input type="radio" name="q1_like" value="感觉一般"><span class="fb-opt-text">😐 感觉一般</span></label>
+          <label class="fb-option"><input type="radio" name="q1_like" value="提不起兴趣"><span class="fb-opt-text">😫 提不起兴趣</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fb-field">
+        <legend class="fb-legend" id="fb-q2">2. 今天的文章和练习，你觉得难度怎么样？<small>必填</small></legend>
+        <div class="fb-options">
+          <label class="fb-option"><input type="radio" name="q2_difficulty" value="太简单了"><span class="fb-opt-text">🌱 太简单了</span></label>
+          <label class="fb-option"><input type="radio" name="q2_difficulty" value="刚刚好"><span class="fb-opt-text">🌿 刚刚好</span></label>
+          <label class="fb-option"><input type="radio" name="q2_difficulty" value="有点难"><span class="fb-opt-text">🌳 有点难</span></label>
+          <label class="fb-option"><input type="radio" name="q2_difficulty" value="太难了"><span class="fb-opt-text">🌲 太难了</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="fb-field">
+        <legend class="fb-legend" id="fb-q3">3. 你最希望我们改进什么？（或者遇到了什么 Bug）<small>必填 · 至少 1 项</small></legend>
+        <div class="fb-options">
+          <label class="fb-option"><input type="checkbox" name="q3_improve" value="遇到了报错"><span class="fb-opt-text">🐛 遇到了报错</span></label>
+          <label class="fb-option"><input type="checkbox" name="q3_improve" value="内容不够有趣"><span class="fb-opt-text">📖 内容不够有趣</span></label>
+          <label class="fb-option"><input type="checkbox" name="q3_improve" value="希望增加新功能"><span class="fb-opt-text">💡 希望增加新功能</span></label>
+          <label class="fb-option"><input type="checkbox" name="q3_improve" value="界面不够好看"><span class="fb-opt-text">🎨 界面不够好看</span></label>
+        </div>
+      </fieldset>
+      <div class="fb-field">
+        <label class="fb-legend" for="fb-q4">4. 还有什么想说的？<small>选填</small></label>
+        <textarea class="fb-textarea" id="fb-q4" name="q4_text" rows="3" placeholder="比如：今天的长难句太多啦，读不懂..."></textarea>
+      </div>
+      <p class="fb-error" id="fb-error" role="alert" hidden></p>
+      <p class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></p>
+      <button class="fb-submit" id="fb-submit" type="submit">提交反馈</button>
+    </form>
+  </div>
+</div>
 
 <!-- file:// 兜底数据：由 generate.js 一起产出（window.__DAILY__ = {...}），双击打开也能看 -->
 <script src="./daily.js"></script>
 <script>
 (function () {
   'use strict';
+
+  /* Web3Forms 公钥占位符：由主调度器替换为真实值，前端不要自行填 key。 */
+  var WEB3FORMS_ACCESS_KEY = '656250a0-398a-47d8-bfc6-20c167fc38f7';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -1121,6 +1289,82 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
   var synthSupported = ('speechSynthesis' in window) &&
     (typeof window.SpeechSynthesisUtterance === 'function');
 
+  // 移动端 Web Speech 在 iOS / 微信 WKWebView 里经常“接口存在但完全无声”，
+  // 因此移动端直接走隐藏单例 <audio> + 有道词典发音；PC 保留 speechSynthesis。
+  var UA = String(navigator.userAgent || '');
+  var IS_MOBILE = /Mobile|Android|iPhone|iPad|iPod|MicroMessenger/i.test(UA) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var TTS_AUDIO = $('#tts-audio');
+  var ttsBusy = false;
+  var ttsBtn = null;
+  var ttsTimer = null;
+
+  function ttsReset() {
+    if (ttsTimer) { window.clearTimeout(ttsTimer); ttsTimer = null; }
+    if (ttsBtn) { ttsBtn.classList.remove('on'); ttsBtn = null; }
+    ttsBusy = false;
+  }
+
+  function ttsFail() {
+    if (!ttsBusy) return;
+    ttsReset();
+    if (TTS_AUDIO) { try { TTS_AUDIO.pause(); } catch (err) { /* 忽略 */ } }
+    toast('发音加载失败');
+  }
+
+  function playWordAudio(word, btn) {
+    if (!TTS_AUDIO || typeof TTS_AUDIO.play !== 'function') {
+      toast('当前浏览器不支持音频播放');
+      return;
+    }
+    if (ttsBusy) return; // 防连点 / 防音频重叠
+
+    var wordText = String(word || '').trim();
+    if (!wordText) return;
+
+    ttsBusy = true;
+    ttsBtn = btn || null;
+    if (btn) btn.classList.add('on');
+
+    var url = 'https://dict.youdao.com/dictvoice?audio=' +
+      encodeURIComponent(wordText) + '&type=2';
+
+    try {
+      TTS_AUDIO.pause();
+      TTS_AUDIO.currentTime = 0;
+    } catch (err) { /* 忽略 */ }
+
+    TTS_AUDIO.onended = function () { ttsReset(); };
+    TTS_AUDIO.onerror = function () { ttsFail(); };
+    try {
+      TTS_AUDIO.src = url;
+      TTS_AUDIO.load();
+    } catch (err) {
+      ttsFail();
+      return;
+    }
+
+    // 播放卡住 / ended 不触发时也要复位按钮，避免一直高亮。
+    ttsTimer = window.setTimeout(function () {
+      if (!ttsBusy) return;
+      ttsReset();
+      try { TTS_AUDIO.pause(); } catch (err) { /* 忽略 */ }
+      toast('发音加载失败');
+    }, 8000);
+
+    // 必须在 click 同步栈里调用 play()，iOS / 微信才认用户手势。
+    var pending;
+    try {
+      pending = TTS_AUDIO.play();
+    } catch (err) {
+      ttsFail();
+      return;
+    }
+    if (pending && typeof pending.catch === 'function') {
+      pending.catch(function () { ttsFail(); });
+    }
+  }
+
   function pickVoice() {
     if (!synthSupported) return null;
     if (cachedVoice) return cachedVoice;
@@ -1147,6 +1391,11 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 
   function speak(text, btn) {
     if (!text) return;
+    if (IS_MOBILE) {
+      // 移动端不再赌 Web Speech 引擎，直接走音频通道。
+      playWordAudio(text, btn);
+      return;
+    }
     if (!synthSupported) {
       toast('这个浏览器暂时读不出声，换个浏览器试试');
       return;
@@ -1996,6 +2245,13 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         if (!report || report.date !== dataDate) return;
         chip.className = 'qchip';
         if (report.ok === false) {
+          if (report.forced === true) {
+            chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
+            chip.className = 'qchip low';
+            chip.title = report.error || '';
+            chip.hidden = false;
+            return;
+          }
           chip.textContent = '质检暂不可用';
           chip.title = report.error || '';
           chip.hidden = false;
@@ -2004,6 +2260,13 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
         var total = Number(report.total);
         var max = Number(report.max) || 25;
         if (!isFinite(total)) return;
+        if (report.low_quality === true || report.forced === true) {
+          chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
+          chip.className = 'qchip ' + (total >= max * 0.7 ? 'mid' : 'low');
+          chip.title = '教研质检 ' + total + '/' + max + (report.suggestions ? ' · ' + report.suggestions : '');
+          chip.hidden = false;
+          return;
+        }
         chip.textContent = '教研质检 ' + total + '/' + max;
         chip.className = 'qchip ' + (total >= max * 0.9 ? 'good' : total >= max * 0.7 ? 'mid' : 'low');
         chip.title = report.suggestions || '';
@@ -2116,6 +2379,216 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
       });
   }
 
+  /* ---------------- 站内反馈：Web3Forms 提交（独立模块，不碰打卡/错题/判分/语音） ---------------- */
+
+  var FB_KEY = 'dsh-en-feedback-last';
+  var FB_API = 'https://api.web3forms.com/submit';
+  var FB_COOLDOWN = 24 * 3600 * 1000;
+
+  function initFeedback() {
+    var fab = $('#fb-fab');
+    var modal = $('#feedback-modal');
+    var backdrop = $('#fb-backdrop');
+    var closeBtn = $('#fb-close');
+    var form = $('#fb-form');
+    var submitBtn = $('#fb-submit');
+    var errorEl = $('#fb-error');
+    var statusEl = $('#fb-status');
+    var panel = $('.fb-panel', modal || document);
+    if (!fab || !modal || !backdrop || !closeBtn || !form || !submitBtn || !errorEl || !statusEl) return;
+
+    var busy = false;
+    var closeTimer = null;
+    var lastFocus = null;
+    var awayFrame = null;
+
+    function setStatus(msg, isErr) {
+      statusEl.textContent = msg || '';
+      statusEl.classList.toggle('fb-err', !!isErr);
+      statusEl.hidden = !msg;
+    }
+
+    function setError(msg) {
+      errorEl.textContent = msg || '';
+      errorEl.hidden = !msg;
+    }
+
+    function clearHints() { setError(''); setStatus(''); }
+
+    function open() {
+      if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      fab.classList.remove('fb-away');
+      document.body.classList.add('fb-lock');
+      clearHints();
+      var first = form.querySelector('input[name="q1_like"]');
+      if (first) first.focus();
+    }
+
+    function close() {
+      if (modal.hidden) return;
+      if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+      modal.hidden = true;
+      document.body.classList.remove('fb-lock');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      lastFocus = null;
+    }
+
+    function alreadySent() {
+      var last = store.read(FB_KEY, 0, function (v) {
+        return typeof v === 'number' && isFinite(v) && v > 0;
+      });
+      return typeof last === 'number' && Date.now() - last < FB_COOLDOWN;
+    }
+
+    function collect() {
+      var q1 = form.querySelector('input[name="q1_like"]:checked');
+      var q2 = form.querySelector('input[name="q2_difficulty"]:checked');
+      var q3 = $$('input[name="q3_improve"]:checked', form).map(function (el) { return el.value; });
+      var q4El = form.elements.namedItem('q4_text');
+      return {
+        q1: q1 ? q1.value : '',
+        q2: q2 ? q2.value : '',
+        q3: q3,
+        q4: q4El ? String(q4El.value || '').trim() : ''
+      };
+    }
+
+    function finish() {
+      busy = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交反馈';
+    }
+
+    function fail() { setStatus('网络开小差了，请稍后再试', true); }
+
+    function submit(e) {
+      e.preventDefault();
+      if (busy) return;
+      clearHints();
+
+      // 防刷放在发请求之前：命中就直接提示，绝不产生网络请求。
+      if (alreadySent()) { setStatus('感谢支持，今天已经提交过啦～'); return; }
+
+      var data = collect();
+      if (!data.q1 || !data.q2 || !data.q3.length) {
+        setError('请先完成必填项哦');
+        return;
+      }
+
+      busy = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '提交中…';
+
+      var payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'English Daily 收到新反馈',
+        q1_like: data.q1,
+        q2_difficulty: data.q2,
+        q3_improve: data.q3,
+        q4_text: data.q4
+      };
+
+      var sent = false;
+      if (typeof window.fetch === 'function') {
+        try {
+          var pending = window.fetch(FB_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          sent = true;
+          Promise.resolve(pending)
+            .then(function (res) {
+              if (!res) throw new Error('empty response');
+              if ((typeof res.ok === 'boolean' && !res.ok) ||
+                  (typeof res.status === 'number' && (res.status < 200 || res.status >= 300))) {
+                throw new Error('HTTP ' + (res.status || 'error'));
+              }
+              return res.json ? res.json() : res;
+            })
+            .then(function (result) {
+              if (!result || result.success === false) throw new Error('rejected');
+              // 只有成功才写防刷时间戳；失败不写，用户内容也全部保留。
+              store.write(FB_KEY, Date.now());
+              setStatus('收到啦！感谢你的宝贵建议 💖');
+              closeTimer = window.setTimeout(function () {
+                form.reset();
+                setError('');
+                setStatus('');
+                closeTimer = null;
+                close();
+              }, 1500);
+            })
+            .catch(function () { fail(); })
+            .then(finish, finish);
+        } catch (err) {
+          sent = false;
+        }
+      }
+      if (!sent) { fail(); finish(); }
+    }
+
+    fab.addEventListener('click', open);
+    backdrop.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    form.addEventListener('submit', submit);
+    form.addEventListener('input', function () { setError(''); });
+    form.addEventListener('change', function () { setError(''); });
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab' || !panel) return;
+      var items = $$('button, input, textarea, select, a[href]', panel).filter(function (el) {
+        return !el.disabled && !el.hidden && el.offsetParent !== null;
+      });
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // 毛玻璃遮罩吃掉背景触摸；面板内部仍可正常滚动。
+    document.addEventListener('touchmove', function (e) {
+      if (!modal.hidden && panel && !panel.contains(e.target)) e.preventDefault();
+    }, { passive: false });
+
+    // 悬浮按钮自动避开按钮/链接/输入框：优先贴右下角，压到控件就挪到最近的空位。
+    var FB_SLOTS = [16, 192, 60, 236, 104, 148, 280];
+    function guardFab() {
+      if (awayFrame) return;
+      awayFrame = window.requestAnimationFrame(function () {
+        awayFrame = null;
+        if (!modal.hidden) { fab.classList.remove('fb-away'); return; }
+        var oldPointer = fab.style.pointerEvents;
+        var oldBottom = fab.style.bottom;
+        fab.style.pointerEvents = 'none';
+        var chosen = null;
+        for (var i = 0; i < FB_SLOTS.length; i++) {
+          fab.style.bottom = 'calc(' + FB_SLOTS[i] + 'px + env(safe-area-inset-bottom,0px))';
+          var rect = fab.getBoundingClientRect();
+          var under = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          var hit = under && under.closest ? under.closest('button, a, input, textarea, select, label') : null;
+          if (!hit) { chosen = FB_SLOTS[i]; break; }
+        }
+        fab.style.pointerEvents = oldPointer;
+        if (chosen === null) {
+          fab.style.bottom = oldBottom;
+          fab.classList.add('fb-away');
+        } else {
+          fab.style.bottom = 'calc(' + chosen + 'px + env(safe-area-inset-bottom,0px))';
+          fab.classList.remove('fb-away');
+        }
+      });
+    }
+    window.addEventListener('scroll', guardFab, { passive: true });
+    window.addEventListener('resize', guardFab);
+    guardFab();
+  }
+
   /* ---------------- 启动 ---------------- */
 
   document.addEventListener('visibilitychange', function () {
@@ -2129,12 +2602,16 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (err) { /* 忽略 */ }
     }
+    if (TTS_AUDIO) {
+      try { TTS_AUDIO.pause(); } catch (err) { /* 忽略 */ }
+    }
   });
 
   renderWrongBook();
   syncSteps();
   load();
   loadVisitCount();
+  initFeedback();
 })();
 </script>
 </body>

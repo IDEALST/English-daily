@@ -6,13 +6,14 @@
  *   DOUBAO_API_KEY=xxx node generate.js
  *
  * 依赖：openai（兼容 Ark / 火山方舟的 OpenAI 协议）
- * 输出：daily.json（根目录）
+ * 输出：daily.json / daily.js / eval-report.json / vocab-log.json
  */
 
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const OpenAI = require('openai');
+const evalMod = require('./eval.js');
 
 const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
 const DEFAULT_MODEL = 'doubao-seed-2-1-pro-260628';
@@ -27,6 +28,8 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
 1. 主题：贴近大学生真实生活与思辨场景（宿舍、内卷、短视频、考研、AI、消费、社交等）。请根据今天的日期随机生成一个，严格去重。
 2. 范文：
    - 全文 150–170 词，四级偏上难度，不要少于 150 词。
+   - 句长分布（硬约束）：约 60% 为简单句/短句（每句 ≤15 词），约 40% 为复合句；**严禁通篇长难句**。全文**最多只能有 1 句超过 30 个单词**；超过即不合格，必须改写。
+   - 句式多样性（硬约束）：每段开头不得重复；**严禁**使用 "With the development of..."、"While some people..."、"Nowadays..."、"In recent years..."、"In modern society..." 等模板化开头。逻辑递进优先用平实短句、设问句/反问句（全文至少 1 处），不要靠堆从句。
    - 拆成 3–4 个自然段，每段 2–4 句；每段都要有对应的中文翻译，段落一一对应。
    - 结构要有真正的辩证交锋：对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场，禁止和稀泥。
    - 中间要正面回应一次反方观点（“对方会说……，但……”），不能只一句带过。
@@ -35,11 +38,11 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
      * 每个词必须给出 7 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）、synonyms（该词在本文语境下的 1–2 个英文近义表达/同义替换，词性一致；确实没有合适近义词时给空数组）。短语与例句的中文必须一一对应，不要意译跑偏。
-   - longSentence：从范文中挑 1 个典型长难句，给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
+   - longSentence：从范文中挑 1 个典型长难句（可以就是全文唯一超过 30 词的那句，但不要为了长而长），给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
    - grammar：必须解析本次 longSentence 中的 1 个语法现象（只从这一句里取，不要从范文其他句子另取，也不要随机生成一个与长难句无关的语法点）；用一句大白话讲清楚（避免老师腔）；explanation 必须点明该现象在 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
-4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。
+4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句；短句占多数；每段开头不重复。不合格先改写，再输出。
 
 必须严格遵循以下 JSON 结构（前端按此渲染，缺一不可）：
 {
@@ -100,6 +103,22 @@ function readPreviousTopic() {
     const en = prev && prev.article && prev.article.topic && prev.article.topic.en;
     const legacy = prev && prev.topic && prev.topic.en;
     return typeof en === 'string' ? en : (typeof legacy === 'string' ? legacy : '');
+  } catch (err) {
+    return '';
+  }
+}
+
+/** 昨天文章的首句：用于强制今天的段首不要复用相同句式。 */
+function readPreviousOpening() {
+  try {
+    if (!fs.existsSync(OUT_FILE)) return '';
+    const prev = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+    const paragraphs = prev && prev.article && prev.article.paragraphs;
+    const text = Array.isArray(paragraphs) && paragraphs[0] && paragraphs[0].en
+      ? paragraphs[0].en
+      : (prev && prev.article && prev.article.essay && prev.article.essay.en);
+    if (!text) return '';
+    return String(text).split(/(?<=[.!?])\s+/)[0].trim();
   } catch (err) {
     return '';
   }
@@ -364,39 +383,28 @@ async function requestWithFallback(client, apiKey, model, messages) {
   throw lastErr || new Error('请求模型失败');
 }
 
-async function generate() {
-  const apiKey = process.env.DOUBAO_API_KEY;
-  if (!apiKey) {
-    throw new Error('缺少环境变量 DOUBAO_API_KEY');
-  }
-  const model = process.env.DOUBAO_MODEL || DEFAULT_MODEL;
-
-  const client = new OpenAI({
-    apiKey: apiKey,
-    baseURL: BASE_URL,
-    timeout: 180000,
-    maxRetries: 2
-  });
-
-  const date = todayInChina();
-  const previousTopic = readPreviousTopic();
-  const userPrompt = [
+function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) {
+  const lines = [
     '今天是 ' + date + '。',
     '请生成今天的精读训练，严格按系统消息里的 JSON 结构返回。',
-    previousTopic ? '昨天的主题是「' + previousTopic + '」，今天必须换一个完全不同的主题。' : '这是第一天，请直接选一个主题。',
-    '再次强调：只输出 JSON 本身，不要任何说明文字，不要 Markdown 代码块。'
-  ].join('\n');
-
-  const completion = await requestWithFallback(client, apiKey, model, [
-    { role: 'system', content: SYSTEM_PROMPT },
-    { role: 'user', content: userPrompt }
-  ]);
-
-  const raw = completion;
-
-  if (!raw) {
-    throw new Error('模型没有返回内容');
+    previousTopic ? '昨天的主题是「' + previousTopic + '」，今天必须换一个完全不同的主题。' : '这是第一天，请直接选一个主题。'
+  ];
+  if (previousOpening) {
+    lines.push('昨天的开头是「' + previousOpening.slice(0, 120) + '」，今天的每段开头必须与它不同，禁止复用相同句式/短语。');
   }
+  lines.push('硬性风格要求：约 60% 为简单句/短句（每句 ≤15 词），约 40% 为复合句；全文最多 1 句超过 30 词；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
+  if (feedback) {
+    lines.push('本次是重写：请保持主题「' + (topic || '今日主题') + '」不变，但必须完整重写，不要只改几处。');
+    lines.push('上一版被教研质检判为低分，必须修复以下问题：' + String(feedback).slice(0, 500));
+    lines.push('重写后必须满足 150–170 词、短句为主、最多 1 句超过 30 词。');
+  }
+  lines.push('再次强调：只输出 JSON 本身，不要任何说明文字，不要 Markdown 代码块。');
+  return lines.join('\n');
+}
+
+async function requestData(client, apiKey, model, messages) {
+  const raw = await requestWithFallback(client, apiKey, model, messages);
+  if (!raw) throw new Error('模型没有返回内容');
 
   let data;
   try {
@@ -416,10 +424,100 @@ async function generate() {
   }
 
   validatePayload(data);
-
-  // 给前端一个「这份内容是哪天生成的」，用于提示过期。
   data.date = todayInChina();
   data.generatedAt = new Date().toISOString();
+  return data;
+}
+
+async function generate() {
+  const apiKey = process.env.DOUBAO_API_KEY;
+  if (!apiKey) throw new Error('缺少环境变量 DOUBAO_API_KEY');
+  const model = process.env.DOUBAO_MODEL || DEFAULT_MODEL;
+  const client = new OpenAI({
+    apiKey: apiKey,
+    baseURL: BASE_URL,
+    timeout: 180000,
+    maxRetries: 2
+  });
+
+  const date = todayInChina();
+  const previousTopic = readPreviousTopic();
+  const previousOpening = readPreviousOpening();
+  const messages = buildUserPrompt(date, previousTopic, null, '', previousOpening);
+
+  console.log('[daily] 第 1 次生成…');
+  let data = await requestData(client, apiKey, model, [
+    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'user', content: messages }
+  ]);
+
+  let report;
+  try {
+    report = await evalMod.evaluate(data, apiKey, model);
+    console.log('[daily] 首轮质检：' + report.total + '/' + report.max + (report.low_quality ? '（偏低）' : ''));
+  } catch (err) {
+    report = evalMod.buildFailureReport(data, model, err);
+    console.log('[daily] 首轮质检失败：' + err.message);
+  }
+
+  let attempts = 1;
+  let retried = false;
+  let forced = false;
+  let retryError = '';
+  const draftTotal = report && typeof report.total === 'number' ? report.total : null;
+
+  // 调试钩子：FORCE_RETRY=1 时即使首轮高分也强制走一次重写，用于验证自纠错链路。
+  // 生产 workflow 不设置该变量。
+  if (process.env.FORCE_RETRY === '1' && report.ok) {
+    report.low_quality = true;
+    console.log('[daily] FORCE_RETRY=1：强制走一次重写（调试用）');
+  }
+
+  if (report.ok && report.low_quality) {
+    retried = true;
+    attempts = 2;
+    console.log('[daily] 质检低于阈值/句式不合格，触发自动重写…');
+    try {
+      const retryMessages = buildUserPrompt(
+        date,
+        previousTopic,
+        report.suggestions || '句子过长、长句过多或句式重复，请改用短句并打散开头',
+        data.article && data.article.topic ? data.article.topic.zh : '',
+        previousOpening
+      );
+      const retryData = await requestData(client, apiKey, model, [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: retryMessages }
+      ]);
+      data = retryData;
+      try {
+        report = await evalMod.evaluate(data, apiKey, model);
+        console.log('[daily] 重写后质检：' + report.total + '/' + report.max);
+      } catch (err) {
+        report = evalMod.buildFailureReport(data, model, err);
+        forced = true;
+        console.log('[daily] 重写后质检失败：' + err.message);
+      }
+      if (report.ok && report.low_quality) forced = true;
+    } catch (err) {
+      retryError = err.message;
+      forced = true;
+      console.log('[daily] 重写失败，保留首版并标记警告：' + err.message);
+    }
+  }
+
+  if (report.ok) {
+    report.low_quality = !!(report.low_quality || forced);
+    report.forced = forced;
+    if (forced) report.badge_note = '今日文章难度偏高，酌情阅读';
+  } else {
+    report.forced = forced;
+  }
+  report.attempts = attempts;
+  report.retried = retried;
+  report.draft_total = draftTotal;
+  report.final_total = typeof report.total === 'number' ? report.total : null;
+  if (retryError) report.retry_error = retryError;
 
   // 先写临时文件再原子改名，避免生成到一半时 daily.json 被写坏。
   fs.writeFileSync(TMP_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
@@ -441,6 +539,8 @@ async function generate() {
     console.warn('[daily] vocab-log.json 更新失败（不影响今日内容）：' + logErr.message);
   }
 
+  evalMod.writeReport(report);
+  console.log('[daily] 质检报告：' + (report.ok ? report.total + '/' + report.max : '不可用') + (report.forced ? '（已强制标记低质量）' : ''));
   return data;
 }
 
@@ -486,6 +586,7 @@ module.exports = {
   validatePayload: validatePayload,
   requestViaCurl: requestViaCurl,
   appendTodayVocabToLog: appendTodayVocabToLog,
+  buildUserPrompt: buildUserPrompt,
   SYSTEM_PROMPT: SYSTEM_PROMPT,
   DEFAULT_MODEL: DEFAULT_MODEL
 };
