@@ -2,7 +2,13 @@ name: Daily English Essay
 
 # 仅保留手动触发：外部 cron（cron-job.org）通过 workflow_dispatch 调用。
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制重新生成今天的内容（跳过北京日期幂等）'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -40,6 +46,8 @@ jobs:
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
+          # 手动触发时可勾选 force；外部 cron 不带 inputs 时为空，保持幂等。
+          FORCE: ${{ inputs.force == true && '1' || '' }}
           NODE_OPTIONS: --dns-result-order=ipv4first
         run: node generate.js
 

@@ -4,6 +4,12 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.5.2] - 2026-12-13
+
+- Bugfix: `workflow_dispatch` 增加 `force` 输入；当天已生成时也能手动重跑，不必手改 `daily.json` 的 date。
+- Docs: 修正 Web3Forms 公钥的过时注释（已是真实公开 key，不再写“占位符”）。
+- QA: 豆包终极审查 T21 未发现阻塞性代码 Bug；指出当前 daily/eval 仍是旧管线产物，需用 force 重跑后复核。
+
 ## [v0.5.1] - 2026-12-13
 
 - Bugfix: 移动端（iOS Safari / Android / 微信内置）Web Speech 完全无声；改为移动端单例 `<audio>` + 有道 `dictvoice?audio=...&type=2`，PC 继续用 `speechSynthesis`。
@@ -79,7 +85,8 @@
 | v0.3.1 | 文档变更 | DEVLOG + 提交前自动记录规则 |
 | v0.4.0 | 反馈弹窗 | 站内反馈弹窗 + Web3Forms 提交 |
 | v0.5.0 | 长短句大修 | 长短句硬约束 + 自动质检/重写 + 低质量徽章 |
-| v0.5.1 | 本次变更 | 移动端发音双通道（audio + 有道） |
+| v0.5.1 | 移动发音 | 移动端发音双通道（audio + 有道） |
+| v0.5.2 | 本次变更 | 手动触发 force 输入 + QA 修正 |
 
 ## 已知边界（不阻塞）
 

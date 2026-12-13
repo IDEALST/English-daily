@@ -1004,7 +1004,7 @@ body.fb-lock{overflow:hidden}
 (function () {
   'use strict';
 
-  /* Web3Forms 公钥占位符：由主调度器替换为真实值，前端不要自行填 key。 */
+  /* Web3Forms 公钥：这是公开表单 key（可轮换）；不要改回占位符，否则提交会失败。 */
   var WEB3FORMS_ACCESS_KEY = '656250a0-398a-47d8-bfc6-20c167fc38f7';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
