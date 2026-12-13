@@ -45,20 +45,22 @@ try {
   fail('daily.json：' + String(err.message).slice(0, 200));
 }
 
-/* 2. eval 评分契约：必须 5 维（含 difficulty_match），且拦截非法分数 */
+/* 2. eval 评分契约：必须 7 维（含 template_ratio / vocab_coverage），且拦截非法分数 */
 try {
   const evalMod = require('./eval.js');
-  const five = evalMod.normalizeScores({
+  const seven = evalMod.normalizeScores({
     vocabulary_match: 5,
     sentence_valid: 4,
     exercise_accuracy: 4,
     word_count: 4,
-    difficulty_match: 5
+    difficulty_match: 5,
+    template_ratio: 5,
+    vocab_coverage: 4
   });
-  if (Object.keys(five).length === 5 && five.difficulty_match === 5) {
-    ok('eval 五维评分契约');
+  if (Object.keys(seven).length === 7 && seven.difficulty_match === 5 && seven.template_ratio === 5) {
+    ok('eval 七维评分契约');
   } else {
-    fail('eval 维度不是 5 项');
+    fail('eval 维度不是 7 项');
   }
 
   let rejected = false;

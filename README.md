@@ -31,7 +31,7 @@ flowchart LR
 | `index.html` | 全部前端。约 1800 行，CSS/JS 全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
 | `generate.js` | 调模型、清洗输出、校验结构、原子写文件；生成后自动质检，<21 或句式硬伤重写 1 次 | 改 schema 必须同步 `validatePayload` |
 | `eval.js` | 教研主任 Prompt 给当日内容打分；由 `generate.js` 调用，也可手动重跑 | 改评分项要同步前端徽章 |
-| `eval-report.json` | 当日质检分（满分 25），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
+| `eval-report.json` | 当日质检分（满分 35），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
 | `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
 | `vocab-log.json` | 历史词汇积累日志（按 date 幂等追加，机器人维护） | 手改会被下次生成覆盖；结构见 `HANDOFF.md` §3.5 |
 | `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
@@ -54,7 +54,7 @@ npm ci
 # .env 里放 DOUBAO_API_KEY（已在 .gitignore 中，不会外泄）
 DOUBAO_API_KEY=xxx FORCE=1 npm run generate   # 生成 + 自动质检/重试
 DOUBAO_API_KEY=xxx npm run eval               # 只重跑质检（不重试，会覆盖报告）
-npm run check                                 # 改动审核：语法 / 结构 / 五维评分 / 单文件约束
+npm run check                                 # 改动审核：语法 / 结构 / 七维评分 / 单文件约束
 ```
 
 `FORCE=1` 会跳过"今天已生成"的幂等检查。不带它的定时任务永远幂等。

@@ -25,11 +25,18 @@ const VOCAB_LOG_TMP = path.join(path.dirname(VOCAB_LOG_FILE), '.vocab-log.json.t
 const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教练。请为当代大学生生成一份“每日英文精读”。
 
 要求：
-1. 主题：贴近大学生真实生活与思辨场景（宿舍、内卷、短视频、考研、AI、消费、社交等）。请根据今天的日期随机生成一个，严格去重。
+1. 主题与话题配比（按日期轮换，每日不重复）：
+   - 教育学习 35%：在线教育利弊、终身学习、学习压力管理、考试焦虑等；
+   - 社会现象 30%：内卷与心理健康、消费观、职业规划、校园人际关系等；
+   - 科技发展 20%：AI 与学习、社交媒体影响、算法推荐等；
+   - 文化价值观 15%：传统文化传承、跨文化交流、公共空间礼仪等。
+   本次优先类别由 user prompt 指定；每篇必须落到一个具体的校园/生活场景（如“宿舍里的 AI 学习工具”“图书馆占座与时间管理”），禁止写成“AI 很重要”“传统文化很重要”式空洞议论文；不得与昨天主题重复。
 2. 范文：
    - 全文 150–170 词，四级偏上难度，不要少于 150 词。
-   - 句长分布（硬约束）：约 60% 为简单句/短句（每句 ≤15 词），约 40% 为复合句；**严禁通篇长难句**。全文**最多只能有 1 句超过 30 个单词**；超过即不合格，必须改写。
-   - 句式多样性（硬约束）：每段开头不得重复；**严禁**使用 "With the development of..."、"While some people..."、"Nowadays..."、"In recent years..."、"In modern society..." 等模板化开头。逻辑递进优先用平实短句、设问句/反问句（全文至少 1 处），不要靠堆从句。
+   - 句长分布（硬约束）：约 60% 为简单句/短句（每句 ≤15 词），复合句不超过 40%；**严禁通篇长难句**。全文**最多只能有 1 句超过 30 个单词**，且该句必须就是 longSentence.sentence；超过即不合格，必须改写。
+   - 模板控制（硬约束）：With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等模板句占全文句数不超过 30%；模板句超量视为低质。
+   - 句式多样性（硬约束）：每段开头不得重复；**严禁**使用上述模板化开头。逻辑递进优先用平实短句、设问句/反问句（全文至少 1 处），不要靠堆从句。
+   - 生词控制：超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词视为不合格。
    - 拆成 3–4 个自然段，每段 2–4 句；每段都要有对应的中文翻译，段落一一对应。
    - 结构要有真正的辩证交锋：对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场，禁止和稀泥。
    - 中间要正面回应一次反方观点（“对方会说……，但……”），不能只一句带过。
@@ -38,11 +45,11 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
      * 至少包含 1 个形容词/副词或短语搭配；词性别全一样。
      * 每个词必须给出 7 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）、synonyms（该词在本文语境下的 1–2 个英文近义表达/同义替换，词性一致；确实没有合适近义词时给空数组）。短语与例句的中文必须一一对应，不要意译跑偏。
-   - longSentence：从范文中挑 1 个典型长难句（可以就是全文唯一超过 30 词的那句，但不要为了长而长），给出主句主干拆解（subject / verb / object / rest）和中文翻译；如果句子是并列或带从句的第二分句，再补 secondClause（subject / verb / adverbial）单独拆第二块。
-   - grammar：必须解析本次 longSentence 中的 1 个语法现象（只从这一句里取，不要从范文其他句子另取，也不要随机生成一个与长难句无关的语法点）；用一句大白话讲清楚（避免老师腔）；explanation 必须点明该现象在 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
+   - longSentence：从范文中挑 1 个典型长难句（必须就是全文唯一超过 30 词的那句；如果没有 >30 词句子，选最复杂的复合句），给出主句主干拆解（subject / verb / object / rest）和中文翻译。拆解规则：按主句第一个谓语拆；若动词是系动词（grow / become / seem 等），object 写「表语/主语补足语：...」而不是硬写宾语；rest 放状语/补语等剩余成分。如果句子有第二个并列谓语，再补 secondClause（subject / verb / adverbial）；adverbial 写该分句剩余成分，并用「宾语：/状语：/补语：」标注，不要把第一分句的状语塞进第二分句。
+   - grammar：grammar.point 必须是本次 longSentence 中实际出现的一个**具体**语法结构（如“which 指代整个主句”“not until 的倒装结构”“when 从句中的一般现在时被动”），不能是泛泛的“虚拟语气”“被动语态”；用一句大白话解释这个结构在这句话里为什么这样用，不要教科书定义；explanation 必须能对应到 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
-4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句；短句占多数；每段开头不重复。不合格先改写，再输出。
+4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句且就是 longSentence；短句占比 ≥60%；模板句占比 ≤30%；每段开头不重复；grammar.point 能在 longSentence 中找到；vocabulary 之外的超纲生词为 0。不合格先改写，再输出。
 
 必须严格遵循以下 JSON 结构（前端按此渲染，缺一不可）：
 {
@@ -383,16 +390,33 @@ async function requestWithFallback(client, apiKey, model, messages) {
   throw lastErr || new Error('请求模型失败');
 }
 
+// 20 天为一个话题周期：教育 7 / 社会 6 / 科技 4 / 文化 3（35/30/20/15），
+// 交错排列，避免连续两天同类，也避免连续重复同一话题方向。
+const TOPIC_CYCLE = [
+  '教育学习', '社会现象', '教育学习', '科技发展', '社会现象',
+  '教育学习', '文化价值观', '社会现象', '教育学习', '科技发展',
+  '社会现象', '教育学习', '文化价值观', '社会现象', '教育学习',
+  '科技发展', '社会现象', '教育学习', '文化价值观', '科技发展'
+];
+
+function topicCategoryForDate(date) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+  if (!m) return '教育学习';
+  const dayNo = Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000);
+  return TOPIC_CYCLE[((dayNo % TOPIC_CYCLE.length) + TOPIC_CYCLE.length) % TOPIC_CYCLE.length];
+}
+
 function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) {
   const lines = [
     '今天是 ' + date + '。',
     '请生成今天的精读训练，严格按系统消息里的 JSON 结构返回。',
-    previousTopic ? '昨天的主题是「' + previousTopic + '」，今天必须换一个完全不同的主题。' : '这是第一天，请直接选一个主题。'
+    previousTopic ? '昨天的主题是「' + previousTopic + '」，今天必须换一个完全不同的主题。' : '这是第一天，请直接选一个主题。',
+    '今天优先话题类别：' + topicCategoryForDate(date) + '。请从该类别选一个具体的校园/生活场景，禁止写成“XX 很重要”式空洞议论文。'
   ];
   if (previousOpening) {
     lines.push('昨天的开头是「' + previousOpening.slice(0, 120) + '」，今天的每段开头必须与它不同，禁止复用相同句式/短语。');
   }
-  lines.push('硬性风格要求：约 60% 为简单句/短句（每句 ≤15 词），约 40% 为复合句；全文最多 1 句超过 30 词；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
+  lines.push('硬性风格要求：短句（≤15 词）≥60%、复合句 ≤40%；全文最多 1 句 >30 词且该句必须是 longSentence；模板句占比 ≤30%；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
   if (feedback) {
     lines.push('本次是重写：请保持主题「' + (topic || '今日主题') + '」不变，但必须完整重写，不要只改几处。');
     lines.push('上一版被教研质检判为低分，必须修复以下问题：' + String(feedback).slice(0, 500));
@@ -587,6 +611,7 @@ module.exports = {
   requestViaCurl: requestViaCurl,
   appendTodayVocabToLog: appendTodayVocabToLog,
   buildUserPrompt: buildUserPrompt,
+  topicCategoryForDate: topicCategoryForDate,
   SYSTEM_PROMPT: SYSTEM_PROMPT,
   DEFAULT_MODEL: DEFAULT_MODEL
 };

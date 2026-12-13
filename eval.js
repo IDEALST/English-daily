@@ -3,7 +3,7 @@
 /**
  * 每日内容质检（Evals）
  * 读取 daily.json，调用豆包模型扮演「四级教研主任」按 Rubric 打分，
- * 输出 eval-report.json（满分 25）；由 generate.js 调用，也可手动运行。
+ * 输出 eval-report.json（7 维、满分 35）；由 generate.js 调用，也可手动运行。
  *
  * 本地运行：
  *   DOUBAO_API_KEY=xxx node eval.js
@@ -20,8 +20,8 @@ const IN_FILE = path.join(__dirname, 'daily.json');
 const OUT_FILE = path.join(__dirname, 'eval-report.json');
 const TMP_FILE = path.join(__dirname, '.eval-report.tmp.json');
 
-const MAX_SCORE = 25;
-const LOW_SCORE_THRESHOLD = 21;
+const MAX_SCORE = 35;
+const LOW_SCORE_THRESHOLD = 29;
 
 const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负责给「每日精读」内容做质检。
 请严格按下面的 Rubric 给内容打分，每项 1-5 分（1=差，3=合格，5=优秀）：
@@ -31,7 +31,9 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
 3. exercise_accuracy：细节题的答案是否唯一，解析是否正确，干扰项是否合理（有没有“原文没提”的脑补项）。
 4. word_count：全文词数是否在 150-170 之间（参考给出的客观词数，容忍连字符/缩写的差异）。
 5. difficulty_match：整体难度是否符合“大学英语四级偏上”。如果大量出现六级/考研超纲词、长难句过于晦涩，或反过来通篇初中词汇，都要打低分。
-   同时必须看客观句长统计：如果超过 30 词的句子多于 1 句、短句（≤15 词）比例低于 55%、出现模板化开头（With the development of / While some people / Nowadays / In recent years / In modern society）或段首重复，difficulty_match 必须 ≤2；如果通篇长难句、几乎没有短句，给 1 分。
+   同时必须看客观句长统计：如果超过 30 词的句子多于 1 句、短句（≤15 词）比例低于 60%、出现模板化开头或段首重复，difficulty_match 必须 ≤2；如果通篇长难句、几乎没有短句，给 1 分。
+6. template_ratio：模板句占比。模板句指 With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等开头或整句模板。模板句占比 >30% 必须 ≤2；10%–30% 可 3–4；<10% 可 4–5。
+7. vocab_coverage：生词率 5%–10%。150–170 词中超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词越多分越低；大量超纲词给 1–2。
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释：
 {
@@ -40,7 +42,9 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
     "sentence_valid": 1-5,
     "exercise_accuracy": 1-5,
     "word_count": 1-5,
-    "difficulty_match": 1-5
+    "difficulty_match": 1-5,
+    "template_ratio": 1-5,
+    "vocab_coverage": 1-5
   },
   "suggestions": "一句到两句可执行的改进建议（不超过 60 字）"
 }`;
@@ -107,8 +111,19 @@ function sentenceStats(data) {
     }
   });
   const duplicateOpenings = Object.keys(counts).filter(function (key) { return counts[key] > 1; });
+
+  // 模板句占比：按“句子”统计，而不是只看段首。
+  const templatePattern = /^(with the development|while some people|nowadays|in recent years|in modern society|every coin has two sides|it is widely believed)/i;
+  let templateSentences = 0;
+  sentences.forEach(function (sentence) {
+    const head = sentence.replace(/^[^a-zA-Z]+/, '').split(/\s+/).slice(0, 5).join(' ').toLowerCase();
+    if (templatePattern.test(head)) templateSentences += 1;
+  });
+  const templateRatio = total ? templateSentences / total : 0;
+
   const styleViolation = long30 > 1
-    || (total >= 4 && shortRatio < 0.55)
+    || (total >= 4 && shortRatio < 0.6)
+    || (total > 0 && templateRatio > 0.3)
     || duplicateOpenings.length > 0
     || banned.length > 0;
 
@@ -118,6 +133,8 @@ function sentenceStats(data) {
     long30: long30,
     shortRatio: Math.round(shortRatio * 100) / 100,
     avgWords: Math.round(avgWords * 10) / 10,
+    templateSentences: templateSentences,
+    templateRatio: Math.round(templateRatio * 100) / 100,
     bannedOpenings: banned,
     duplicateOpenings: duplicateOpenings,
     styleViolation: styleViolation
@@ -195,7 +212,7 @@ function extractJsonObject(raw) {
 }
 
 function normalizeScores(scores) {
-  const keys = ['vocabulary_match', 'sentence_valid', 'exercise_accuracy', 'word_count', 'difficulty_match'];
+  const keys = ['vocabulary_match', 'sentence_valid', 'exercise_accuracy', 'word_count', 'difficulty_match', 'template_ratio', 'vocab_coverage'];
   const out = {};
   keys.forEach(function (key) {
     const value = Number(scores && scores[key]);
@@ -207,11 +224,14 @@ function normalizeScores(scores) {
   return out;
 }
 
-/** 确定性兜底：句式硬伤/词数越界时，主动压低对应维度，避免裁判手软放行。 */
+/** 确定性兜底：句式硬伤/词数越界/模板句超量时，主动压低对应维度。 */
 function applyStyleGate(scores, checks) {
   const out = Object.assign({}, scores);
   if (checks && checks.sentenceStats && checks.sentenceStats.styleViolation) {
     out.difficulty_match = Math.min(out.difficulty_match, 2);
+  }
+  if (checks && checks.sentenceStats && checks.sentenceStats.templateRatio > 0.3) {
+    out.template_ratio = Math.min(out.template_ratio, 2);
   }
   if (checks && checks.wordCountOutOfRange) {
     out.word_count = Math.min(out.word_count, 2);
@@ -222,6 +242,7 @@ function applyStyleGate(scores, checks) {
 function buildReport(data, scores, suggestions, model, checks) {
   const total = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
   const styleViolation = !!(checks && checks.sentenceStats && checks.sentenceStats.styleViolation);
+  const weakNewDimensions = scores.template_ratio <= 2 || scores.vocab_coverage <= 2;
   return {
     ok: true,
     date: data.date || todayInChina(),
@@ -232,7 +253,7 @@ function buildReport(data, scores, suggestions, model, checks) {
     max: MAX_SCORE,
     suggestions: String(suggestions || '').trim().slice(0, 120),
     evidence: checks,
-    low_quality: total < LOW_SCORE_THRESHOLD || styleViolation,
+    low_quality: total < LOW_SCORE_THRESHOLD || styleViolation || weakNewDimensions,
     style_violation: styleViolation
   };
 }
