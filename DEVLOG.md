@@ -4,11 +4,15 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.5] - 2026-12-14
+
+- Docs: 删除 `PROJECT_SUMMARY.md`（内容已合并进 README，git 历史可找回）；将 v0.2 PRD 归档到 `docs/archive/PRD-v0.2.md`，文件头标注旧的 5 维 / 25 分口径；README 链接同步。
+
 ## [v0.6.4] - 2026-12-14
 
 - Docs: 重写仓库主页 README，按当前架构补充功能、七维质检、CI 自动补跑、本地开发、数据不变量、已知边界与 AI 内容声明；合并多 Agent 协作说明。
 - Chore: `.gitignore` 忽略本地 `HANDOFF.md`，避免本机路径/协作细节误推到公开仓库。
-- Note: `docs/PRD.md` 仍是 v0.2 历史稿（旧的 5 维 / 25 分口径），README 已明确标注；是否归档/删除待确认。
+- Note: 原 `docs/PRD.md` 是 v0.2 历史稿（旧的 5 维 / 25 分口径），README 已明确标注；v0.6.5 已归档到 `docs/archive/PRD-v0.2.md`。
 
 ## [v0.6.3] - 2026-12-14
 
@@ -101,7 +105,7 @@
 - Feature: `check.js` 静态审核闸门；分段文章（3–4 段）+ 每段对照译文。
 - Bugfix: eval 裁判 SDK 连接失败时 curl 兜底；320/390 溢出、Markdown 残留、单词大写、LocalStorage 写失败提示。
 - Refactor: 连续天数改为「当天 5 个动作全部完成才 +1」。
-- Docs: `docs/PRD.md` v0.2、HANDOFF、`retro/LESSONS.md`、LEARNING / INTERVIEW。
+- Docs: `docs/archive/PRD-v0.2.md`、HANDOFF、`retro/LESSONS.md`、LEARNING / INTERVIEW。
 - CI: Node 20、IPv4 DNS、北京时间幂等；SDK 连接失败自动切 curl。
 
 ## [v0.1.0] - 2026-12-02
@@ -138,7 +142,8 @@
 | v0.6.1 | 兜底 | badge 满分兜底 35 + 三谓语拆解 Prompt |
 | v0.6.2 | 校验/网络 | 校验失败重试 + 空 object 兜底 + 网络 fail-fast |
 | v0.6.3 | CI 兜底 | 生成失败自动补跑一次（retry job） |
-| v0.6.4 | 本次变更 | README 重写 + 忽略本地 HANDOFF |
+| v0.6.4 | 文档 | README 重写 + 忽略本地 HANDOFF |
+| v0.6.5 | 本次变更 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
 
 ## 已知边界（不阻塞）
 
