@@ -1,36 +1,35 @@
 {
   "ok": true,
-  "date": "2026-12-13",
-  "generatedAt": "2026-12-13T08:37:00.824Z",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T03:05:58.775Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 3,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 5
   },
-  "total": 33,
+  "total": 35,
   "max": 35,
-  "suggestions": "修正长难句拆解，补充第三个并列谓语reserve的成分，纠正spend的宾语归类错误。",
+  "suggestions": "可在长难句拆解中补充定语从句“they hate”的成分说明，让语法解析更清晰完整。",
   "evidence": {
-    "essayWordCount": 150,
+    "essayWordCount": 152,
     "vocabularyCount": 10,
     "missingWords": [
-      "erase",
-      "free up"
+      "boundary"
     ],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 11,
-      "short15": 10,
+      "sentenceCount": 13,
+      "short15": 12,
       "long30": 1,
-      "shortRatio": 0.91,
-      "avgWords": 13.6,
+      "shortRatio": 0.92,
+      "avgWords": 11.7,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -43,6 +42,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 33,
-  "final_total": 33
+  "draft_total": 35,
+  "final_total": 35
 }

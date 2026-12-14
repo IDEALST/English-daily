@@ -198,5 +198,105 @@
       "liberate",
       "make available"
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "pending",
+    "meaning": "adj. 待处理的，未完成的",
+    "phrase": "pending lab report",
+    "synonyms": [
+      "unfinished",
+      "unresolved"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "fit in",
+    "meaning": "phrasal verb. 融入，适应新环境",
+    "phrase": "fit in the group",
+    "synonyms": [
+      "integrate",
+      "assimilate"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "socializing",
+    "meaning": "n. 社交，交际",
+    "phrase": "forced socializing",
+    "synonyms": [
+      "mingling",
+      "interacting"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "constant",
+    "meaning": "adj. 频繁的，持续的",
+    "phrase": "constant group activities",
+    "synonyms": [
+      "frequent",
+      "regular"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "harmony",
+    "meaning": "n. 和谐，融洽",
+    "phrase": "group harmony",
+    "synonyms": [
+      "cohesion",
+      "rapport"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "drag",
+    "meaning": "v. 勉强（自己）去，硬拖着",
+    "phrase": "drag oneself to",
+    "synonyms": [
+      "force oneself",
+      "haul oneself"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "awkward",
+    "meaning": "adj. 尴尬的",
+    "phrase": "awkward silence",
+    "synonyms": [
+      "embarrassing",
+      "uncomfortable"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "reliable",
+    "meaning": "adj. 可靠的，可信赖的",
+    "phrase": "reliable long-term bonds",
+    "synonyms": [
+      "trustworthy",
+      "dependable"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "mutual",
+    "meaning": "adj. 相互的，彼此的",
+    "phrase": "mutual respect",
+    "synonyms": [
+      "reciprocal",
+      "shared"
+    ]
+  },
+  {
+    "date": "2026-12-14",
+    "word": "boundary",
+    "meaning": "n. 边界，界限",
+    "phrase": "personal boundaries",
+    "synonyms": [
+      "limit",
+      "threshold"
+    ]
   }
 ]
