@@ -38,11 +38,20 @@ jobs:
         run: node check.js
 
       - name: Check Ark endpoint reachability
+        # 真 gate：curl 连不上（退出码非 0 / 超时）就直接失败，20 秒内暴露问题，
+        # 不再让后面的 generate.js 靠 4 轮重试 + curl 兜底拖满 10 分钟。
+        # HTTP 401 属于预期（探针不带 key），只要 curl 成功返回就放行。
         run: |
-          curl -sS --max-time 20 -o /dev/null -w "GET /models HTTP %{http_code}\n" \
-            https://ark.cn-beijing.volces.com/api/v3/models || echo "curl failed"
+          code=$(curl -sS --max-time 20 -o /dev/null -w "%{http_code}" \
+            https://ark.cn-beijing.volces.com/api/v3/models) || {
+            echo "::error::runner 无法连接 ark.cn-beijing.volces.com:443（curl 退出码 $?），先排查网络再重跑"
+            exit 1
+          }
+          echo "GET /models HTTP $code"
 
       - name: Generate daily content
+        # 单次生成约 2 分钟；校验失败会带原因回灌重试（最多 3 次），留足余量。
+        timeout-minutes: 12
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
@@ -50,6 +59,18 @@ jobs:
           FORCE: ${{ inputs.force == true && '1' || '' }}
           NODE_OPTIONS: --dns-result-order=ipv4first
         run: node generate.js
+
+      - name: Upload debug artifacts on failure
+        # 失败时把被拒绝的模型原始输出一起带走，下次不用再靠猜。
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-debug-${{ github.run_id }}
+          path: |
+            .daily-debug.json
+            .daily.json.tmp
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Commit and push if changed
         run: |

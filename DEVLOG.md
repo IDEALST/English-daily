@@ -4,6 +4,15 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.2] - 2026-12-14
+
+- Bugfix: 12-14 两次 `workflow_dispatch` 均失败、当天内容未生成。run #34 的根因是模型输出的 `longSentence.breakdown.object` 为空，被 `validatePayload` 硬拦；**校验失败没有任何重试**，一次随机输出就废掉整天。
+- Fix: `generate.js` 新增 `requestDataWithRetry` —— 校验/解析失败时把错误原因回灌给模型重试（首轮最多 3 次、质检重写最多 2 次）；网络类错误仍只在 `requestWithFallback` 内重试，不叠加。
+- Fix: `longSentence.breakdown.object` 允许缺失/为空（第一个谓语是不及物动词/系动词时确实没有宾语），`requestData` 会补占位说明；前端 `renderLong` 对空值本来就是「跳过该行」，不会白屏。
+- Fix: 校验/解析失败时把模型原始输出写到 `.daily-debug.json`（已 gitignore），配合 CI artifact 一起带走。
+- CI: reachability 探针从 `|| echo "curl failed"` 改成真 gate（curl 失败即红，HTTP 401 视为可达）；`Generate daily content` 加 `timeout-minutes: 12`；新增 `if: failure()` 上传 debug artifact（保留 7 天）。
+- Note: run #33（12-13 00:50）是 runner → `ark.cn-beijing.volces.com:443` 网络不通（`curl: (28)`），新 gate 会让它 20 秒内失败，而不是拖满 10 分钟。
+
 ## [v0.6.1] - 2026-12-13
 
 - Fix: 质检徽章的满分兜底从旧 `25` 改为 `35`（只在 `report.max` 缺失时生效，避免旧报告/半截报告显示错误满分）。

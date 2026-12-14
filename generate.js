@@ -19,6 +19,7 @@ const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
 const DEFAULT_MODEL = 'doubao-seed-2-1-pro-260628';
 const OUT_FILE = path.join(__dirname, 'daily.json');
 const TMP_FILE = path.join(__dirname, '.daily.json.tmp');
+const DEBUG_FILE = path.join(__dirname, '.daily-debug.json');
 const VOCAB_LOG_FILE = process.env.VOCAB_LOG_FILE || path.join(__dirname, 'vocab-log.json');
 const VOCAB_LOG_TMP = path.join(path.dirname(VOCAB_LOG_FILE), '.vocab-log.json.tmp');
 
@@ -271,7 +272,12 @@ function validatePayload(data) {
   }
   assertString(data.longSentence.breakdown.subject, 'longSentence.breakdown.subject');
   assertString(data.longSentence.breakdown.verb, 'longSentence.breakdown.verb');
-  assertString(data.longSentence.breakdown.object, 'longSentence.breakdown.object');
+  // object 允许缺失/为空：第一个谓语是不及物动词或系动词时确实没有宾语。
+  // requestData 会补上占位说明；前端 renderLong 对空值是「跳过该行」，不会白屏。
+  const breakdownObject = data.longSentence.breakdown.object;
+  if (breakdownObject != null && !(typeof breakdownObject === 'string' && !breakdownObject.trim())) {
+    assertString(breakdownObject, 'longSentence.breakdown.object');
+  }
   if (data.longSentence.breakdown.rest != null) {
     assertString(data.longSentence.breakdown.rest, 'longSentence.breakdown.rest');
   }
@@ -426,6 +432,38 @@ function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) 
   return lines.join('\n');
 }
 
+/** 校验/解析类错误：可以带原因回灌给模型重试，与网络类错误区分开。 */
+function retryableError(message, cause) {
+  const err = new Error(message);
+  err.retryable = true;
+  if (cause) err.cause = cause;
+  return err;
+}
+
+/** 被拒绝的原始输出落盘：下次不用靠猜就能看到模型到底返回了什么。 */
+function dumpRejected(raw, reason) {
+  try {
+    fs.writeFileSync(DEBUG_FILE, JSON.stringify({
+      at: new Date().toISOString(),
+      reason: String(reason || ''),
+      raw: String(raw == null ? '' : raw)
+    }, null, 2) + '\n', 'utf8');
+    console.log('[daily] 已保存被拒绝的原始输出：' + DEBUG_FILE);
+  } catch (err) {
+    console.warn('[daily] 保存调试文件失败（不影响主流程）：' + err.message);
+  }
+}
+
+/** 不及物动词/系动词作第一个谓语时没有宾语：补占位说明，避免整份内容因一个字段作废。 */
+function fillMissingObject(data) {
+  const bd = data && data.longSentence && data.longSentence.breakdown;
+  if (!bd || typeof bd !== 'object' || Array.isArray(bd)) return;
+  const current = bd.object;
+  if (current == null || (typeof current === 'string' && !current.trim())) {
+    bd.object = '（无宾语：第一个谓语为不及物动词或系动词）';
+  }
+}
+
 async function requestData(client, apiKey, model, messages) {
   const raw = await requestWithFallback(client, apiKey, model, messages);
   if (!raw) throw new Error('模型没有返回内容');
@@ -435,7 +473,8 @@ async function requestData(client, apiKey, model, messages) {
     data = JSON.parse(extractJsonObject(raw));
   } catch (err) {
     const snippet = String(raw).slice(0, 300).replace(/\s+/g, ' ');
-    throw new Error('JSON 解析失败（' + err.message + '）。原始输出片段：' + snippet);
+    dumpRejected(raw, 'JSON 解析失败：' + err.message);
+    throw retryableError('JSON 解析失败（' + err.message + '）。原始输出片段：' + snippet, err);
   }
 
   // 单词卡展示规范：word 一律转小写（模型偶尔会输出 Abandon / ABANDON）。
@@ -447,10 +486,47 @@ async function requestData(client, apiKey, model, messages) {
     });
   }
 
-  validatePayload(data);
+  fillMissingObject(data);
+
+  try {
+    validatePayload(data);
+  } catch (err) {
+    dumpRejected(raw, err.message);
+    throw retryableError('字段校验未通过：' + err.message, err);
+  }
+
   data.date = todayInChina();
   data.generatedAt = new Date().toISOString();
   return data;
+}
+
+/**
+ * 校验/解析失败时把原因回灌给模型重试：一次随机输出不该让当天内容整个作废。
+ * 只重试校验类错误（err.retryable）；网络类错误已在 requestWithFallback 里重试过，不再叠加。
+ */
+async function requestDataWithRetry(client, apiKey, model, messages, maxAttempts, label) {
+  const total = Math.max(1, Number(maxAttempts) || 1);
+  let lastErr = null;
+
+  for (let attempt = 1; attempt <= total; attempt += 1) {
+    const attemptMessages = lastErr
+      ? messages.concat([{
+        role: 'user',
+        content: '上一版输出未通过校验：' + lastErr.message +
+          '。请严格按系统消息里的 JSON 结构重新输出完整 JSON，只输出 JSON 本身，不要任何说明文字。'
+      }])
+      : messages;
+    try {
+      return await requestData(client, apiKey, model, attemptMessages);
+    } catch (err) {
+      lastErr = err;
+      if (!err || !err.retryable || attempt === total) break;
+      console.log('[daily] ' + (label || '生成') + ' 第 ' + attempt + ' 次未通过校验（' +
+        String(err.message).slice(0, 120) + '），带原因重试…');
+    }
+  }
+
+  throw lastErr;
 }
 
 async function generate() {
@@ -470,10 +546,10 @@ async function generate() {
   const messages = buildUserPrompt(date, previousTopic, null, '', previousOpening);
 
   console.log('[daily] 第 1 次生成…');
-  let data = await requestData(client, apiKey, model, [
+  let data = await requestDataWithRetry(client, apiKey, model, [
     { role: 'system', content: SYSTEM_PROMPT },
     { role: 'user', content: messages }
-  ]);
+  ], 3, '首轮生成');
 
   let report;
   try {
@@ -509,10 +585,10 @@ async function generate() {
         data.article && data.article.topic ? data.article.topic.zh : '',
         previousOpening
       );
-      const retryData = await requestData(client, apiKey, model, [
+      const retryData = await requestDataWithRetry(client, apiKey, model, [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: retryMessages }
-      ]);
+      ], 2, '重写');
       data = retryData;
       try {
         report = await evalMod.evaluate(data, apiKey, model);
@@ -609,6 +685,8 @@ module.exports = {
   extractJsonObject: extractJsonObject,
   validatePayload: validatePayload,
   requestViaCurl: requestViaCurl,
+  requestDataWithRetry: requestDataWithRetry,
+  fillMissingObject: fillMissingObject,
   appendTodayVocabToLog: appendTodayVocabToLog,
   buildUserPrompt: buildUserPrompt,
   topicCategoryForDate: topicCategoryForDate,
