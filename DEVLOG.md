@@ -4,6 +4,12 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.3] - 2026-12-14
+
+- CI: `generate` 失败后自动补跑一次。`daily.yml` 新增 `retry` job（`needs: generate`、`if: failure()`），等待 90 秒后换一台 runner 重新预检/生成/提交；只补一次，不递归、不循环。
+- Why: 12-14 00:50 的 run `49136571269` 是 runner → Ark 瞬时网络超时，旧流程直接丢掉当天内容；09:45 的 `breakdown.object` 校验失败已由 v0.6.2 修复。retry 用于覆盖这类瞬时网络故障。
+- Note: 两次都失败时仍需人工补跑；retry job 与主 job 步骤重复，后续改生成流程要两边同步。`timeout-minutes: 12` 和失败 debug artifact 也保留在 retry job。
+
 ## [v0.6.2] - 2026-12-14
 
 - Bugfix: 12-14 两次 `workflow_dispatch` 均失败、当天内容未生成。run #34 的根因是模型输出的 `longSentence.breakdown.object` 为空，被 `validatePayload` 硬拦；**校验失败没有任何重试**，一次随机输出就废掉整天。
@@ -123,7 +129,9 @@
 | v0.5.3 | 反馈按钮 | 反馈 FAB 滚动跳闪修复（纯 CSS 固定层） |
 | v0.5.4 | 单词卡 | 单词卡 UI：主词放大、近义移到正面、背面减负 |
 | v0.6.0 | 内容质量 | 话题轮换 + 7 维质检 + 主词 28px |
-| v0.6.1 | 本次变更 | badge 满分兜底 35 + 三谓语拆解 Prompt |
+| v0.6.1 | 兜底 | badge 满分兜底 35 + 三谓语拆解 Prompt |
+| v0.6.2 | 校验/网络 | 校验失败重试 + 空 object 兜底 + 网络 fail-fast |
+| v0.6.3 | 本次变更 | 生成失败自动补跑一次（retry job） |
 
 ## 已知边界（不阻塞）
 

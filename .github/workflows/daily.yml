@@ -85,3 +85,71 @@ jobs:
             git commit -m "chore: update daily essay data"
             git push
           fi
+
+  # 兜底：首次 generate 失败（常见于 runner → Ark 的瞬时网络问题）后，
+  # 等 90 秒换一台 runner 完整重跑一次。只补跑一次，不递归、不循环。
+  retry:
+    needs: generate
+    if: failure()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for transient network recovery
+        run: sleep 90
+
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Static review gate
+        run: node check.js
+
+      - name: Check Ark endpoint reachability
+        run: |
+          code=$(curl -sS --max-time 20 -o /dev/null -w "%{http_code}" \
+            https://ark.cn-beijing.volces.com/api/v3/models) || {
+            echo "::error::retry runner 仍无法连接 ark.cn-beijing.volces.com:443（curl 退出码 $?）"
+            exit 1
+          }
+          echo "GET /models HTTP $code"
+
+      - name: Generate daily content
+        timeout-minutes: 12
+        env:
+          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
+          DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
+          FORCE: ${{ inputs.force == true && '1' || '' }}
+          NODE_OPTIONS: --dns-result-order=ipv4first
+        run: node generate.js
+
+      - name: Upload debug artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-debug-retry-${{ github.run_id }}
+          path: |
+            .daily-debug.json
+            .daily.json.tmp
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily.json daily.js eval-report.json
+          if [ -f vocab-log.json ]; then git add vocab-log.json; fi
+          if git diff --cached --quiet; then
+            echo "daily.json / daily.js / eval-report.json / vocab-log.json 没有变化，跳过提交"
+          else
+            git commit -m "chore: update daily essay data"
+            git push
+          fi
