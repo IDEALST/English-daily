@@ -5,3 +5,5 @@ node_modules/
 __t5.html
 .env
 .env.*
+# 本地交接文档：包含本机路径与协作细节，不推到公开仓库
+HANDOFF.md

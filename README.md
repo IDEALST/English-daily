@@ -1,85 +1,211 @@
-# English-daily · 英语微习惯
+# English Daily · 每天 10 分钟，读一篇四级精读
 
-每天自动生成一份四级偏上难度的英文精读（范文 + 词汇 + 长难句 + 语法 + 细节题 + 翻译），
-以纯静态网页呈现，本地记录连续打卡与错题本。
+> 每天一篇四级偏上难度的英文精读：在语境里记单词、拆长难句、练翻译。
+> 纯静态网页，打开即用；打卡、错题、复习记录全部存在浏览器本地，不需要注册登录。
+
+**在线体验：** [https://idealst.github.io/English-daily/](https://idealst.github.io/English-daily/)
+**仓库地址：** [https://github.com/IDEALST/English-daily](https://github.com/IDEALST/English-daily)
+
+---
+
+## 这是什么
+
+English Daily 是一个“每天一小篇”的英语微习惯产品。它不做词表堆砌，而是把当天的思辨短文当作唯一语境，从同一篇文章里派生：
+
+- 10 个四级核心词汇 / 短语，带释义、搭配、例句和近义词；
+- 1 个长难句的主干拆解；
+- 1 个与该长难句强绑定的语法点；
+- 2 道细节选择题；
+- 1 句翻译实战，用 **Bigram 重合率**判分。
+
+页面底部还有连续打卡、错题本、往期词汇复习和访问量徽章。所有学习状态只写入 `localStorage`，没有账号、没有后端、没有数据库。
+
+## 功能亮点
+
+- **每日精读，不重样**：话题按教育 / 社会 / 科技 / 文化四类轮换，落到具体校园或生活场景，不写“XX 很重要”式空洞议论文。
+- **语境式学习**：词汇、例句、长难句、语法、阅读题全部来自同一篇范文。
+- **学习闭环**：连续打卡、错题本、往期词汇复习、翻译判分反馈；进度本地保存。
+- **发音辅助**：PC 使用浏览器 `speechSynthesis`；移动端（含微信 UA）自动降级为有道 `<audio>` 音频流，失败有 toast 提示。
+- **站内反馈**：右下角悬浮按钮打开原生反馈弹窗，提交 Bug / 建议，带本地 24 小时防刷。
+- **质量闸门**：结构校验 + 七维教研评分；不达标自动重写；模板句、长难句、词数、生词覆盖都有硬约束。
+- **全端自适应**：390 / 320 窄屏适配，单词卡、反馈 FAB、弹窗都做过移动端回归。
+- **零构建、零框架**：没有打包步骤，推上 `main` 就是线上。
 
 ## 它是怎么跑起来的
 
+一个“外部 cron → GitHub Actions → 静态 JSON → Pages”的流水线：
+
 ```mermaid
 flowchart LR
-  A["外部 cron<br/>cron-job.org 00:50"] --> B["workflow_dispatch"]
-  B --> C["generate.js"]
-  C --> D["火山方舟 豆包 API"]
-  D --> E{"清洗 + 校验"}
-  E -->|不通过| F["Actions 标红<br/>退出码 1"]
-  E -->|通过| G["daily.json"]
-  G --> H["eval.js<br/>教研质检"]
+  A["外部 cron<br/>00:50 北京时间"] --> B["workflow_dispatch"]
+  B --> C["check.js 静态闸门"]
+  C --> D["generate.js 调豆包 API"]
+  D --> E{"清洗 + 结构校验"}
+  E -->|失败| F["带错误原因重试"]
+  F --> D
+  E -->|通过| G["daily.json / daily.js"]
+  G --> H["eval.js 七维质检"]
   H --> I["eval-report.json"]
-  G --> J["自动 commit 回 main"]
+  G --> J["bot 提交回 main"]
   I --> J
   J --> K["GitHub Pages"]
-  K --> L["index.html"]
-  L --> M["localStorage<br/>streak / wrongbook"]
+  K --> L["index.html 渲染"]
+  L --> M["localStorage<br/>打卡 / 错题 / 复习"]
 ```
 
-一句话：**一个手动触发的流水线把 AI 生成的 JSON 写进仓库，一个单页应用把它渲染出来。**
+一句话：**Actions 负责把内容生成并提交，Pages 负责把 JSON 渲染成学习页面。**
 
-## 文件地图
+### 质量与兜底
 
-| 文件 | 作用 | 改它的风险 |
+- `check.js`：提交前检查语法、`daily.json` 结构、七维评分契约、单文件约束；
+- `generate.js`：模型输出清洗、结构校验、原子写文件；校验/解析失败会带原因重试（首轮最多 3 次，重写最多 2 次）；
+- `eval.js`：七维教研评分（每项 1–5 分，满分 35），低于 **29/35**、句式硬伤或新维度低分会触发自动重写；
+- 失败时保留 `.daily-debug.json` 并上传 Actions artifact，避免“只看到 exit 1”；
+- 网络预检失败会 **20 秒内快速失败**，不再拖满 10 分钟；
+- 首次生成失败后，`retry` job 会等 90 秒换一台 runner **自动补跑一次**；两次都失败才需要人工补跑；
+- 每天由 bot 自动提交 `daily.json` / `daily.js` / `eval-report.json` / `vocab-log.json`。
+
+### 七维评分
+
+| 维度 | 看什么 |
+|---|---|
+| `vocabulary_match` | 10 个核心词是否全部出现在范文中，且不是初中基础词 |
+| `sentence_valid` | 长难句主谓宾拆解 / 第二分句 / 中文翻译是否准确 |
+| `exercise_accuracy` | 细节题答案是否唯一，解析与干扰项是否合理 |
+| `word_count` | 全文是否在 150–170 词 |
+| `difficulty_match` | 是否四级偏上，长短句比例是否合理 |
+| `template_ratio` | 模板句占比是否 ≤30% |
+| `vocab_coverage` | 超纲生词是否 ≤15 个，且都落在当天 vocabulary 中 |
+
+## 项目结构
+
+### 前端
+
+| 文件 | 作用 | 改动注意 |
 |---|---|---|
-| `index.html` | 全部前端。约 1800 行，CSS/JS 全内联，零外部依赖 | 改渲染函数必须同步 `daily.json` 结构 |
-| `generate.js` | 调模型、清洗输出、校验结构、原子写文件；生成后自动质检，<21 或句式硬伤重写 1 次 | 改 schema 必须同步 `validatePayload` |
-| `eval.js` | 教研主任 Prompt 给当日内容打分；由 `generate.js` 调用，也可手动重跑 | 改评分项要同步前端徽章 |
-| `eval-report.json` | 当日质检分（满分 35），由 Actions 生成 | 前端按 `date` 匹配，不匹配就隐藏 |
-| `daily.json` | 当日数据。**由 Actions 生成，不要手改** | 结构变化会让历史数据渲染失败 |
-| `vocab-log.json` | 历史词汇积累日志（按 date 幂等追加，机器人维护） | 手改会被下次生成覆盖；结构见 `HANDOFF.md` §3.5 |
-| `.github/workflows/daily.yml` | 定时任务 + 手动触发 | 动 node 版本 / cron 之前先读 `retro/LESSONS.md` |
-| `retro/` | 复盘系统，见下 | — |
+| `index.html` | 全部前端，CSS/JS 内联，零外部依赖、零构建 | 改渲染函数必须同步 `daily.json` 结构 |
+
+### 内容生成与质检
+
+| 文件 | 作用 | 改动注意 |
+|---|---|---|
+| `generate.js` | 调模型、清洗、校验、重试、原子写文件 | 改 schema 必须同步 `validatePayload` 与 Prompt 示例 |
+| `eval.js` | 七维教研质检；可被流水线调用，也可手动重跑 | 增减评分维度需同步前端徽章 |
+| `check.js` | 静态审核闸门 | 提交前执行 `npm run check` |
+| `daily.json` | 当日学习数据，由流水线生成 | **不要手改**；结构变化会让历史数据渲染异常 |
+| `daily.js` | 同一份数据的 `window.__DAILY__` 快照，供 `file://` 兜底 | 与 `daily.json` 同源，不要单独手改 |
+| `eval-report.json` | 当日质检报告（满分 35），前端按日期匹配 | — |
+| `vocab-log.json` | 历史词汇日志，按日期幂等追加 | 手改会被下次流水线覆盖 |
+
+### 工程配置
+
+| 文件 | 作用 |
+|---|---|
+| `.github/workflows/daily.yml` | 每日生成：闸门 → 生成 → 质检 → 提交；失败自动补跑一次 |
+| `.github/workflows/retro.yml` | 每周日生成周度复盘 |
+| `package.json` / `package-lock.json` | 依赖与脚本（运行时仅 `openai` 一个依赖） |
+| `.gitignore` | 忽略 `node_modules`、`.env`、临时调试文件 |
+
+## 开发方式
+
+这不是一次性生成的 Demo，而是用多 Agent 协作迭代出来的：
+
+- **内容模型**：豆包 / 火山方舟；
+- **工程协作**：DSH 负责任务拆解、后端与 CI，WorkBuddy 负责前端视觉与交互，豆包评审负责对抗性 QA 和发版前审查；
+- 每次大改都走 `check.js` + 浏览器冒烟 + 发版前 QA，过程记录在 `DEVLOG.md` 和 `retro/`。
 
 ## 三条不变量
 
-这三条是这个项目唯一的"强耦合"，改动前必须同时改三处，否则线上白屏。
+这三条是项目仅有的强耦合约束，改动前必须同步修改对应位置，否则线上白屏：
 
-1. **`daily.json` 的字段 = `index.html` 读的字段 = `validatePayload` 校验的字段。**
-2. **`index.html` 保持单文件、零依赖、零构建。** 这是刻意设计：没有打包步骤，
-   推上去就是线上，改完刷新就生效。不要为了"结构清晰"拆成模块。
-3. **所有日期一律走北京时间。** Actions runner 是 UTC。凡是用到"今天"的地方，
-   后端用 `todayInChina()`，前端用 `bjKey()`，禁止直接 `new Date().toISOString()`。
+1. **数据结构一致**：`daily.json` 的字段 = `index.html` 读取的字段 = `validatePayload` 校验的字段。
+2. **单文件原则**：`index.html` 始终保持单文件、零依赖、零构建。没有打包步骤，推上去就是线上；不要为了“结构清晰”拆成模块。
+3. **北京时间统一**：所有日期逻辑一律走北京时间。Actions runner 是 UTC，后端用 `todayInChina()`，前端用 `bjKey()`，禁止直接用 `new Date().toISOString()` 当日期。
 
-## 本地跑
+## 本地开发
+
+### 环境要求
+
+- Node.js 18 及以上（CI 固定 Node 20）
+- 一个可用的豆包 / 火山方舟 API Key
+
+### 安装
 
 ```bash
 npm ci
-# .env 里放 DOUBAO_API_KEY（已在 .gitignore 中，不会外泄）
-DOUBAO_API_KEY=xxx FORCE=1 npm run generate   # 生成 + 自动质检/重试
-DOUBAO_API_KEY=xxx npm run eval               # 只重跑质检（不重试，会覆盖报告）
-npm run check                                 # 改动审核：语法 / 结构 / 七维评分 / 单文件约束
 ```
 
-`FORCE=1` 会跳过"今天已生成"的幂等检查。不带它的定时任务永远幂等。
-`FORCE_RETRY=1` 可强制走一次重写，仅用于本地验证自纠错链路。
+### 配置密钥
 
-## 复盘与沉淀
+脚本**不会自动加载 `.env`**，请在当前 shell 中导出环境变量（`.env` 已被 `.gitignore` 忽略）：
 
-这个项目有两套互补的记录，**别混用**：
+```bash
+export DOUBAO_API_KEY=你的密钥
+export DOUBAO_MODEL=你的模型ID   # 可选，缺省使用脚本默认模型
+```
+
+Windows PowerShell：
+
+```powershell
+$env:DOUBAO_API_KEY = "你的密钥"
+$env:DOUBAO_MODEL = "你的模型ID"
+```
+
+### 常用命令
+
+```bash
+# 生成当日内容 + 自动质检 / 重试
+FORCE=1 npm run generate
+
+# 仅重跑当日质检（不重试，直接覆盖报告）
+npm run eval
+
+# 静态审核：语法 / 结构 / 七维评分 / 单文件约束
+npm run check
+```
+
+参数说明：
+
+- `FORCE=1`：跳过“今天已生成”的幂等检查，强制重新生成；
+- `FORCE_RETRY=1`：强制走一次重写流程，仅用于本地验证自纠错链路。
+
+### 本地预览
+
+不要直接双击 `file://` 打开：`fetch` 会被 CORS 拦截，质量徽章不显示。用 HTTP 服务：
+
+```bash
+npx serve .
+# 或
+python -m http.server 8080
+```
+
+## 文档与复盘
 
 | 文件 | 回答的问题 | 什么时候看 |
 |---|---|---|
+| `DEVLOG.md` | 项目是怎么一步步长出来的？ | 接手 / 发版前 / 提交大改动前 |
 | `retro/LESSONS.md` | 下次怎么不再踩？ | **改代码前**，尤其动 CI / 网络 / 时间 |
-| `retro/weeks/` | 这周哪一次修得最冤？ | 每周日，5 分钟 |
-| `DEVLOG.md` | 这个项目是怎么一步步长出来的？ | 接手 / 发版前；提交大改动前 |
-| `docs/LEARNING.md` | 我到底会了什么？有没有证据？ | 想不起来某处为什么这么写时；面试前 |
-| `docs/INTERVIEW.md` | 怎么把经历讲成故事？ | 面试前 |
-| `docs/PRD.md` | 为什么做、给谁做、不做什么、怎么算成功？ | 改功能前；面试前 |
+| `retro/weeks/` | 这周哪次修得最冤？ | 每周回顾 |
+| `docs/LEARNING.md` | 我到底会了什么？有没有证据？ | 面试前 / 想不起设计缘由时 |
+| `docs/INTERVIEW.md` | 怎么把项目经历讲成故事？ | 面试前 |
+| `docs/PRD.md` | 为什么做、给谁做、不做什么？ | 产品背景；注意这是 **v0.2 历史稿**，评分口径仍是旧的 5 维 / 25 分，当前契约以 README + 代码为准 |
+| `AGENTS.md` | 给 AI / 协作者的硬性开发规则 | 多人或 AI 协作开发时 |
 
-`retro/EXAMPLE-WEEK.md` 是一份手写的样板，说明「一份能用的复盘」长什么样。
-`retro/weeks/` 由机器独占，每次运行覆盖同名周 —— 手写的东西不要放进去。
+## 已知边界
 
-前两个是**失败驱动**：从踩过的坑倒推规则，只增不改。
-`DEVLOG.md` 是**演进记录**：按版本写清 Feature / Bugfix / Refactor。
-`docs/LEARNING.md`、`docs/INTERVIEW.md`、`docs/PRD.md` 是**能力与产品驱动**：从代码证据正推掌握程度，诚实标注边界。
+- **AI 生成内容**：文章与题目由模型生成，虽有结构校验和七维质检，仍可能有语言或事实瑕疵；发现后可以点右下角反馈。
+- **纯静态、无后端**：没有账号系统、云同步或服务端数据库；换浏览器 / 清缓存会丢本地进度。
+- **第三方依赖**：移动端发音依赖有道 `dictvoice` 公共接口；反馈依赖 Web3Forms；访问量依赖 Abacus；任何第三方不可用都不影响核心阅读流程，但对应功能会降级。
+- **Web3Forms key**：前端使用的是 Web3Forms 公开表单 key，不是服务端密钥；本地 24 小时防刷只能挡住普通用户，不能替代服务端风控。
+- **CI 网络**：GitHub 托管 runner 到火山方舟中国区接口偶发不稳定；已有 fail-fast、12 分钟超时和一次自动补跑，但两次都失败时仍需人工补跑。
+- **没有自动化 UI 测试**：目前以 `check.js` + 浏览器冒烟 + 真机回归为主，移动端滑动 / 发音仍建议发版前手动过一遍。
 
-**提交前规则**：大的 Feature / Bugfix / Refactor 必须先更新 `DEVLOG.md`，再和代码一起 commit（见 `AGENTS.md` 硬性规则 7）。
+## 提交规范
 
-设计原则：**机器负责提议，人只做一步合并。** 复盘不是为了留档，是为了让下一个坑更早被发现。
+- 大的 Feature / Bugfix / Refactor 必须先更新 `DEVLOG.md`，再与代码放在同一次提交（见 `AGENTS.md` 规则 7）。
+- 提交信息前缀：`feat:` / `fix:` / `ci:` / `chore:` / `docs:` / `refactor:`，一行说清做了什么。
+- 设计原则：**机器负责提议，人只做一步合并。**
+
+---
+
+如果这个项目对你有帮助，欢迎在 Issues 里提建议；也欢迎直接打开线上页面，先读今天这一篇。

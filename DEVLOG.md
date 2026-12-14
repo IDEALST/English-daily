@@ -4,6 +4,12 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.4] - 2026-12-14
+
+- Docs: 重写仓库主页 README，按当前架构补充功能、七维质检、CI 自动补跑、本地开发、数据不变量、已知边界与 AI 内容声明；合并多 Agent 协作说明。
+- Chore: `.gitignore` 忽略本地 `HANDOFF.md`，避免本机路径/协作细节误推到公开仓库。
+- Note: `docs/PRD.md` 仍是 v0.2 历史稿（旧的 5 维 / 25 分口径），README 已明确标注；是否归档/删除待确认。
+
 ## [v0.6.3] - 2026-12-14
 
 - CI: `generate` 失败后自动补跑一次。`daily.yml` 新增 `retry` job（`needs: generate`、`if: failure()`），等待 90 秒后换一台 runner 重新预检/生成/提交；只补一次，不递归、不循环。
@@ -131,7 +137,8 @@
 | v0.6.0 | 内容质量 | 话题轮换 + 7 维质检 + 主词 28px |
 | v0.6.1 | 兜底 | badge 满分兜底 35 + 三谓语拆解 Prompt |
 | v0.6.2 | 校验/网络 | 校验失败重试 + 空 object 兜底 + 网络 fail-fast |
-| v0.6.3 | 本次变更 | 生成失败自动补跑一次（retry job） |
+| v0.6.3 | CI 兜底 | 生成失败自动补跑一次（retry job） |
+| v0.6.4 | 本次变更 | README 重写 + 忽略本地 HANDOFF |
 
 ## 已知边界（不阻塞）
 
