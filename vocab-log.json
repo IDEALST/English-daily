@@ -298,5 +298,105 @@
       "limit",
       "threshold"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "outline",
+    "meaning": "n. 提纲，概要",
+    "phrase": "review outline",
+    "synonyms": [
+      "summary",
+      "draft"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "sort",
+    "meaning": "v. 整理，分类",
+    "phrase": "sort out study materials",
+    "synonyms": [
+      "organize",
+      "categorize"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "urge",
+    "meaning": "v. 敦促，力劝",
+    "phrase": "urge sb. to do sth.",
+    "synonyms": [
+      "persuade",
+      "encourage"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "broad",
+    "meaning": "adj. 宽泛的，广泛的",
+    "phrase": "broad textbook points",
+    "synonyms": [
+      "wide",
+      "general"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "weak spot",
+    "meaning": "n. 薄弱项，弱点",
+    "phrase": "one's weak spots in study",
+    "synonyms": [
+      "weakness",
+      "vulnerability"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "tricky",
+    "meaning": "adj. 易出错的，难处理的",
+    "phrase": "tricky word pairs",
+    "synonyms": [
+      "confusing",
+      "puzzling"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "emphasize",
+    "meaning": "v. 强调，着重指出",
+    "phrase": "emphasize key points in lectures",
+    "synonyms": [
+      "stress",
+      "highlight"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "tight",
+    "meaning": "adj. 时间紧的，紧凑的",
+    "phrase": "tight exam schedule",
+    "synonyms": [
+      "cramped",
+      "compressed"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "active recall",
+    "meaning": "n. 主动回忆（记忆方法）",
+    "phrase": "active recall process",
+    "synonyms": [
+      "retrieval practice",
+      "active retrieval"
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "word": "targeted",
+    "meaning": "adj. 有针对性的",
+    "phrase": "targeted review plan",
+    "synonyms": [
+      "focused",
+      "specific"
+    ]
   }
 ]

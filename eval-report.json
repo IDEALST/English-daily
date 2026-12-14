@@ -1,35 +1,33 @@
 {
   "ok": true,
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-14T03:05:58.775Z",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-14T16:53:44.319Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 3,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 5
   },
-  "total": 35,
+  "total": 33,
   "max": 35,
-  "suggestions": "可在长难句拆解中补充定语从句“they hate”的成分说明，让语法解析更清晰完整。",
+  "suggestions": "修正长难句拆解的成分标注错误，明确keep的宾语属性，区分主句与定语从句的谓语。",
   "evidence": {
-    "essayWordCount": 152,
+    "essayWordCount": 158,
     "vocabularyCount": 10,
-    "missingWords": [
-      "boundary"
-    ],
+    "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 13,
-      "short15": 12,
+      "sentenceCount": 12,
+      "short15": 11,
       "long30": 1,
       "shortRatio": 0.92,
-      "avgWords": 11.7,
+      "avgWords": 13.2,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -42,6 +40,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 35,
-  "final_total": 35
+  "draft_total": 33,
+  "final_total": 33
 }

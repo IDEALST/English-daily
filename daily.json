@@ -1,194 +1,194 @@
 {
   "article": {
     "topic": {
-      "zh": "拒绝刻意合群：校园社交中的个人边界",
-      "en": "Rejecting Forced Socializing: Personal Boundaries in Campus Interactions"
+      "zh": "期末备考中AI复习提纲的合理使用",
+      "en": "Rational Use of AI-Generated Review Outlines During Final Exam Prep"
     },
     "paragraphs": [
       {
-        "en": "Last month, I turned down a weekend movie invite from my roommates. They later joked I was “too cold to fit in the group”. I did not feel guilty about the choice, though. I needed the time to finish my pending lab report.",
-        "zh": "上个月，我拒绝了室友发出的周末看电影邀约。他们后来开玩笑说我“太冷淡，融不进集体”。但我完全没为这个选择感到愧疚。我需要这段时间完成待提交的实验报告。"
+        "en": "Last week, my deskmate shared an AI-generated review outline for our final English exam. He claimed it saved him two hours of note-sorting work. He urged me to use it directly instead of rereading thick textbook chapters. Even our class monitor used the same tool last semester.",
+        "zh": "上周，我的同桌给我发了一份为英语期末考生成的AI复习提纲。他说这份提纲帮他省了两小时整理笔记的时间。他劝我别再翻厚厚的课本，直接用这份资料。就连我们班长上学期也用了同款工具。"
       },
       {
-        "en": "Is forced socializing really the only way to stay connected? Many peers argue that constant group activities prevent future isolation. They value group harmony over individual comfort. They say no one will lend a hand during busy exam weeks.",
-        "zh": "难道刻意社交真的是维系关系的唯一方式吗？很多同学认为，频繁参与集体活动能避免日后被孤立。他们看重集体和谐，胜过个人舒适。他们说，要是不合群，期末周忙碌时没人会伸手帮忙。"
+        "en": "Can a machine know exactly what I struggle to remember? Most AI outlines cover broad textbook points, not my weak spots. It misses the tricky word pairs I mixed up in last month’s quiz. It also ignores the core grammar rules our teacher emphasized in lectures.",
+        "zh": "机器能精准知道我记不住的知识点吗？大多数AI提纲只覆盖课本的宽泛考点，抓不住我的知识薄弱项。它漏掉了我上月测验里反复搞混的易混词对。它也忽略了老师在课上反复强调的核心语法规则。"
       },
       {
-        "en": "I have seen classmates drag themselves to group hotpot dinners they hate, forcing fake laughter for hours just to avoid a short, awkward silence when meeting in the dorm hallway later. Most such plans end with repetitive, meaningless small talk. These empty interactions never build real, reliable long-term bonds. True care grows from mutual respect, not forced presence. We can stay kind to others without erasing our own personal boundaries.",
-        "zh": "我见过同学硬着头皮参加自己根本不喜欢的集体火锅局，强装笑脸好几个小时，就为了之后在宿舍走廊碰见时，不会陷入短暂的尴尬沉默。这类聚会大多只充斥着重复、无意义的闲聊。这类空洞的互动根本建立不起可靠的长期关系。真正的关心源于相互尊重，而非刻意的在场。我们可以对他人友善，同时不必抹掉自己的个人边界。"
+        "en": "Of course, saving review time matters for tight exam schedules. If I only feed the AI my past quiz mistakes and skipped note fragments, it can cut my review time and keep the active recall process that locks knowledge in memory. We do not have to choose between speed and deep learning. A small input of personal, targeted notes makes the AI tool truly useful.",
+        "zh": "当然，在紧张的考试日程里，节省复习时间是很重要的。如果我只把过往测验的错题和零散的缺漏笔记输入AI，它就能帮我缩短复习时间，还能保留那种把知识牢牢锁在记忆里的主动回忆过程。我们不必在复习速度和深度学习之间做非此即彼的选择。少量有针对性的个人笔记输入，就能让AI工具真正发挥作用。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "pending",
-      "meaning": "adj. 待处理的，未完成的",
-      "phrase": "pending lab report",
-      "phrase_zh": "待完成的实验报告",
-      "example": "I stayed up late to finish my pending reading assignment.",
-      "example_zh": "我熬夜完成了待处理的阅读作业。",
+      "word": "outline",
+      "meaning": "n. 提纲，概要",
+      "phrase": "review outline",
+      "phrase_zh": "复习提纲",
+      "example": "Many students draft a clear outline before writing a term paper.",
+      "example_zh": "很多学生在写学期论文前会先拟一份清晰的提纲",
       "synonyms": [
-        "unfinished",
-        "unresolved"
+        "summary",
+        "draft"
       ]
     },
     {
-      "word": "fit in",
-      "meaning": "phrasal verb. 融入，适应新环境",
-      "phrase": "fit in the group",
-      "phrase_zh": "融入集体",
-      "example": "It takes freshmen a month to fit in the new campus environment.",
-      "example_zh": "大一新生需要一个月才能适应新的校园环境。",
+      "word": "sort",
+      "meaning": "v. 整理，分类",
+      "phrase": "sort out study materials",
+      "phrase_zh": "整理学习资料",
+      "example": "She spends 20 minutes sorting out her daily class notes after school.",
+      "example_zh": "她每天放学后花20分钟整理课堂笔记",
       "synonyms": [
-        "integrate",
-        "assimilate"
+        "organize",
+        "categorize"
       ]
     },
     {
-      "word": "socializing",
-      "meaning": "n. 社交，交际",
-      "phrase": "forced socializing",
-      "phrase_zh": "刻意社交",
-      "example": "Extroverts often gain energy from regular socializing with peers.",
-      "example_zh": "外向的人通常从和同伴的日常社交中获得能量。",
+      "word": "urge",
+      "meaning": "v. 敦促，力劝",
+      "phrase": "urge sb. to do sth.",
+      "phrase_zh": "力劝某人做某事",
+      "example": "My professor urged me to submit my research proposal before the deadline.",
+      "example_zh": "我的教授力劝我在截止日期前提交研究计划",
       "synonyms": [
-        "mingling",
-        "interacting"
+        "persuade",
+        "encourage"
       ]
     },
     {
-      "word": "constant",
-      "meaning": "adj. 频繁的，持续的",
-      "phrase": "constant group activities",
-      "phrase_zh": "频繁的集体活动",
-      "example": "Constant feedback helps students adjust their learning pace quickly.",
-      "example_zh": "持续的反馈能帮助学生快速调整学习节奏。",
+      "word": "broad",
+      "meaning": "adj. 宽泛的，广泛的",
+      "phrase": "broad textbook points",
+      "phrase_zh": "课本中的宽泛考点",
+      "example": "The exam will not test only broad facts, but also detailed case analysis.",
+      "example_zh": "考试不会只考宽泛的事实，也会考察详细的案例分析",
       "synonyms": [
-        "frequent",
-        "regular"
+        "wide",
+        "general"
       ]
     },
     {
-      "word": "harmony",
-      "meaning": "n. 和谐，融洽",
-      "phrase": "group harmony",
-      "phrase_zh": "集体氛围和谐",
-      "example": "Small polite gestures can promote harmony among dorm roommates.",
-      "example_zh": "微小的礼貌举动能促进宿舍室友间的和谐。",
+      "word": "weak spot",
+      "meaning": "n. 薄弱项，弱点",
+      "phrase": "one's weak spots in study",
+      "phrase_zh": "学习上的薄弱项",
+      "example": "Regular practice tests can help you locate your weak spots efficiently.",
+      "example_zh": "定期做模拟测试能帮你高效找到自己的学习薄弱项",
       "synonyms": [
-        "cohesion",
-        "rapport"
+        "weakness",
+        "vulnerability"
       ]
     },
     {
-      "word": "drag",
-      "meaning": "v. 勉强（自己）去，硬拖着",
-      "phrase": "drag oneself to",
-      "phrase_zh": "硬着头皮去做某事",
-      "example": "Many students drag themselves to 8 a.m. classes on cold winter days.",
-      "example_zh": "寒冬里很多学生硬着头皮去上早八的课。",
+      "word": "tricky",
+      "meaning": "adj. 易出错的，难处理的",
+      "phrase": "tricky word pairs",
+      "phrase_zh": "易混易错的词组",
+      "example": "English learners often struggle with tricky phrasal verbs in daily use.",
+      "example_zh": "英语学习者在日常使用中经常被易混的短语动词难住",
       "synonyms": [
-        "force oneself",
-        "haul oneself"
+        "confusing",
+        "puzzling"
       ]
     },
     {
-      "word": "awkward",
-      "meaning": "adj. 尴尬的",
-      "phrase": "awkward silence",
-      "phrase_zh": "尴尬的沉默",
-      "example": "An awkward silence fell when no one knew how to answer the question.",
-      "example_zh": "没人知道怎么回答问题时，现场陷入了尴尬的沉默。",
+      "word": "emphasize",
+      "meaning": "v. 强调，着重指出",
+      "phrase": "emphasize key points in lectures",
+      "phrase_zh": "在讲座中强调重点",
+      "example": "Our coach always emphasizes the importance of warm-up before exercise.",
+      "example_zh": "我们的教练总是强调运动前热身的重要性",
       "synonyms": [
-        "embarrassing",
-        "uncomfortable"
+        "stress",
+        "highlight"
       ]
     },
     {
-      "word": "reliable",
-      "meaning": "adj. 可靠的，可信赖的",
-      "phrase": "reliable long-term bonds",
-      "phrase_zh": "可靠的长期关系",
-      "example": "Building reliable study partners makes exam review much easier.",
-      "example_zh": "找到可靠的学习搭子会让期末复习轻松很多。",
+      "word": "tight",
+      "meaning": "adj. 时间紧的，紧凑的",
+      "phrase": "tight exam schedule",
+      "phrase_zh": "紧张的考试日程",
+      "example": "Most students feel overwhelmed by the tight end-of-semester schedule.",
+      "example_zh": "大多数学生对期末紧凑的日程感到压力很大",
       "synonyms": [
-        "trustworthy",
-        "dependable"
+        "cramped",
+        "compressed"
       ]
     },
     {
-      "word": "mutual",
-      "meaning": "adj. 相互的，彼此的",
-      "phrase": "mutual respect",
-      "phrase_zh": "互相尊重",
-      "example": "Mutual understanding is the foundation of any close friendship.",
-      "example_zh": "相互理解是任何亲密友谊的基础。",
+      "word": "active recall",
+      "meaning": "n. 主动回忆（记忆方法）",
+      "phrase": "active recall process",
+      "phrase_zh": "主动回忆过程",
+      "example": "Psychologists confirm that active recall is more effective than passive rereading.",
+      "example_zh": "心理学家证实，主动回忆比被动重读更有效",
       "synonyms": [
-        "reciprocal",
-        "shared"
+        "retrieval practice",
+        "active retrieval"
       ]
     },
     {
-      "word": "boundary",
-      "meaning": "n. 边界，界限",
-      "phrase": "personal boundaries",
-      "phrase_zh": "个人边界",
-      "example": "College students should learn to set clear personal boundaries with others.",
-      "example_zh": "大学生应该学会和他人划清清晰的个人边界。",
+      "word": "targeted",
+      "meaning": "adj. 有针对性的",
+      "phrase": "targeted review plan",
+      "phrase_zh": "针对性的复习计划",
+      "example": "A targeted review plan helps you avoid wasting time on mastered content.",
+      "example_zh": "一份有针对性的复习计划能帮你避免在已经掌握的内容上浪费时间",
       "synonyms": [
-        "limit",
-        "threshold"
+        "focused",
+        "specific"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "I have seen classmates drag themselves to group hotpot dinners they hate, forcing fake laughter for hours just to avoid a short, awkward silence when meeting in the dorm hallway later.",
+    "sentence": "If I only feed the AI my past quiz mistakes and skipped note fragments, it can cut my review time and keep the active recall process that locks knowledge in memory.",
     "breakdown": {
-      "subject": "I",
-      "verb": "have seen",
-      "object": "classmates",
-      "rest": "宾语补足语：drag themselves to group hotpot dinners they hate；伴随状语：forcing fake laughter for hours just to avoid a short, awkward silence when meeting in the dorm hallway later"
+      "subject": "it（指代适配了个人学习数据的AI复习工具）",
+      "verb": "can cut",
+      "object": "my review time",
+      "rest": "包含if引导的条件状语从句：If I only feed the AI my past quiz mistakes and skipped note fragments"
     },
     "secondClause": {
-      "subject": "classmates",
-      "verb": "drag",
-      "adverbial": "状语：to group hotpot dinners they hate；伴随状语：forcing fake laughter for hours just to avoid a short, awkward silence when meeting in the dorm hallway later"
+      "subject": "it（与主句主语一致，承接指代AI复习工具）",
+      "verb": "keep",
+      "adverbial": "宾语：the active recall process that locks knowledge in memory；第三谓语：locks；宾语：knowledge；状语：in memory"
     },
-    "zh": "我见过同学硬着头皮参加自己根本不喜欢的集体火锅局，强装笑脸好几个小时，就为了之后在宿舍走廊碰见时，不会陷入短暂的尴尬沉默。"
+    "zh": "如果我只把过往测验的错题和零散的缺漏笔记输入AI，它就能帮我缩短复习时间，还能保留那种把知识牢牢锁在记忆里的主动回忆过程。"
   },
   "grammar": {
-    "point": "现在分词作伴随状语，表主语同时进行的次要动作",
-    "explanation": "这句话里的forcing（强装笑脸）的逻辑主语是前面提到的classmates，和“drag themselves to dinners”的动作同时发生，用来补充说明同学参加不喜欢的聚餐时的状态，不用额外加并列从句让句子更紧凑。",
-    "example": "Many students sit in campus libraries cramming for exams, sipping cold coffee to stay awake through the afternoon."
+    "point": "that引导限制性定语从句，在从句中作主语指代先行词process",
+    "explanation": "在这个句子里，that紧跟在先行词active recall process后面，代替process在定语从句中充当主语，说明这个过程的作用是把知识牢牢记在记忆里，避免句子拆分后显得零散。",
+    "example": "The study method that helps students remember new words quickly is worth promoting."
   },
   "detailQuestions": [
     {
-      "question": "Why did the author turn down the roommates' movie invite?",
+      "question": "What did the author's deskmate do last week?",
       "options": [
-        "A. He disliked all the movies his roommates preferred",
-        "B. He needed time to finish his pending lab report",
-        "C. He was angry about the roommates' cold jokes",
-        "D. He wanted to stay alone to avoid group conflicts"
+        "A. He shared an AI-generated English review outline with the author.",
+        "B. He used AI to write his final English exam paper.",
+        "C. He asked the author to help him sort out his textbook notes.",
+        "D. He recommended a popular review book to the class monitor."
       ],
-      "answer": "B",
-      "explanation": "原文第一段明确提到作者拒绝邀约是为了完成待处理的实验报告，对应选项B。选项A属于无中生有，作者从未提及讨厌室友选的电影；选项C与原文相悖，作者明确表示没有为自己的选择感到愧疚，并非生气玩笑；选项D属于过度脑补，作者只是需要时间完成学业任务，并非刻意逃避冲突。"
+      "answer": "A",
+      "explanation": "正确选项为A，对应第一段首句提到的同桌上周给作者分享AI生成的英语复习提纲的内容。B选项属于无中生有，原文仅提到提纲用于期末复习，没有涉及用AI写考试试卷；C选项信息错位，原文是同桌劝作者直接使用AI提纲，而非请求作者帮忙整理笔记；D选项错误，原文提到班长也使用同款AI工具，并非同桌给班长推荐复习书，是常见的脑补陷阱。"
     },
     {
-      "question": "What belief do peers who value group harmony hold?",
+      "question": "What is the author's suggested way to use the AI review tool?",
       "options": [
-        "A. Forced socializing is the only way to stay connected to others",
-        "B. Constant group activities help avoid future social isolation",
-        "C. Personal comfort matters more than group cohesion",
-        "D. No one will help others finish lab reports later"
+        "A. Use the AI outline directly without any personal adjustment.",
+        "B. Feed the AI personal quiz mistakes and note fragments to generate tailored content.",
+        "C. Stop using AI tools completely to focus on textbook rereading.",
+        "D. Let the AI replace all active review activities to save maximum time."
       ],
       "answer": "B",
-      "explanation": "原文第二段提到看重集体和谐的同学认为，频繁参与集体活动能避免日后被孤立，对应选项B。选项A是作者提出的反问，并非这类同学的核心论点；选项C与原文中“看重集体和谐高于个人舒适”的表述完全相反；选项D属于过度延伸，原文提到的是忙碌的考试周可能没人帮忙，并非特指协助完成实验报告。"
+      "explanation": "正确选项为B，对应文中长句提到的给AI输入个人错题和零散笔记的适配使用方法。A选项与原文观点相悖，作者明确指出无调整的通用AI提纲存在抓不住个人薄弱点的盲区；C选项属于过度解读，作者并未完全否定AI工具的价值，只是反对无个人输入的使用方式；D选项违背原文核心立场，作者强调要保留主动回忆的知识巩固过程，并非让AI完全替代所有复习活动，是常见的极端化陷阱。"
     }
   ],
   "translation": {
-    "zh": "上个月，我拒绝了室友发出的周末看电影邀约。",
-    "en": "Last month, I turned down a weekend movie invite from my roommates."
+    "zh": "我们不必在复习速度和深度学习之间做非此即彼的选择。",
+    "en": "We do not have to choose between speed and deep learning."
   },
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-14T03:04:44.380Z"
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-14T16:52:33.866Z"
 }
