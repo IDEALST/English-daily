@@ -1,194 +1,191 @@
 {
   "article": {
     "topic": {
-      "zh": "期末备考中AI复习提纲的合理使用",
-      "en": "Rational Use of AI-Generated Review Outlines During Final Exam Prep"
+      "zh": "算法推送的技能类短视频对图书馆自习的干扰",
+      "en": "Algorithmic Skill-Ad Reels Disrupting Library Study Plans"
     },
     "paragraphs": [
       {
-        "en": "Last week, my deskmate shared an AI-generated review outline for our final English exam. He claimed it saved him two hours of note-sorting work. He urged me to use it directly instead of rereading thick textbook chapters. Even our class monitor used the same tool last semester.",
-        "zh": "上周，我的同桌给我发了一份为英语期末考生成的AI复习提纲。他说这份提纲帮他省了两小时整理笔记的时间。他劝我别再翻厚厚的课本，直接用这份资料。就连我们班长上学期也用了同款工具。"
+        "en": "I was sitting at my regular library desk last Tuesday. I pulled out my phone to check a term paper deadline. The screen popped up a 60-second reel titled “Must-Have Skills for College Seniors”. Do these targeted pushes actually serve our real needs?",
+        "zh": "上周二我正坐在图书馆常坐的位置上。我掏出手机查看课程论文的提交截止日期。屏幕弹出一条60秒的短视频，标题是“大四学生必备技能”。这些精准推送真的符合我们的实际需求吗？"
       },
       {
-        "en": "Can a machine know exactly what I struggle to remember? Most AI outlines cover broad textbook points, not my weak spots. It misses the tricky word pairs I mixed up in last month’s quiz. It also ignores the core grammar rules our teacher emphasized in lectures.",
-        "zh": "机器能精准知道我记不住的知识点吗？大多数AI提纲只覆盖课本的宽泛考点，抓不住我的知识薄弱项。它漏掉了我上月测验里反复搞混的易混词对。它也忽略了老师在课上反复强调的核心语法规则。"
+        "en": "Many of my roommates defend these algorithmic pushes. They say the clips cut down time spent searching for useful, hard-to-find courses. But these pushes only track our past click behavior, so they rarely notice that I am currently buried in reviewing for a calculus midterm, not spending time screening irrelevant career development courses. One friend even signed up for a paid Python course after watching three such clips. He barely has time to attend the weekly classes now.",
+        "zh": "我的很多室友会为这类算法推送辩护。他们说这类短视频能帮人节省寻找小众实用课程的时间。但这类推送只会追踪我们过往的点击行为，根本注意不到我此刻正埋头准备微积分期中考试，根本没空筛选不相关的职业发展课程。有个朋友连刷三条这类视频后甚至报了付费Python课。他现在连每周的固定上课时间都挤不出来。"
       },
       {
-        "en": "Of course, saving review time matters for tight exam schedules. If I only feed the AI my past quiz mistakes and skipped note fragments, it can cut my review time and keep the active recall process that locks knowledge in memory. We do not have to choose between speed and deep learning. A small input of personal, targeted notes makes the AI tool truly useful.",
-        "zh": "当然，在紧张的考试日程里，节省复习时间是很重要的。如果我只把过往测验的错题和零散的缺漏笔记输入AI，它就能帮我缩短复习时间，还能保留那种把知识牢牢锁在记忆里的主动回忆过程。我们不必在复习速度和深度学习之间做非此即彼的选择。少量有针对性的个人笔记输入，就能让AI工具真正发挥作用。"
+        "en": "Small adjustments can fix this mismatch. We can turn off personalized recommendation settings during library study time. We can also block skill-ad tags when we focus on urgent review tasks. These pushes will never replace our own clear study priorities.",
+        "zh": "小小的调整就能解决这种供需错位。我们可以在图书馆自习时关掉个性化推荐设置。我们也可以在专注处理紧急复习任务时屏蔽技能类广告标签。这类推送永远无法替代我们自己清晰的学习优先级。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "outline",
-      "meaning": "n. 提纲，概要",
-      "phrase": "review outline",
-      "phrase_zh": "复习提纲",
-      "example": "Many students draft a clear outline before writing a term paper.",
-      "example_zh": "很多学生在写学期论文前会先拟一份清晰的提纲",
-      "synonyms": [
-        "summary",
-        "draft"
-      ]
-    },
-    {
-      "word": "sort",
-      "meaning": "v. 整理，分类",
-      "phrase": "sort out study materials",
-      "phrase_zh": "整理学习资料",
-      "example": "She spends 20 minutes sorting out her daily class notes after school.",
-      "example_zh": "她每天放学后花20分钟整理课堂笔记",
-      "synonyms": [
-        "organize",
-        "categorize"
-      ]
-    },
-    {
-      "word": "urge",
-      "meaning": "v. 敦促，力劝",
-      "phrase": "urge sb. to do sth.",
-      "phrase_zh": "力劝某人做某事",
-      "example": "My professor urged me to submit my research proposal before the deadline.",
-      "example_zh": "我的教授力劝我在截止日期前提交研究计划",
-      "synonyms": [
-        "persuade",
-        "encourage"
-      ]
-    },
-    {
-      "word": "broad",
-      "meaning": "adj. 宽泛的，广泛的",
-      "phrase": "broad textbook points",
-      "phrase_zh": "课本中的宽泛考点",
-      "example": "The exam will not test only broad facts, but also detailed case analysis.",
-      "example_zh": "考试不会只考宽泛的事实，也会考察详细的案例分析",
-      "synonyms": [
-        "wide",
-        "general"
-      ]
-    },
-    {
-      "word": "weak spot",
-      "meaning": "n. 薄弱项，弱点",
-      "phrase": "one's weak spots in study",
-      "phrase_zh": "学习上的薄弱项",
-      "example": "Regular practice tests can help you locate your weak spots efficiently.",
-      "example_zh": "定期做模拟测试能帮你高效找到自己的学习薄弱项",
-      "synonyms": [
-        "weakness",
-        "vulnerability"
-      ]
-    },
-    {
-      "word": "tricky",
-      "meaning": "adj. 易出错的，难处理的",
-      "phrase": "tricky word pairs",
-      "phrase_zh": "易混易错的词组",
-      "example": "English learners often struggle with tricky phrasal verbs in daily use.",
-      "example_zh": "英语学习者在日常使用中经常被易混的短语动词难住",
-      "synonyms": [
-        "confusing",
-        "puzzling"
-      ]
-    },
-    {
-      "word": "emphasize",
-      "meaning": "v. 强调，着重指出",
-      "phrase": "emphasize key points in lectures",
-      "phrase_zh": "在讲座中强调重点",
-      "example": "Our coach always emphasizes the importance of warm-up before exercise.",
-      "example_zh": "我们的教练总是强调运动前热身的重要性",
-      "synonyms": [
-        "stress",
-        "highlight"
-      ]
-    },
-    {
-      "word": "tight",
-      "meaning": "adj. 时间紧的，紧凑的",
-      "phrase": "tight exam schedule",
-      "phrase_zh": "紧张的考试日程",
-      "example": "Most students feel overwhelmed by the tight end-of-semester schedule.",
-      "example_zh": "大多数学生对期末紧凑的日程感到压力很大",
-      "synonyms": [
-        "cramped",
-        "compressed"
-      ]
-    },
-    {
-      "word": "active recall",
-      "meaning": "n. 主动回忆（记忆方法）",
-      "phrase": "active recall process",
-      "phrase_zh": "主动回忆过程",
-      "example": "Psychologists confirm that active recall is more effective than passive rereading.",
-      "example_zh": "心理学家证实，主动回忆比被动重读更有效",
-      "synonyms": [
-        "retrieval practice",
-        "active retrieval"
-      ]
-    },
-    {
       "word": "targeted",
-      "meaning": "adj. 有针对性的",
-      "phrase": "targeted review plan",
-      "phrase_zh": "针对性的复习计划",
-      "example": "A targeted review plan helps you avoid wasting time on mastered content.",
-      "example_zh": "一份有针对性的复习计划能帮你避免在已经掌握的内容上浪费时间",
+      "meaning": "adj. （信息、广告等）精准投放的，针对目标群体的",
+      "phrase": "targeted push/advertisement",
+      "phrase_zh": "精准投放的推送/广告",
+      "example": "The e-commerce platform shows targeted ads based on users’ past purchase records.",
+      "example_zh": "该电商平台会根据用户的过往购买记录展示精准投放的广告",
       "synonyms": [
-        "focused",
-        "specific"
+        "aimed",
+        "focused"
+      ]
+    },
+    {
+      "word": "defend",
+      "meaning": "v. 为……辩护，捍卫",
+      "phrase": "defend one’s choice/decision",
+      "phrase_zh": "为自己的选择/决定辩护",
+      "example": "Many college students defend their choice to pursue internships during holidays.",
+      "example_zh": "很多大学生为自己假期参加实习的选择辩护",
+      "synonyms": [
+        "justify",
+        "support"
+      ]
+    },
+    {
+      "word": "algorithmic",
+      "meaning": "adj. 算法的",
+      "phrase": "algorithmic recommendation",
+      "phrase_zh": "算法推荐",
+      "example": "Algorithmic recommendation has reshaped the way young people get information online.",
+      "example_zh": "算法推荐已经重塑了年轻人在线获取信息的方式",
+      "synonyms": []
+    },
+    {
+      "word": "cut down",
+      "meaning": "短语动词，削减，缩短（时间、成本等）",
+      "phrase": "cut down time/expense",
+      "phrase_zh": "缩短时间/减少开销",
+      "example": "Preparing a weekly study plan can cut down the time spent on last-minute review.",
+      "example_zh": "制定每周学习计划可以减少期末临时抱佛脚的时间",
+      "synonyms": [
+        "reduce",
+        "shorten"
+      ]
+    },
+    {
+      "word": "track",
+      "meaning": "v. 追踪，记录（行为、数据等）",
+      "phrase": "track user behavior/step count",
+      "phrase_zh": "追踪用户行为/记录步数",
+      "example": "The fitness app tracks users’ daily exercise data to build tailored workout plans.",
+      "example_zh": "这款健身应用会记录用户的每日运动数据，生成定制化的锻炼方案",
+      "synonyms": [
+        "monitor",
+        "trace"
+      ]
+    },
+    {
+      "word": "irrelevant",
+      "meaning": "adj. 不相关的，无关紧要的",
+      "phrase": "irrelevant information/detail",
+      "phrase_zh": "无关的信息/细节",
+      "example": "When writing a resume, remove irrelevant details that have no connection to the applied post.",
+      "example_zh": "写简历时，删掉和应聘岗位无关的细节",
+      "synonyms": [
+        "unrelated",
+        "unconnected"
+      ]
+    },
+    {
+      "word": "sign up for",
+      "meaning": "短语动词，报名参加（课程、活动等）",
+      "phrase": "sign up for a course/club",
+      "phrase_zh": "报名参加课程/社团",
+      "example": "I plan to sign up for the campus calligraphy club to practice my handwriting this semester.",
+      "example_zh": "这学期我打算报名参加校园书法社团，练一练我的字",
+      "synonyms": [
+        "enroll in",
+        "register for"
+      ]
+    },
+    {
+      "word": "mismatch",
+      "meaning": "n. 不匹配，错位",
+      "phrase": "supply-demand mismatch",
+      "phrase_zh": "供需错位",
+      "example": "There is a noticeable mismatch between the skills college students master and job market demands.",
+      "example_zh": "大学生掌握的技能和就业市场需求之间存在明显错位",
+      "synonyms": [
+        "discrepancy",
+        "imbalance"
+      ]
+    },
+    {
+      "word": "personalized",
+      "meaning": "adj. 个性化的，定制化的",
+      "phrase": "personalized recommendation/service",
+      "phrase_zh": "个性化推荐/服务",
+      "example": "The campus library offers personalized reading suggestions for students based on their major.",
+      "example_zh": "校园图书馆会根据学生的专业提供个性化的阅读建议",
+      "synonyms": [
+        "customized",
+        "tailored"
+      ]
+    },
+    {
+      "word": "priority",
+      "meaning": "n. 优先事项，最重要的事",
+      "phrase": "top priority",
+      "phrase_zh": "首要任务",
+      "example": "Getting enough sleep is the top priority for students during the final exam week.",
+      "example_zh": "期末周期间，充足睡眠是学生的首要任务",
+      "synonyms": [
+        "precedence",
+        "chief concern"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "If I only feed the AI my past quiz mistakes and skipped note fragments, it can cut my review time and keep the active recall process that locks knowledge in memory.",
+    "sentence": "But these pushes only track our past click behavior, so they rarely notice that I am currently buried in reviewing for a calculus midterm, not spending time screening irrelevant career development courses.",
     "breakdown": {
-      "subject": "it（指代适配了个人学习数据的AI复习工具）",
-      "verb": "can cut",
-      "object": "my review time",
-      "rest": "包含if引导的条件状语从句：If I only feed the AI my past quiz mistakes and skipped note fragments"
+      "subject": "these pushes",
+      "verb": "track",
+      "object": "our past click behavior",
+      "rest": "only（程度状语，修饰谓语track）"
     },
     "secondClause": {
-      "subject": "it（与主句主语一致，承接指代AI复习工具）",
-      "verb": "keep",
-      "adverbial": "宾语：the active recall process that locks knowledge in memory；第三谓语：locks；宾语：knowledge；状语：in memory"
+      "subject": "they",
+      "verb": "notice",
+      "adverbial": "状语：rarely；宾语：that I am currently buried in reviewing for a calculus midterm, not spending time screening irrelevant career development courses"
     },
-    "zh": "如果我只把过往测验的错题和零散的缺漏笔记输入AI，它就能帮我缩短复习时间，还能保留那种把知识牢牢锁在记忆里的主动回忆过程。"
+    "zh": "但这类推送只会追踪我们过往的点击行为，根本注意不到我此刻正埋头准备微积分期中考试，根本没空筛选不相关的职业发展课程。"
   },
   "grammar": {
-    "point": "that引导限制性定语从句，在从句中作主语指代先行词process",
-    "explanation": "在这个句子里，that紧跟在先行词active recall process后面，代替process在定语从句中充当主语，说明这个过程的作用是把知识牢牢记在记忆里，避免句子拆分后显得零散。",
-    "example": "The study method that helps students remember new words quickly is worth promoting."
+    "point": "that宾语从句中并列现在分词短语的省略结构（省略重复的主语与be动词，用not引导对比状态）",
+    "explanation": "这句话里that引导的宾语从句中，前后两个状态的主语都是I、都搭配be动词am，为了避免啰嗦，直接省略第二个状态里重复的“I am”，用not加现在分词spending引出和前面“埋头复习”相反的状态，让句子更紧凑。",
+    "example": "She is preparing for the campus speech contest, not practicing for the upcoming basketball match."
   },
   "detailQuestions": [
     {
-      "question": "What did the author's deskmate do last week?",
+      "question": "What was the writer doing when the skill-related reel appeared on his screen?",
       "options": [
-        "A. He shared an AI-generated English review outline with the author.",
-        "B. He used AI to write his final English exam paper.",
-        "C. He asked the author to help him sort out his textbook notes.",
-        "D. He recommended a popular review book to the class monitor."
-      ],
-      "answer": "A",
-      "explanation": "正确选项为A，对应第一段首句提到的同桌上周给作者分享AI生成的英语复习提纲的内容。B选项属于无中生有，原文仅提到提纲用于期末复习，没有涉及用AI写考试试卷；C选项信息错位，原文是同桌劝作者直接使用AI提纲，而非请求作者帮忙整理笔记；D选项错误，原文提到班长也使用同款AI工具，并非同桌给班长推荐复习书，是常见的脑补陷阱。"
-    },
-    {
-      "question": "What is the author's suggested way to use the AI review tool?",
-      "options": [
-        "A. Use the AI outline directly without any personal adjustment.",
-        "B. Feed the AI personal quiz mistakes and note fragments to generate tailored content.",
-        "C. Stop using AI tools completely to focus on textbook rereading.",
-        "D. Let the AI replace all active review activities to save maximum time."
+        "A. Reviewing calculus notes for an upcoming midterm",
+        "B. Checking the submission deadline of his term paper",
+        "C. Browsing short videos about essential college skills",
+        "D. Chatting with his roommates about course selection"
       ],
       "answer": "B",
-      "explanation": "正确选项为B，对应文中长句提到的给AI输入个人错题和零散笔记的适配使用方法。A选项与原文观点相悖，作者明确指出无调整的通用AI提纲存在抓不住个人薄弱点的盲区；C选项属于过度解读，作者并未完全否定AI工具的价值，只是反对无个人输入的使用方式；D选项违背原文核心立场，作者强调要保留主动回忆的知识巩固过程，并非让AI完全替代所有复习活动，是常见的极端化陷阱。"
+      "explanation": "B选项对应第一段中作者在图书馆掏手机查论文截止日期时弹出技能短视频的细节，为正确答案。A选项是作者被推送打断时的长期任务，并非视频弹出瞬间的动作，属于跨段偷换；C选项错误，作者并非主动浏览技能短视频，是被平台强制推送；D选项错误，作者当时独自在图书馆自习，没有和室友讨论选课。"
+    },
+    {
+      "question": "What solution does the writer recommend to reduce distraction from algorithmic pushes?",
+      "options": [
+        "A. Completely uninstall all short video applications",
+        "B. Block all course-related tags on social platforms",
+        "C. Turn off personalized recommendation settings during study",
+        "D. Sign up for more offline skill development courses"
+      ],
+      "answer": "C",
+      "explanation": "C选项对应第三段作者提出的“自习时关掉个性化推荐设置”的建议，为正确答案。A选项过于极端，文中只建议调整平台设置，并非卸载所有短视频应用；B选项偷换概念，作者建议屏蔽技能类广告标签，不是屏蔽所有课程相关标签；D选项和作者态度相反，作者不支持被推送诱导报名不需要的课程，并非建议多报线下技能课。"
     }
   ],
   "translation": {
-    "zh": "我们不必在复习速度和深度学习之间做非此即彼的选择。",
-    "en": "We do not have to choose between speed and deep learning."
+    "zh": "这类推送永远无法替代我们自己清晰的学习优先级。",
+    "en": "These pushes will never replace our own clear study priorities."
   },
-  "date": "2026-12-15",
-  "generatedAt": "2026-12-14T16:52:33.866Z"
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-15T16:52:44.603Z"
 }

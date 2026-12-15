@@ -398,5 +398,102 @@
       "focused",
       "specific"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "targeted",
+    "meaning": "adj. （信息、广告等）精准投放的，针对目标群体的",
+    "phrase": "targeted push/advertisement",
+    "synonyms": [
+      "aimed",
+      "focused"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "defend",
+    "meaning": "v. 为……辩护，捍卫",
+    "phrase": "defend one’s choice/decision",
+    "synonyms": [
+      "justify",
+      "support"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "algorithmic",
+    "meaning": "adj. 算法的",
+    "phrase": "algorithmic recommendation",
+    "synonyms": []
+  },
+  {
+    "date": "2026-12-16",
+    "word": "cut down",
+    "meaning": "短语动词，削减，缩短（时间、成本等）",
+    "phrase": "cut down time/expense",
+    "synonyms": [
+      "reduce",
+      "shorten"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "track",
+    "meaning": "v. 追踪，记录（行为、数据等）",
+    "phrase": "track user behavior/step count",
+    "synonyms": [
+      "monitor",
+      "trace"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "irrelevant",
+    "meaning": "adj. 不相关的，无关紧要的",
+    "phrase": "irrelevant information/detail",
+    "synonyms": [
+      "unrelated",
+      "unconnected"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "sign up for",
+    "meaning": "短语动词，报名参加（课程、活动等）",
+    "phrase": "sign up for a course/club",
+    "synonyms": [
+      "enroll in",
+      "register for"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "mismatch",
+    "meaning": "n. 不匹配，错位",
+    "phrase": "supply-demand mismatch",
+    "synonyms": [
+      "discrepancy",
+      "imbalance"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "personalized",
+    "meaning": "adj. 个性化的，定制化的",
+    "phrase": "personalized recommendation/service",
+    "synonyms": [
+      "customized",
+      "tailored"
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "word": "priority",
+    "meaning": "n. 优先事项，最重要的事",
+    "phrase": "top priority",
+    "synonyms": [
+      "precedence",
+      "chief concern"
+    ]
   }
 ]

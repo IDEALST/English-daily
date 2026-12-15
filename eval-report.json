@@ -1,33 +1,36 @@
 {
   "ok": true,
-  "date": "2026-12-15",
-  "generatedAt": "2026-12-14T16:53:44.319Z",
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-15T16:53:39.549Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 3,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
-    "vocab_coverage": 5
+    "vocab_coverage": 4
   },
-  "total": 33,
+  "total": 34,
   "max": 35,
-  "suggestions": "修正长难句拆解的成分标注错误，明确keep的宾语属性，区分主句与定语从句的谓语。",
+  "suggestions": "可将文中未列入词汇表的reel、calculus补充至生词列表，完善词汇覆盖。",
   "evidence": {
-    "essayWordCount": 158,
+    "essayWordCount": 161,
     "vocabularyCount": 10,
-    "missingWords": [],
+    "missingWords": [
+      "sign up for",
+      "priority"
+    ],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 12,
-      "short15": 11,
+      "sentenceCount": 13,
+      "short15": 12,
       "long30": 1,
       "shortRatio": 0.92,
-      "avgWords": 13.2,
+      "avgWords": 12.4,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -40,6 +43,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 33,
-  "final_total": 33
+  "draft_total": 34,
+  "final_total": 34
 }
