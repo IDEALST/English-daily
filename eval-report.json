@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-16",
-  "generatedAt": "2026-12-15T16:53:39.549Z",
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-16T16:53:03.248Z",
   "model": "doubao-seed-2-1-lite-260915",
   "scores": {
     "vocabulary_match": 5,
@@ -10,27 +10,24 @@
     "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
-    "vocab_coverage": 4
+    "vocab_coverage": 5
   },
-  "total": 34,
+  "total": 35,
   "max": 35,
-  "suggestions": "可将文中未列入词汇表的reel、calculus补充至生词列表，完善词汇覆盖。",
+  "suggestions": "可在长难句拆解中明确标注定语从句先行词，帮助学生更清晰掌握从句结构。",
   "evidence": {
-    "essayWordCount": 161,
+    "essayWordCount": 150,
     "vocabularyCount": 10,
-    "missingWords": [
-      "sign up for",
-      "priority"
-    ],
+    "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 13,
-      "short15": 12,
+      "sentenceCount": 14,
+      "short15": 13,
       "long30": 1,
-      "shortRatio": 0.92,
-      "avgWords": 12.4,
+      "shortRatio": 0.93,
+      "avgWords": 10.7,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -43,6 +40,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 34,
-  "final_total": 34
+  "draft_total": 35,
+  "final_total": 35
 }

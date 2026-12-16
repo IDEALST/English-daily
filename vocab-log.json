@@ -495,5 +495,105 @@
       "precedence",
       "chief concern"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "flood",
+    "meaning": "v. 挤满，大量涌入",
+    "phrase": "flood sth with sth",
+    "synonyms": [
+      "crowd",
+      "overflow"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "threshold",
+    "meaning": "n. 门槛，起始点",
+    "phrase": "hit a spending threshold",
+    "synonyms": [
+      "limit",
+      "border"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "defend",
+    "meaning": "v. 为…辩护，支持",
+    "phrase": "defend a practice",
+    "synonyms": [
+      "support",
+      "justify"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "essential",
+    "meaning": "adj. 必不可少的，核心的",
+    "phrase": "essential daily goods",
+    "synonyms": [
+      "necessary",
+      "vital"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "unplanned",
+    "meaning": "adj. 无计划的，意料之外的",
+    "phrase": "unplanned purchases",
+    "synonyms": [
+      "spontaneous",
+      "unpremeditated"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "trigger",
+    "meaning": "v. 引发，触发",
+    "phrase": "trigger sth",
+    "synonyms": [
+      "cause",
+      "spark"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "abandon",
+    "meaning": "v. 放弃，中止",
+    "phrase": "abandon a habit",
+    "synonyms": [
+      "quit",
+      "discard"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "override",
+    "meaning": "v. 凌驾于…之上，优先于",
+    "phrase": "override real needs",
+    "synonyms": [
+      "outweigh",
+      "dominate"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "deliberate",
+    "meaning": "adj. 审慎的，从容的",
+    "phrase": "deliberate choices",
+    "synonyms": [
+      "thoughtful",
+      "cautious"
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "word": "steady",
+    "meaning": "adj. 稳定的，平稳的",
+    "phrase": "keep budgets steady",
+    "synonyms": [
+      "stable",
+      "consistent"
+    ]
   }
 ]
