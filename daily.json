@@ -1,194 +1,194 @@
 {
   "article": {
     "topic": {
-      "zh": "宿舍群拼单凑满减的消费决策矛盾",
-      "en": "Group-buying Discount Chasing in Dorm Group Chats"
+      "zh": "图书馆开放自习区的出声背诵争议",
+      "en": "Debate over Aloud Recitation in Library Open Study Zones"
     },
     "paragraphs": [
       {
-        "en": "Our dorm WeChat group buzzes every Wednesday evening. Members flood it with links to e-commerce discount promotions. Who hasn’t clicked a link just to hit a minimum spending threshold? Last week, our group shared links for 12 separate promotion events. Most of us stay online to check each link.",
-        "zh": "我们宿舍的微信群每周三晚上都会热闹不停。群成员会往里面塞满各类电商促销链接。谁没为了凑够满减门槛点过某个链接呢？上周，我们群就分享了12个不同的促销活动链接。我们大多数人都会留在线上查看每一条链接。"
+        "en": "Our campus library’s open study zone has seen fresh debates lately. End-of-term review season brings crowds of students to the space. Should people be allowed to recite texts out loud here?",
+        "zh": "我校图书馆开放自习区近期出现了新的争议。期末复习季让大量学生涌入这片空间。人们是否可以在这里出声背诵知识点？"
       },
       {
-        "en": "Some roommates defend this group-chat buying habit. They say it cuts costs for essential daily goods. These goods range from tissue packs to laundry detergent. But they often ignore the unplanned purchases triggered by chasing discounts, such as flavored lip balms, fancy stationery or extra snack packs that none of us actually need through the week.",
-        "zh": "部分室友十分支持这种群内拼单的习惯。他们说拼单能降低刚需日用品的采购成本。这类商品从抽纸到洗衣液不等。但他们往往忽略了追优惠带来的非计划消费，比如我们整周都根本用不上的口味润唇膏、花哨文具或是额外零食包。"
+        "en": "Supporters say reciting aloud helps lock key vocabulary and formulas in memory. They argue the zone is designed for flexible, not rigid, study modes. Critics, however, point out that even low-volume murmurs can distract students who focus on complex math problem-solving or intensive English reading, breaking their train of thought for several minutes at a time.",
+        "zh": "支持者表示，出声背诵能帮助人把核心词汇和公式牢固记在脑中。他们提出，这片区域的定位是灵活学习，而非僵化的统一学习模式。但批评者指出，哪怕是音量很低的嘟囔声，也会干扰正在解复杂数学题、做深度英语阅读的学生，一次打断就能让他们的思路中断好几分钟。"
       },
       {
-        "en": "We do not need to abandon this tradition entirely. We only join splits for items we already planned to buy. That rule saves money without killing casual group fun. Chasing temporary discounts should never override real daily needs. Small, deliberate choices keep our budgets steady.",
-        "zh": "我们完全没必要彻底放弃这种群内互动传统。我们只参与拼单那些原本就计划购买的物品。这条规则既能省钱，又不会破坏群里轻松的互动氛围。追临时优惠的行为永远不应该压过真实的日常需求。细微、审慎的选择能帮我们保持预算稳定。"
+        "en": "Neither side is entirely wrong in this conflict. Students who recite do not intend to disturb their peers. Distracted students also hold reasonable demand for quiet focus. The library can set up a small, sound-isolated recitation corner right outside the zone. This simple fix can satisfy both groups’ practical, study-related needs. No one needs to compromise their own solid review plan for others.",
+        "zh": "这场冲突里没有哪一方是完全错误的。出声背诵的学生并非有意打扰同伴。被干扰的学生想要安静专注的需求也完全合理。图书馆可以在自习区外设置一个小型的隔音背诵角。这个简单的调整能满足双方实际的学习需求。任何人都不需要为了他人妥协自己扎实的复习计划。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "flood",
-      "meaning": "v. 挤满，大量涌入",
-      "phrase": "flood sth with sth",
-      "phrase_zh": "用某物将某处塞满",
-      "example": "Students flooded the lecture hall with handouts for the open course.",
-      "example_zh": "学生们带着公开课的讲义挤满了讲堂。",
+      "word": "lock",
+      "meaning": "v. 使牢固留存，把…固定在记忆中",
+      "phrase": "lock sth in memory",
+      "phrase_zh": "把某事牢牢记在记忆中",
+      "example": "Repeated practice helps lock key grammar rules in memory for long-term use.",
+      "example_zh": "反复练习能把核心语法规则牢牢记住，供长期使用。",
       "synonyms": [
-        "crowd",
-        "overflow"
+        "secure",
+        "fix"
       ]
     },
     {
-      "word": "threshold",
-      "meaning": "n. 门槛，起始点",
-      "phrase": "hit a spending threshold",
-      "phrase_zh": "达到消费满减门槛",
-      "example": "Shoppers often add random items to hit a free shipping threshold.",
-      "example_zh": "消费者经常随手加购商品来达到免邮门槛。",
+      "word": "rigid",
+      "meaning": "adj. 僵化的，缺乏灵活性的",
+      "phrase": "rigid study mode",
+      "phrase_zh": "死板的学习模式",
+      "example": "Many online courses avoid rigid schedules to fit students’ varied spare time.",
+      "example_zh": "很多线上课程不设死板的时间安排，以适配学生不同的空闲时间。",
       "synonyms": [
-        "limit",
-        "border"
+        "inflexible",
+        "strict"
       ]
     },
     {
-      "word": "defend",
-      "meaning": "v. 为…辩护，支持",
-      "phrase": "defend a practice",
-      "phrase_zh": "为某种做法辩护",
-      "example": "Many young users defend short video platforms as useful learning tools.",
-      "example_zh": "很多年轻用户为短视频平台辩护，认为它是有用的学习工具。",
+      "word": "distract",
+      "meaning": "v. 使分心，分散（注意力）",
+      "phrase": "distract sb from sth",
+      "phrase_zh": "使某人从某事上分神",
+      "example": "Constant phone notifications can distract students from their review tasks.",
+      "example_zh": "不停的手机通知会让学生从复习任务上分神。",
       "synonyms": [
-        "support",
-        "justify"
+        "divert",
+        "detract"
       ]
     },
     {
-      "word": "essential",
-      "meaning": "adj. 必不可少的，核心的",
-      "phrase": "essential daily goods",
-      "phrase_zh": "刚需日用品",
-      "example": "We should set aside part of income for essential monthly expenses.",
-      "example_zh": "我们应该留出部分收入支付每月的必要开支。",
+      "word": "intensive",
+      "meaning": "adj. 集中的，深入细致的",
+      "phrase": "intensive English reading",
+      "phrase_zh": "英语精读",
+      "example": "Many students take part in intensive English speaking camps during winter vacation.",
+      "example_zh": "很多学生在寒假参加高强度的英语口语训练营。",
       "synonyms": [
-        "necessary",
-        "vital"
+        "concentrated",
+        "thorough"
       ]
     },
     {
-      "word": "unplanned",
-      "meaning": "adj. 无计划的，意料之外的",
-      "phrase": "unplanned purchases",
-      "phrase_zh": "非计划消费",
-      "example": "Impulse trips often lead to unplanned spending on souvenirs.",
-      "example_zh": "冲动出行往往会带来买纪念品的非计划支出。",
+      "word": "compromise",
+      "meaning": "v. 妥协，让步，放弃（自身需求）",
+      "phrase": "compromise for sth",
+      "phrase_zh": "为某事妥协让步",
+      "example": "We should not compromise our learning quality just to finish tasks quickly.",
+      "example_zh": "我们不应该为了快速完成任务而牺牲学习质量。",
       "synonyms": [
-        "spontaneous",
-        "unpremeditated"
+        "concede",
+        "yield"
       ]
     },
     {
-      "word": "trigger",
-      "meaning": "v. 引发，触发",
-      "phrase": "trigger sth",
-      "phrase_zh": "引发某事",
-      "example": "A sudden cold wave can trigger a sharp rise in heating costs.",
-      "example_zh": "突如其来的寒潮会导致供暖费用大幅上涨。",
+      "word": "demand",
+      "meaning": "n. 合理需求，要求",
+      "phrase": "demand for sth",
+      "phrase_zh": "对某事的需求",
+      "example": "Campus cafeterias have raised their supply of vegan food to meet students’ demand.",
+      "example_zh": "校园食堂增加了纯素餐食的供应，以满足学生的需求。",
       "synonyms": [
-        "cause",
-        "spark"
+        "need",
+        "requirement"
       ]
     },
     {
-      "word": "abandon",
-      "meaning": "v. 放弃，中止",
-      "phrase": "abandon a habit",
-      "phrase_zh": "放弃某种习惯",
-      "example": "Many students abandon their New Year study goals by mid-January.",
-      "example_zh": "很多学生在一月中旬就放弃了新年的学习目标。",
+      "word": "murmur",
+      "meaning": "n. 低沉模糊的说话声，嘟囔声",
+      "phrase": "low-volume murmur",
+      "phrase_zh": "低音量的嘟囔声",
+      "example": "The soft murmur of pages turning creates a peaceful atmosphere in the reading room.",
+      "example_zh": "翻书页的轻柔声响在阅览室里营造出平和的氛围。",
       "synonyms": [
-        "quit",
-        "discard"
+        "mumble",
+        "whisper"
       ]
     },
     {
-      "word": "override",
-      "meaning": "v. 凌驾于…之上，优先于",
-      "phrase": "override real needs",
-      "phrase_zh": "压过真实需求",
-      "example": "A desire for cheap products should never override quality requirements.",
-      "example_zh": "对低价商品的追求永远不应该压过质量要求。",
+      "word": "practical",
+      "meaning": "adj. 实际的，切实可行的",
+      "phrase": "practical need",
+      "phrase_zh": "实际的需求",
+      "example": "The student union put forward many practical suggestions to improve dorm facilities.",
+      "example_zh": "学生会提出了很多切实可行的建议来改善宿舍设施。",
       "synonyms": [
-        "outweigh",
-        "dominate"
+        "realistic",
+        "feasible"
       ]
     },
     {
-      "word": "deliberate",
-      "meaning": "adj. 审慎的，从容的",
-      "phrase": "deliberate choices",
-      "phrase_zh": "审慎的选择",
-      "example": "Making deliberate meal plans helps cut weekly grocery costs.",
-      "example_zh": "制定审慎的饮食计划能帮助降低每周的买菜开支。",
+      "word": "fix",
+      "meaning": "n. 解决办法，应对举措",
+      "phrase": "simple fix",
+      "phrase_zh": "简单的解决办法",
+      "example": "Adding a power strip near the study desk is a cheap fix for frequent power cuts.",
+      "example_zh": "在书桌旁加装一个插线板，是应对频繁断电的低成本解决办法。",
       "synonyms": [
-        "thoughtful",
-        "cautious"
+        "solution",
+        "remedy"
       ]
     },
     {
-      "word": "steady",
-      "meaning": "adj. 稳定的，平稳的",
-      "phrase": "keep budgets steady",
-      "phrase_zh": "保持预算稳定",
-      "example": "Part-time campus jobs help keep living budgets steady for many students.",
-      "example_zh": "校内兼职能帮助很多学生保持生活预算稳定。",
+      "word": "crowd",
+      "meaning": "n. 人群，大量人",
+      "phrase": "crowds of sb",
+      "phrase_zh": "成群的某人，大量的人",
+      "example": "Crowds of freshmen attend the club recruitment fair held on the playground every September.",
+      "example_zh": "每年九月，大量新生会参加在操场举办的社团招新会。",
       "synonyms": [
-        "stable",
-        "consistent"
+        "multitude",
+        "flock"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "But they often ignore the unplanned purchases triggered by chasing discounts, such as flavored lip balms, fancy stationery or extra snack packs that none of us actually need through the week.",
+    "sentence": "Critics, however, point out that even low-volume murmurs can distract students who focus on complex math problem-solving or intensive English reading, breaking their train of thought for several minutes at a time.",
     "breakdown": {
-      "subject": "they",
-      "verb": "ignore",
-      "object": "the unplanned purchases",
-      "rest": "triggered by chasing discounts, such as flavored lip balms, fancy stationery or extra snack packs"
+      "subject": "Critics",
+      "verb": "point out",
+      "object": "宾语从句：even low-volume murmurs can distract students",
+      "rest": "插入语however；后续内容为宾语从句的补充修饰成分"
     },
     "secondClause": {
-      "subject": "none of us",
-      "verb": "need",
-      "adverbial": "宾语：that（指代前文列举的三类非计划商品）；状语：actually, through the week"
+      "subject": "even low-volume murmurs",
+      "verb": "can distract",
+      "adverbial": "宾语：students；定语从句：who focus on complex math problem-solving or intensive English reading；结果状语：breaking their train of thought for several minutes at a time"
     },
-    "zh": "但他们往往忽略了追优惠带来的非计划消费，比如我们整周都根本用不上的口味润唇膏、花哨文具或是额外零食包。"
+    "zh": "但批评者指出，哪怕是音量很低的嘟囔声，也会干扰正在解复杂数学题、做深度英语阅读的学生，一次打断就能让他们的思路中断好几分钟。"
   },
   "grammar": {
-    "point": "that引导限制性定语从句，修饰前文并列的三类举例名词",
-    "explanation": "本句中that紧跟在flavored lip balms、fancy stationery、extra snack packs三个并列的举例商品之后，从句用一般现在时说明这些商品是大家整周都不需要的，避免分别给每个名词加定语从句的冗余表达",
-    "example": "Many students buy cheap portable items, such as foldable cups, mini umbrellas and reusable bags that they rarely use during campus trips."
+    "point": "现在分词短语作结果状语",
+    "explanation": "这个结构出现在长句的句末，由break的现在分词形式breaking引导，承接前面“低音量嘟囔声干扰学生”的内容，直接说明该行为带来的后续自然结果，不需要额外加连接词。",
+    "example": "A sudden gust of wind blew across the campus playground, scattering the students’ review notes all over the stone steps."
   },
   "detailQuestions": [
     {
-      "question": "What is the regular activity in the author’s dorm WeChat group every Wednesday?",
+      "question": "What is the core cause of the debate in the library’s open study zone?",
       "options": [
-        "A. Members hold online voting for weekend group trips",
-        "B. Members share links to e-commerce discount promotions",
-        "C. Members discuss upcoming final exam revision plans",
-        "D. Members organize offline board game nights for roommates"
-      ],
-      "answer": "B",
-      "explanation": "第一段明确提到宿舍群每周三晚上会被各类电商促销链接填满，B选项正确。A选项的周末出行投票、C选项的期末复习讨论、D选项的线下桌游局都是大学生群聊的常见脑补场景，原文并未提及，属于干扰项。"
-    },
-    {
-      "question": "What blind spot do proponents of group buying often have according to Paragraph 2?",
-      "options": [
-        "A. They fail to compare product prices across different platforms",
-        "B. They spend excessive time sorting through group message links",
-        "C. They ignore unplanned purchases caused by chasing discounts",
-        "D. They often forget to split shared costs equally among members"
+        "A. End-of-term review season brings crowds of students to the area",
+        "B. Library staff plan to turn the zone into a fully silent reading room",
+        "C. Students hold different opinions on allowing aloud recitation in the zone",
+        "D. Many students occupy seats in the zone without doing any study"
       ],
       "answer": "C",
-      "explanation": "第二段明确指出支持拼单的室友往往忽略了追优惠带来的非计划消费，C选项正确。A选项的跨平台比价、B选项的刷消息耗时、D选项的均摊成本问题都是生活中常见的拼单争议，但并非原文指出的核心盲区，属于需要排除的脑补选项。"
+      "explanation": "正确答案是C，第一段明确抛出争议核心是大家对能否在该区域出声背诵存在分歧。A选项是争议出现的背景环境，并非争议本身，属于把背景当核心的常见审题陷阱；B选项文中完全没有提及图书馆员工要将该区改为全静音阅览室，属于无中生有；D选项的占座问题在全文没有涉及，是考生容易脑补的校园常见场景，但无原文依据。"
+    },
+    {
+      "question": "What practical solution does the author propose to resolve the conflict?",
+      "options": [
+        "A. Ban all recitation activities across the entire library",
+        "B. Set up a small sound-isolated recitation corner right outside the study zone",
+        "C. Ask students who recite to leave the library immediately",
+        "D. Require distracted students to find other study spaces on campus"
+      ],
+      "answer": "B",
+      "explanation": "正确答案是B，第三段明确提出在自习区外设置小型隔音背诵角的兼顾性方案。A选项的全面禁止、C选项的直接驱离、D选项的要求被干扰学生更换空间，都是只考虑单方需求的极端做法，作者并未提及，这类选项容易诱导考生选择自己熟悉的管理思路，而非原文给出的方案。"
     }
   ],
   "translation": {
-    "zh": "我们只参与拼单那些原本就计划购买的物品。",
-    "en": "We only join splits for items we already planned to buy."
+    "zh": "出声背诵的学生并非有意打扰同伴。",
+    "en": "Students who recite do not intend to disturb their peers."
   },
-  "date": "2026-12-17",
-  "generatedAt": "2026-12-16T16:52:24.258Z"
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-17T16:52:50.612Z"
 }

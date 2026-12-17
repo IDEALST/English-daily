@@ -595,5 +595,105 @@
       "stable",
       "consistent"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "lock",
+    "meaning": "v. 使牢固留存，把…固定在记忆中",
+    "phrase": "lock sth in memory",
+    "synonyms": [
+      "secure",
+      "fix"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "rigid",
+    "meaning": "adj. 僵化的，缺乏灵活性的",
+    "phrase": "rigid study mode",
+    "synonyms": [
+      "inflexible",
+      "strict"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "distract",
+    "meaning": "v. 使分心，分散（注意力）",
+    "phrase": "distract sb from sth",
+    "synonyms": [
+      "divert",
+      "detract"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "intensive",
+    "meaning": "adj. 集中的，深入细致的",
+    "phrase": "intensive English reading",
+    "synonyms": [
+      "concentrated",
+      "thorough"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "compromise",
+    "meaning": "v. 妥协，让步，放弃（自身需求）",
+    "phrase": "compromise for sth",
+    "synonyms": [
+      "concede",
+      "yield"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "demand",
+    "meaning": "n. 合理需求，要求",
+    "phrase": "demand for sth",
+    "synonyms": [
+      "need",
+      "requirement"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "murmur",
+    "meaning": "n. 低沉模糊的说话声，嘟囔声",
+    "phrase": "low-volume murmur",
+    "synonyms": [
+      "mumble",
+      "whisper"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "practical",
+    "meaning": "adj. 实际的，切实可行的",
+    "phrase": "practical need",
+    "synonyms": [
+      "realistic",
+      "feasible"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "fix",
+    "meaning": "n. 解决办法，应对举措",
+    "phrase": "simple fix",
+    "synonyms": [
+      "solution",
+      "remedy"
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "word": "crowd",
+    "meaning": "n. 人群，大量人",
+    "phrase": "crowds of sb",
+    "synonyms": [
+      "multitude",
+      "flock"
+    ]
   }
 ]
