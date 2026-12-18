@@ -695,5 +695,105 @@
       "multitude",
       "flock"
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "passersby",
+    "meaning": "n. 路人，过路人",
+    "phrase": "random passersby",
+    "synonyms": [
+      "pedestrians",
+      "bystanders"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "cluttered",
+    "meaning": "adj. 杂乱的，堆满杂物的",
+    "phrase": "cluttered workspace",
+    "synonyms": [
+      "messy",
+      "disorganized"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "low-key",
+    "meaning": "adj. 低调的，不张扬的",
+    "phrase": "low-key celebration",
+    "synonyms": [
+      "understated",
+      "modest"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "genuine",
+    "meaning": "adj. 真诚的，真挚的",
+    "phrase": "genuine care",
+    "synonyms": [
+      "sincere",
+      "authentic"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "frosty",
+    "meaning": "adj. 严寒的，结霜的",
+    "phrase": "frosty morning",
+    "synonyms": [
+      "cold",
+      "freezing"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "well-meaning",
+    "meaning": "adj. 出于好意的",
+    "phrase": "well-meaning suggestions",
+    "synonyms": [
+      "well-intentioned",
+      "sincere"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "adjacent",
+    "meaning": "adj. 邻近的，毗邻的",
+    "phrase": "adjacent building",
+    "synonyms": [
+      "neighboring",
+      "nearby"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "pedestrian",
+    "meaning": "n. 行人，步行者",
+    "phrase": "pedestrian crossing",
+    "synonyms": [
+      "walker",
+      "passerby"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "squeeze",
+    "meaning": "v. 挤过，挤压",
+    "phrase": "squeeze through the crowd",
+    "synonyms": [
+      "cram",
+      "compress"
+    ]
+  },
+  {
+    "date": "2026-12-19",
+    "word": "spill",
+    "meaning": "v. （使）溢出，洒出",
+    "phrase": "spill hot coffee",
+    "synonyms": [
+      "slop",
+      "overflow"
+    ]
   }
 ]

@@ -1,38 +1,59 @@
 {
   "ok": true,
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-17T16:54:23.244Z",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-18T16:53:34.144Z",
   "model": "doubao-seed-2-1-lite-260915",
+  "dimensions": [
+    "vocabulary_match",
+    "sentence_valid",
+    "exercise_accuracy",
+    "word_count",
+    "difficulty_match",
+    "template_ratio",
+    "vocab_coverage",
+    "human_tone"
+  ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 4,
     "exercise_accuracy": 5,
     "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
-    "vocab_coverage": 5
+    "vocab_coverage": 5,
+    "human_tone": 5
   },
-  "total": 35,
-  "max": 35,
-  "suggestions": "可优化长难句第二分句的结构标注，将宾语、定语单独列项，使成分划分更清晰。",
+  "total": 39,
+  "max": 40,
+  "suggestions": "建议优化长难句的成分标注，将第二分句的各语法成分对应到正确字段，提升拆解严谨性。",
+  "human_tone_evidence": "",
   "evidence": {
-    "essayWordCount": 150,
+    "essayWordCount": 152,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 12,
-      "short15": 11,
+      "sentenceCount": 11,
+      "short15": 10,
       "long30": 1,
-      "shortRatio": 0.92,
-      "avgWords": 12.5,
+      "shortRatio": 0.91,
+      "avgWords": 13.8,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
       "duplicateOpenings": [],
       "styleViolation": false
+    },
+    "humanTone": {
+      "notXButY": [],
+      "inflatedWords": [],
+      "ingTail": [],
+      "fillerPhrases": [],
+      "emDashCount": 0,
+      "emDashOverLimit": false,
+      "calibrationHit": false
     }
   },
   "low_quality": false,
@@ -40,6 +61,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 35,
-  "final_total": 35
+  "draft_total": 39,
+  "final_total": 39
 }
