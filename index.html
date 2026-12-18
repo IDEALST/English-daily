@@ -344,6 +344,23 @@ main{margin-top:18px}
 .spk svg{width:18px;height:18px;display:block}
 .spk:active{transform:scale(.9)}
 .vocab .link-back{margin:6px 2px 0}
+/* 收藏本：喇叭下移一格，把右上角让给星标；两个按钮都保持 40px 触控区 */
+.vocab .spk{top:53px}
+.vocab .v-face{min-height:98px}
+.fav-star{
+  position:absolute;top:9px;right:9px;
+  width:40px;height:40px;
+  display:grid;place-items:center;padding:0;
+  font-size:18px;line-height:1;
+  color:#CDB9A4;background:#FFF6EC;
+  border:1px solid #F2E2D0;border-radius:50%;
+  cursor:pointer;z-index:2;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--spring),background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.fav-star:active{transform:scale(.9)}
+.fav-star.on{color:#D1912A;background:#FFF4DC;border-color:#F0D9A8}
+.vocab.on .fav-star{background:#FFF7E8}
 
 /* ---------- 分段文章 + 新词汇卡 ---------- */
 .para{margin:0 0 16px}
@@ -610,6 +627,73 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 .rev-empty{font-size:12.5px;line-height:1.75;color:#A08D7C}
 .rev-loading{font-size:12.5px;line-height:1.75;color:#BBA894}
 
+/* ---------------- 收藏本 · 复习区联动（全部新类，不复用上面任何语义） ---------------- */
+.fav-meta{
+  margin-left:8px;
+  font-size:11.5px;font-weight:500;line-height:1.5;
+  color:#B08A6B;
+}
+.rev-card .rev-face{padding:12px 56px 12px 14px}
+.rev-card.rev-fav .rev-face{min-height:100px}
+.rev-tag{
+  align-self:flex-start;
+  margin-bottom:3px;padding:1px 8px;
+  font-size:10.5px;line-height:1.5;letter-spacing:.03em;
+  color:#BBA894;background:#FBF4EA;
+  border:1px solid #F0E3D3;border-radius:999px;
+}
+.rev-tag.rev-tag-fav{color:#A9731B;background:#FFF4DC;border-color:#F0D9A8}
+.rev-phrase-zh,.rev-ex-zh{
+  font-size:12px;line-height:1.6;color:#8A7969;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-ex{
+  font-family:var(--serif);
+  font-size:12.5px;line-height:1.65;color:#5C4B3D;
+  margin-top:5px;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+.rev-phrase-zh + .rev-ex{margin-top:8px}
+.rev-star,.rev-spk{
+  position:absolute;right:8px;
+  width:40px;height:40px;
+  display:grid;place-items:center;padding:0;
+  border-radius:50%;
+  cursor:pointer;z-index:2;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--spring),background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+.rev-star{top:8px;font-size:17px;line-height:1;color:#CDB9A4;background:#FFF6EC;border:1px solid #F2E2D0}
+.rev-star.on{color:#D1912A;background:#FFF4DC;border-color:#F0D9A8}
+.rev-spk{top:52px;color:#B08A6B;background:#FFF6EC;border:1px solid #F2E2D0}
+.rev-card:not(.rev-fav) .rev-spk{top:8px}
+.rev-spk svg{width:18px;height:18px;display:block}
+.rev-spk.on{color:#7E9C72;background:var(--sage-soft);border-color:#D9E7D2}
+.rev-star:active,.rev-spk:active{transform:scale(.9)}
+.rev-more{
+  display:block;width:100%;
+  margin:10px 0 0;padding:9px 12px;
+  font-size:12.5px;line-height:1.5;color:#9A8877;text-align:center;
+  background:rgba(255,253,248,.66);
+  border:1px solid #EFE4D6;border-radius:12px;
+  cursor:pointer;
+}
+.rev-more:active{background:#FFF6EC}
+.fav-empty{
+  margin:10px 0 0;
+  font-size:12.5px;line-height:1.75;color:#A08D7C;
+}
+.fav-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.fav-btn{
+  min-height:36px;padding:7px 12px;
+  font-size:12.5px;line-height:1.4;color:#8A6A4E;
+  background:#FFFDF8;border:1px solid #EFE1D1;border-radius:12px;
+  cursor:pointer;
+}
+.fav-btn:active{background:#FFF6EC}
+.fav-btn:disabled{opacity:.5;cursor:default;background:#FFFDF8}
+.fav-file{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;pointer-events:none}
+
 /* ---------------- 细节定位 ---------------- */
 .essay-s{transition:background .45s ease}
 .essay-s.hl{background:linear-gradient(180deg,transparent 52%,rgba(243,210,182,.8) 52%);border-radius:3px}
@@ -866,7 +950,7 @@ body.fb-lock{overflow:hidden}
         <h2><span class="idx">01</span>核心词汇</h2>
         <span class="count" id="vocab-count"></span>
       </div>
-      <p class="hint">点一下卡片翻面：正面是单词和核心意思，背面是短语与例句；右上角小喇叭听发音。</p>
+      <p class="hint">点一下卡片翻面：正面是单词和核心意思，背面是短语与例句；右上角小星星收藏，小喇叭听发音。</p>
       <div class="vocab-list" id="vocab-list"></div>
     </section>
 
@@ -938,7 +1022,7 @@ body.fb-lock{overflow:hidden}
 
     <section class="card quiet" id="sec-review">
       <details class="fold" id="fold-review">
-        <summary><span>复习往期词汇</span><i aria-hidden="true"></i></summary>
+        <summary><span>复习收藏单词<span class="fav-meta" id="fav-meta">已收藏 0 词 · 覆盖 0 天</span></span><i aria-hidden="true"></i></summary>
         <div class="fold-body" id="review-body"></div>
       </details>
     </section>
@@ -1597,6 +1681,155 @@ body.fb-lock{overflow:hidden}
     });
   }
 
+  /* ---------------- 单词收藏本 ----------------
+     独立 LocalStorage key + 独立 try/catch：读写失败一律静默降级，
+     不抛错、不弹窗、不污染控制台，也不复用 store.write 的「无法保存记录」提示。 */
+
+  var FAV_KEY = 'english_daily_fav_v1';
+  var FAV_EMPTY_TEXT = '还没有收藏单词，点单词卡右上角的小星星就能收藏啦～';
+  var favList = [];
+
+  /** 归一化一条收藏：word 必填（小写），其余字段做类型校验后补默认值。 */
+  function favNorm(item) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+    var word = text(item.word).toLowerCase();
+    if (!word) return null;
+
+    var savedAt = (typeof item.savedAt === 'number' && isFinite(item.savedAt)) ? item.savedAt : Date.now();
+    var sourceDate = (typeof item.sourceDate === 'string' && item.sourceDate.trim())
+      ? item.sourceDate.trim()
+      : bjToday();
+
+    var snap = {
+      word: word,
+      meaning: text(item.meaning),
+      phrase: text(item.phrase),
+      example: text(item.example),
+      synonyms: Array.isArray(item.synonyms)
+        ? item.synonyms.map(function (s) { return text(s); }).filter(Boolean)
+        : [],
+      savedAt: savedAt,
+      sourceDate: sourceDate
+    };
+    // 可选字段：只在有值时保存，方便复习卡显示中文
+    var phraseZh = text(item.phrase_zh);
+    var exampleZh = text(item.example_zh);
+    if (phraseZh) snap.phrase_zh = phraseZh;
+    if (exampleZh) snap.example_zh = exampleZh;
+    return snap;
+  }
+
+  /** 读：坏数据 / 旧数据 / 非数组一律返回空数组，绝不抛错。 */
+  function favRead() {
+    var out = [];
+    try {
+      var raw = window.localStorage.getItem(FAV_KEY);
+      if (!raw) return out;
+      var parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return out;
+      var seen = Object.create(null);
+      parsed.forEach(function (item) {
+        var snap = favNorm(item);
+        if (!snap || seen[snap.word]) return;
+        seen[snap.word] = true;
+        out.push(snap);
+      });
+    } catch (err) { return []; }
+    return out;
+  }
+
+  /** 写：失败静默（内存里的收藏仍然可用，只是不落盘）。 */
+  function favWrite() {
+    try {
+      window.localStorage.setItem(FAV_KEY, JSON.stringify(favList));
+      return true;
+    } catch (err) { return false; }
+  }
+
+  function favIndex(word) {
+    var w = text(word).toLowerCase();
+    if (!w) return -1;
+    for (var i = 0; i < favList.length; i++) {
+      if (favList[i].word === w) return i;
+    }
+    return -1;
+  }
+
+  function favHas(word) { return favIndex(word) !== -1; }
+
+  /** 从今天的词条生成快照；sourceDate 优先用文章日期，缺失时用北京时间今天。 */
+  function favSnapshot(raw, sourceDate) {
+    var snap = favNorm(raw);
+    if (!snap) return null;
+    snap.savedAt = Date.now();
+    if (typeof sourceDate === 'string' && sourceDate.trim()) snap.sourceDate = sourceDate.trim();
+    return snap;
+  }
+
+  /** 切换收藏：返回切换后的状态（true = 已收藏）。 */
+  function favToggle(snap) {
+    if (!snap) return false;
+    var at = favIndex(snap.word);
+    if (at !== -1) {
+      favList.splice(at, 1);
+      favWrite();
+      return false;
+    }
+    favList.push(snap);
+    favWrite();
+    return true;
+  }
+
+  function favRemove(word) {
+    var at = favIndex(word);
+    if (at === -1) return false;
+    favList.splice(at, 1);
+    favWrite();
+    return true;
+  }
+
+  /** 导入用：只补新词，已存在的词保留现有快照。返回是否新增。 */
+  function favAddNew(snap) {
+    if (!snap || favIndex(snap.word) !== -1) return false;
+    favList.push(snap);
+    return true;
+  }
+
+  function favDayCount() {
+    var days = Object.create(null);
+    favList.forEach(function (fav) { if (fav.sourceDate) days[fav.sourceDate] = true; });
+    return Object.keys(days).length;
+  }
+
+  function favMetaText() {
+    return '已收藏 ' + favList.length + ' 词 · 覆盖 ' + favDayCount() + ' 天';
+  }
+
+  function syncFavMeta() { setText('#fav-meta', favMetaText()); }
+
+  /** 同步所有星标按钮（今日卡 + 复习卡）的显示状态。 */
+  function syncFavStars() {
+    $$('[data-fav-word]').forEach(function (btn) {
+      var word = btn.getAttribute('data-fav-word') || '';
+      var on = favHas(word);
+      btn.classList.toggle('on', on);
+      btn.textContent = on ? '★' : '☆';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', (on ? '取消收藏 ' : '收藏 ') + word);
+    });
+  }
+
+  /** 收藏发生变化后的统一出口：meta + 星标 + 复习区（打开时立刻重渲染）。 */
+  function favChanged() {
+    syncFavMeta();
+    syncFavStars();
+    var fold = $('#fold-review');
+    if (fold && fold.open) renderReview();
+  }
+
+  favList = favRead();
+  syncFavMeta();
+
   /* ---------------- 词汇翻转卡 ---------------- */
 
   var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1632,7 +1865,7 @@ body.fb-lock{overflow:hidden}
     return el;
   }
 
-  function renderVocab(list) {
+  function renderVocab(list, sourceDate) {
     var box = $('#vocab-list');
     if (!box) return;
     box.textContent = '';
@@ -1708,7 +1941,24 @@ body.fb-lock{overflow:hidden}
         speak(wordText, spk);
       });
 
+      // 星标：同样是 .vocab 的兄弟节点（不嵌进 .v-flip），只切收藏，绝不触发翻转 / 朗读。
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'fav-star';
+      star.setAttribute('data-fav-word', wordText);
+      var saved = favHas(wordText);
+      star.classList.toggle('on', saved);
+      star.textContent = saved ? '★' : '☆';
+      star.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      star.setAttribute('aria-label', (saved ? '取消收藏 ' : '收藏 ') + (wordText || '单词'));
+      star.addEventListener('click', function (e) {
+        e.stopPropagation();
+        favToggle(favSnapshot(raw, sourceDate));
+        favChanged();
+      });
+
       card.appendChild(flip);
+      card.appendChild(star);
       card.appendChild(spk);
       card.appendChild(backLink('回看原文', raw.word));
       box.appendChild(card);
@@ -2035,29 +2285,35 @@ body.fb-lock{overflow:hidden}
   bindFold('#fold-long', 'long');
   bindFold('#fold-grammar', 'long');
 
-  /* ---------------- 复习往期词汇 ----------------
-     懒加载：只有用户展开面板才 fetch；同一会话成功拉取后缓存，不重复请求。
-     卡片是新类（.rev-*），不复用词汇卡 / 错题本 / 发音的任何类名语义。
-     没有数据 / fetch 失败 / file:// 一律显示「正在积累中」，不抛错、不污染控制台。 */
+  /* ---------------- 复习收藏单词 ----------------
+     收藏优先：0 收藏 → 维持原状（vocab-log.json 随机 10 个往期词 + 空状态提示）；
+     1–10 收藏 → 收藏全出 + 往期补足到 10；>10 收藏 → 收藏里随机 10 个 + 「换一批」。
+     懒加载：只有用户展开面板才 fetch；同一会话拉取一次后缓存，收藏变化只重渲染不重请求。
+     卡片是新类（.rev-* / .fav-*），不复用词汇卡 / 错题本 / 发音的任何类名语义。
+     没有数据 / fetch 失败 / file:// 一律静默，不抛错、不污染控制台。 */
 
   var REVIEW_MAX = 10;
-  var reviewState = { loaded: false, loading: false };
+  var reviewState = { loaded: false, loading: false, raw: null };
 
-  function reviewSay(box, msg, cls) {
-    box.textContent = '';
+  function reviewNote(msg, cls) {
     var p = document.createElement('p');
     p.className = cls || 'rev-empty';
     p.textContent = msg;
-    box.appendChild(p);
+    return p;
   }
 
-  /** 按 word 去重（保留首次出现），再随机抽最多 REVIEW_MAX 个。 */
-  function pickReviewItems(raw) {
-    if (!Array.isArray(raw)) {
-      console.warn('[review] vocab-log.json 不是数组，已忽略');
-      return [];
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
     }
-    var seen = {};
+    return list;
+  }
+
+  /** vocab-log.json → 按 word 去重的往期词全量数组（不截断，抽取时再洗牌）。 */
+  function normalizePastWords(raw) {
+    if (!Array.isArray(raw)) return [];
+    var seen = Object.create(null);
     var unique = [];
     raw.forEach(function (item) {
       if (!item || typeof item !== 'object') return;
@@ -2068,78 +2324,328 @@ body.fb-lock{overflow:hidden}
         word: word,
         meaning: text(item.meaning),
         phrase: text(item.phrase),
+        phraseZh: text(item.phrase_zh),
+        example: text(item.example),
+        exampleZh: text(item.example_zh),
         synonyms: Array.isArray(item.synonyms)
           ? item.synonyms.map(function (s) { return text(s); }).filter(Boolean)
-          : []
+          : [],
+        isFav: false
       });
     });
-    // Fisher-Yates 洗牌
-    for (var i = unique.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = unique[i]; unique[i] = unique[j]; unique[j] = tmp;
-    }
-    return unique.slice(0, REVIEW_MAX);
+    return unique;
   }
 
-  function renderReviewCards(box, items) {
+  function favToReviewItem(fav) {
+    return {
+      word: fav.word,
+      meaning: fav.meaning,
+      phrase: fav.phrase,
+      phraseZh: fav.phrase_zh || '',
+      example: fav.example,
+      exampleZh: fav.example_zh || '',
+      synonyms: Array.isArray(fav.synonyms) ? fav.synonyms.slice() : [],
+      isFav: true
+    };
+  }
+
+  /** 按当前收藏数量套用 0 / 1–10 / >10 三条规则。 */
+  function composeReviewItems() {
+    var past = (reviewState.raw || []).slice();
+    var favs = favList.map(favToReviewItem);
+
+    if (favs.length > REVIEW_MAX) return shuffle(favs).slice(0, REVIEW_MAX);
+    if (!favs.length) return shuffle(past).slice(0, REVIEW_MAX);
+
+    var used = Object.create(null);
+    favs.forEach(function (fav) { used[fav.word] = true; });
+    var pool = past.filter(function (item) { return !used[item.word]; });
+    return favs.concat(shuffle(pool).slice(0, REVIEW_MAX - favs.length));
+  }
+
+  function buildReviewCard(item) {
+    var card = document.createElement('article');
+    card.className = 'rev-card' + (item.isFav ? ' rev-fav' : '');
+
+    var flip = document.createElement('button');
+    flip.type = 'button';
+    flip.className = 'rev-flip';
+    flip.setAttribute('aria-pressed', 'false');
+    flip.setAttribute('aria-label', '翻转复习卡：' + item.word);
+
+    var front = document.createElement('span');
+    front.className = 'rev-face rev-front';
+    front.appendChild(line('rev-tag' + (item.isFav ? ' rev-tag-fav' : ''), item.isFav ? '⭐ 收藏' : '往期'));
+    front.appendChild(line('rev-word', item.word, 'en'));
+    if (item.meaning) front.appendChild(line('rev-meaning', item.meaning));
+
+    var back = document.createElement('span');
+    back.className = 'rev-face rev-back';
+    back.setAttribute('aria-hidden', 'true');
+    // 背面自带单词 + 释义：翻过去就能一次看全「释义 / 短语 / 例句」
+    back.appendChild(line('rev-word', item.word, 'en'));
+    if (item.meaning) back.appendChild(line('rev-meaning', item.meaning));
+    var hasBack = false;
+    if (item.phrase) {
+      back.appendChild(line('rev-phrase', item.phrase, 'en'));
+      if (item.phraseZh) back.appendChild(line('rev-phrase-zh', item.phraseZh));
+      hasBack = true;
+    }
+    // 旧数据可能没有 example：缺就跳过，不报错
+    if (item.example) {
+      back.appendChild(line('rev-ex', item.example, 'en'));
+      if (item.exampleZh) back.appendChild(line('rev-ex-zh', item.exampleZh));
+      hasBack = true;
+    }
+    if (item.synonyms.length) {
+      back.appendChild(line('rev-syn', '近义：' + item.synonyms.join(' / ')));
+      hasBack = true;
+    }
+    if (!hasBack) back.appendChild(line('rev-empty', '这条还没有短语和近义'));
+
+    flip.appendChild(front);
+    flip.appendChild(back);
+    flip.addEventListener('click', function () {
+      var on = !card.classList.contains('on');
+      card.classList.toggle('on', on);
+      flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      front.setAttribute('aria-hidden', on ? 'true' : 'false');
+      back.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+
+    card.appendChild(flip);
+
+    // 喇叭 / 星标都是卡片的兄弟节点，不触发翻转；发音复用 speak()，样式走新类。
+    var spk = document.createElement('button');
+    spk.type = 'button';
+    spk.className = 'rev-spk';
+    spk.setAttribute('aria-label', '朗读 ' + item.word);
+    spk.appendChild(speakerIcon());
+    spk.addEventListener('click', function (e) {
+      e.stopPropagation();
+      speak(item.word, spk);
+    });
+    card.appendChild(spk);
+
+    if (item.isFav) {
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'rev-star on';
+      star.setAttribute('data-fav-word', item.word);
+      star.textContent = '★';
+      star.setAttribute('aria-pressed', 'true');
+      star.setAttribute('aria-label', '取消收藏 ' + item.word);
+      star.addEventListener('click', function (e) {
+        e.stopPropagation();
+        favRemove(item.word);
+        favChanged();
+      });
+      card.appendChild(star);
+    }
+
+    return card;
+  }
+
+  /* ---------- 资产感：复制 Markdown / 导出 JSON / 导入 JSON ---------- */
+
+  function favMarkdown() {
+    var out = ['# 英语收藏单词（' + favList.length + ' 词）', ''];
+    favList.forEach(function (fav) {
+      out.push('## ' + fav.word);
+      out.push('');
+      if (fav.meaning) out.push('- 释义：' + fav.meaning);
+      if (fav.phrase) out.push('- 短语：' + fav.phrase + (fav.phrase_zh ? '（' + fav.phrase_zh + '）' : ''));
+      if (fav.example) out.push('- 例句：' + fav.example + (fav.example_zh ? '（' + fav.example_zh + '）' : ''));
+      if (fav.synonyms.length) out.push('- 近义：' + fav.synonyms.join(' / '));
+      out.push('- 来源日期：' + fav.sourceDate);
+      out.push('');
+    });
+    return out.join('\n');
+  }
+
+  function legacyCopy(str) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = str;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (err) { return false; }
+  }
+
+  function favCopyMarkdown() {
+    if (!favList.length) { toast('还没有收藏单词可以复制'); return; }
+    var md = favMarkdown();
+    var done = function () { toast('已复制 ' + favList.length + ' 个收藏单词'); };
+    var fail = function () { toast('复制失败，可以改用「导出 JSON」'); };
+
+    if (window.navigator && window.navigator.clipboard &&
+        typeof window.navigator.clipboard.writeText === 'function') {
+      try {
+        window.navigator.clipboard.writeText(md).then(done, function () {
+          if (legacyCopy(md)) done(); else fail();
+        });
+        return;
+      } catch (err) { /* 落到兜底复制 */ }
+    }
+    if (legacyCopy(md)) done(); else fail();
+  }
+
+  function favExportJson() {
+    if (!favList.length) { toast('还没有收藏单词可以导出'); return; }
+    try {
+      var json = JSON.stringify(favList, null, 2);
+      var blob = new Blob([json], { type: 'application/json' });
+      var urlApi = window.URL || window.webkitURL;
+      var url = urlApi.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'english-daily-favorites-' + bjToday() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { try { urlApi.revokeObjectURL(url); } catch (err) { /* 忽略 */ } }, 1500);
+      toast('已导出 ' + favList.length + ' 个收藏单词');
+    } catch (err) {
+      toast('导出失败，换个浏览器试试');
+    }
+  }
+
+  function favImportText(str) {
+    var list = null;
+    try {
+      var parsed = JSON.parse(str);
+      var arr = Array.isArray(parsed)
+        ? parsed
+        : (parsed && typeof parsed === 'object' && Array.isArray(parsed.favorites) ? parsed.favorites : null);
+      if (arr) {
+        list = [];
+        arr.forEach(function (item) {
+          var snap = favNorm(item);
+          if (snap) list.push(snap);
+        });
+      }
+    } catch (err) { list = null; }
+
+    if (!list) { toast('这个文件不是收藏 JSON，已跳过'); return; }
+    if (!list.length) { toast('文件里没有可用的单词'); return; }
+
+    var added = 0;
+    list.forEach(function (snap) { if (favAddNew(snap)) added++; });
+    if (added) favWrite();
+    favChanged();
+    toast(added ? '导入成功，新增 ' + added + ' 词' : '这些词都已经收藏过了');
+  }
+
+  function favImportFile(file) {
+    if (!file || typeof FileReader !== 'function') { toast('这个浏览器不支持读取文件'); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { toast('文件读不出来，换一个试试'); };
+    reader.onload = function () { favImportText(String(reader.result || '')); };
+    try {
+      reader.readAsText(file);
+    } catch (err) {
+      toast('文件读不出来，换一个试试');
+    }
+  }
+
+  function buildFavToolbar() {
+    var bar = document.createElement('div');
+    bar.className = 'fav-tools';
+    var empty = !favList.length;
+
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'fav-btn';
+    copy.textContent = '复制为 Markdown';
+    copy.disabled = empty;
+    copy.addEventListener('click', favCopyMarkdown);
+
+    var exp = document.createElement('button');
+    exp.type = 'button';
+    exp.className = 'fav-btn';
+    exp.textContent = '导出 JSON';
+    exp.disabled = empty;
+    exp.addEventListener('click', favExportJson);
+
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.className = 'fav-file';
+    input.accept = 'application/json,.json';
+    input.hidden = true;
+    input.setAttribute('aria-hidden', 'true');
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0];
+      input.value = '';   // 立刻重置：同一个文件可以重复选
+      if (file) favImportFile(file);
+    });
+
+    var imp = document.createElement('button');
+    imp.type = 'button';
+    imp.className = 'fav-btn';
+    imp.textContent = '导入 JSON';
+    imp.addEventListener('click', function () {
+      try { input.click(); } catch (err) { toast('这个浏览器不支持选择文件'); }
+    });
+
+    bar.appendChild(copy);
+    bar.appendChild(exp);
+    bar.appendChild(imp);
+    bar.appendChild(input);
+    return bar;
+  }
+
+  function renderReview() {
+    var box = $('#review-body');
+    if (!box) return;
+    syncFavMeta();
     box.textContent = '';
-    if (!items.length) { reviewSay(box, '正在积累中'); return; }
+
+    if (!favList.length) box.appendChild(reviewNote(FAV_EMPTY_TEXT, 'fav-empty'));
+    box.appendChild(buildFavToolbar());
+
+    if (reviewState.loading) box.appendChild(reviewNote('正在加载往期词…', 'rev-loading'));
+
+    var items = composeReviewItems();
+    if (!items.length) {
+      if (!reviewState.loading) box.appendChild(reviewNote('正在积累中'));
+      return;
+    }
+
+    if (favList.length > REVIEW_MAX) {
+      var more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'rev-more';
+      more.textContent = '换一批';
+      more.addEventListener('click', function () { renderReview(); });
+      box.appendChild(more);
+    }
 
     var grid = document.createElement('div');
     grid.className = 'rev-grid';
-
-    items.forEach(function (item) {
-      var card = document.createElement('article');
-      card.className = 'rev-card';
-
-      var flip = document.createElement('button');
-      flip.type = 'button';
-      flip.className = 'rev-flip';
-      flip.setAttribute('aria-pressed', 'false');
-      flip.setAttribute('aria-label', '翻转复习卡：' + item.word);
-
-      var front = document.createElement('span');
-      front.className = 'rev-face rev-front';
-      front.appendChild(line('rev-word', item.word, 'en'));
-      if (item.meaning) front.appendChild(line('rev-meaning', item.meaning));
-
-      var back = document.createElement('span');
-      back.className = 'rev-face rev-back';
-      back.setAttribute('aria-hidden', 'true');
-      if (item.phrase) back.appendChild(line('rev-phrase', item.phrase, 'en'));
-      if (item.synonyms.length) back.appendChild(line('rev-syn', '近义：' + item.synonyms.join(' / ')));
-      if (!item.phrase && !item.synonyms.length) back.appendChild(line('rev-empty', '这条还没有短语和近义'));
-
-      flip.appendChild(front);
-      flip.appendChild(back);
-      flip.addEventListener('click', function () {
-        var on = !card.classList.contains('on');
-        card.classList.toggle('on', on);
-        flip.setAttribute('aria-pressed', on ? 'true' : 'false');
-        front.setAttribute('aria-hidden', on ? 'true' : 'false');
-        back.setAttribute('aria-hidden', on ? 'false' : 'true');
-      });
-
-      card.appendChild(flip);
-      grid.appendChild(card);
-    });
-
+    items.forEach(function (item) { grid.appendChild(buildReviewCard(item)); });
     box.appendChild(grid);
   }
 
   function loadReview() {
-    var box = $('#review-body');
-    if (!box || reviewState.loading || reviewState.loaded) return;
+    if (reviewState.loaded || reviewState.loading) return;
 
-    // file:// 下 fetch 必然失败并在控制台留错误：直接给空态，保持控制台干净。
+    // file:// 下 fetch 必然失败并在控制台留错误：直接标记已加载，保持控制台干净。
     if (typeof window.fetch !== 'function' || window.location.protocol === 'file:') {
       reviewState.loaded = true;
-      reviewSay(box, '正在积累中');
+      reviewState.raw = [];
+      renderReview();
       return;
     }
 
     reviewState.loading = true;
-    reviewSay(box, '正在加载…', 'rev-loading');
+    renderReview();
 
     window.fetch('./vocab-log.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
@@ -2149,12 +2655,14 @@ body.fb-lock{overflow:hidden}
       .then(function (raw) {
         reviewState.loading = false;
         reviewState.loaded = true;
-        renderReviewCards(box, pickReviewItems(raw));
+        reviewState.raw = normalizePastWords(raw);
+        renderReview();
       })
       .catch(function () {
         reviewState.loading = false;
         reviewState.loaded = true;
-        reviewSay(box, '正在积累中');
+        reviewState.raw = [];
+        renderReview();
       });
   }
 
@@ -2163,7 +2671,9 @@ body.fb-lock{overflow:hidden}
     if (!fold) return;
     // 不传 step key：复习面板不参与当天五步完成度。
     fold.addEventListener('toggle', function () {
-      if (fold.open) loadReview();
+      if (!fold.open) return;
+      renderReview();
+      loadReview();
     });
   })();
 
@@ -2204,7 +2714,7 @@ body.fb-lock{overflow:hidden}
       chip.classList.toggle('stale', stale);
     }
     loadQuality(data.date || '');
-    renderVocab(Array.isArray(data.vocabulary) ? data.vocabulary : []);
+    renderVocab(Array.isArray(data.vocabulary) ? data.vocabulary : [], data.date || '');
     renderLong(data.longSentence || null);
     renderGrammar(data.grammar || null);
     renderDetail(data.detailQuestions || []);

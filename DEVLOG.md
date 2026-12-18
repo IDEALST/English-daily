@@ -4,6 +4,12 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.6] - 2026-12-17
+
+- Feature: 单词卡右上角星标收藏（独立 `english_daily_fav_v1`，7 字段快照 + 可选中文翻译字段，按 word 小写去重）；复习区改为“复习收藏单词”，按 0 / 1–10 / >10 联动，支持往期补位、`⭐ 收藏 / 往期` 标签、换一批、取消收藏、复制 Markdown、导出/导入 JSON。
+- QA: 豆包 T27 复审通过（无 P0/P1）；修复 P2 去重边界：`favRead` / `normalizePastWords` / `composeReviewItems` / `favDayCount` 使用 `Object.create(null)`，避免 `constructor/toString` 等原型键误判。
+- Note: 0 收藏时同时显示精确空状态文案与往期 10 词（兼容“维持现状”和“空状态”两条要求）；当前代码没有“记住了 / 有点混”控件，本次未新增。
+
 ## [v0.6.5] - 2026-12-14
 
 - Docs: 删除 `PROJECT_SUMMARY.md`（内容已合并进 README，git 历史可找回）；将 v0.2 PRD 归档到 `docs/archive/PRD-v0.2.md`，文件头标注旧的 5 维 / 25 分口径；README 链接同步。
@@ -143,7 +149,8 @@
 | v0.6.2 | 校验/网络 | 校验失败重试 + 空 object 兜底 + 网络 fail-fast |
 | v0.6.3 | CI 兜底 | 生成失败自动补跑一次（retry job） |
 | v0.6.4 | 文档 | README 重写 + 忽略本地 HANDOFF |
-| v0.6.5 | 本次变更 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
+| v0.6.5 | 文档 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
+| v0.6.6 | 本次变更 | 单词收藏本 + 复习区联动 |
 
 ## 已知边界（不阻塞）
 
