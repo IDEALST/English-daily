@@ -50,7 +50,17 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - grammar：grammar.point 必须是本次 longSentence 中实际出现的一个**具体**语法结构（如“which 指代整个主句”“not until 的倒装结构”“when 从句中的一般现在时被动”），不能是泛泛的“虚拟语气”“被动语态”；用一句大白话解释这个结构在这句话里为什么这样用，不要教科书定义；explanation 必须能对应到 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
    - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
-4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句且就是 longSentence；短句占比 ≥60%；模板句占比 ≤30%；每段开头不重复；grammar.point 能在 longSentence 中找到；vocabulary 之外的超纲生词为 0。不合格先改写，再输出。
+4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句且就是 longSentence；短句占比 ≥60%；模板句占比 ≤30%；每段开头不重复；grammar.point 能在 longSentence 中找到；vocabulary 之外的超纲生词为 0；破折号（—）全篇不超过 1 处；无 not X but Y / 空洞拔高词 / filler phrases。不合格先改写，再输出。
+5. 人味约束（Humanizer 表达禁令，写完逐条自查，命中任意一条即改写）：
+   a. 禁止 not X but Y / not just X, it's Y / It's not about X, it's about Y 句式——有观点就直接陈述，不要靠否定式对比来制造“深刻感”。
+   b. 禁止强行三段式并列（rule of three）：并列几项由内容需要决定，可以是两项、四项或不并列，不要为了凑三项而排比。
+   c. 禁止句尾堆叠 -ing 分析（highlighting / reflecting / showcasing / contributing to 之类），该收句就收句。
+   d. 禁止空洞拔高词：pivotal / crucial / vital / significant / testament / underscores / evolving landscape。
+   e. 禁止套话开头和套话结尾：With the development of... / Every coin has two sides / Despite challenges, ... continues to thrive。
+   f. 全篇破折号（—）不超过 1 处。
+   g. 禁止 filler phrases：in order to / due to the fact that / at this point in time（能直接说就直说）。
+   h. 避免 copula avoidance：该用 is/are 时就用 is/are，不要为了显得高级而绕开系动词。
+   说明：以上是**表达层禁令**，不改变第 2 条要求的辩证结构——「对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场」必须保留，禁止和稀泥；也不削弱句长分布、模板句、生词等任何原有硬约束。
 
 必须严格遵循以下 JSON 结构（前端按此渲染，缺一不可）：
 {
@@ -423,6 +433,7 @@ function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) 
     lines.push('昨天的开头是「' + previousOpening.slice(0, 120) + '」，今天的每段开头必须与它不同，禁止复用相同句式/短语。');
   }
   lines.push('硬性风格要求：短句（≤15 词）≥60%、复合句 ≤40%；全文最多 1 句 >30 词且该句必须是 longSentence；模板句占比 ≤30%；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
+  lines.push('人味要求：禁止 not X but Y / not just X, it\'s Y / It\'s not about X, it\'s about Y；禁止强行三段式并列；禁止句尾堆叠 -ing 分析；禁止 pivotal / crucial / vital / significant / testament / underscores / evolving landscape；破折号（—）全篇不超过 1 处；禁止 in order to / due to the fact that / at this point in time；该用 is/are 时就用。辩证结构（对立观点→反驳→有条件立场）必须保留。');
   if (feedback) {
     lines.push('本次是重写：请保持主题「' + (topic || '今日主题') + '」不变，但必须完整重写，不要只改几处。');
     lines.push('上一版被教研质检判为低分，必须修复以下问题：' + String(feedback).slice(0, 500));
@@ -573,15 +584,27 @@ async function generate() {
     console.log('[daily] FORCE_RETRY=1：强制走一次重写（调试用）');
   }
 
+  // 重写判定：阈值一律取 eval.js 导出的 LOW_SCORE_THRESHOLD 常量，不在本文件硬编码分数。
+  const LOW_SCORE_THRESHOLD = evalMod.LOW_SCORE_THRESHOLD;
+  const belowThreshold = report.ok
+    && typeof report.total === 'number'
+    && report.total < LOW_SCORE_THRESHOLD;
+  if (report.ok && belowThreshold) report.low_quality = true;
+
   if (report.ok && report.low_quality) {
     retried = true;
     attempts = 2;
-    console.log('[daily] 质检低于阈值/句式不合格，触发自动重写…');
+    console.log('[daily] 质检低于阈值（' + (typeof report.total === 'number' ? report.total + '/' + report.max : '不可用') +
+      '，阈值 ' + LOW_SCORE_THRESHOLD + '）或句式不合格，触发自动重写…');
     try {
+      const toneFeedback = report.human_tone_evidence
+        ? '人味问题（原文证据）：' + String(report.human_tone_evidence).slice(0, 160) + '。'
+        : '';
       const retryMessages = buildUserPrompt(
         date,
         previousTopic,
-        report.suggestions || '句子过长、长句过多或句式重复，请改用短句并打散开头',
+        [toneFeedback, report.suggestions || '句子过长、长句过多或句式重复，请改用短句并打散开头']
+          .filter(Boolean).join(' '),
         data.article && data.article.topic ? data.article.topic.zh : '',
         previousOpening
       );

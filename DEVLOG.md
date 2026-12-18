@@ -4,6 +4,13 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.7] - 2026-12-18
+
+- Feature: 接入 Humanizer 写作约束（not X but Y、rule of three、-ing 堆叠、空洞拔高词、套话开头/结尾、破折号 ≤1、filler、copula avoidance），保留原有辩证结构与生成硬约束。
+- Evals: 新增第 8 维 `human_tone`（1–5，扣分需引用原文证据）；`MAX_SCORE` 35 → 40，`LOW_SCORE_THRESHOLD` 29 → 33；新增 `human_tone_evidence` / 客观信号 / 校准兜底（命中时 ≤3）。
+- Fix: `index.html` 质检徽章不再硬编码 `/35`，改读 `report.max`，旧报告缺 `max` / `human_tone` 时安全降级；`check.js` 同步八维契约与 40/33 断言。
+- QA: WorkBuddy T28 回执；`node check.js` 14 项通过；语法通过；当前 12-18 `eval-report` 仍是旧 7 维/35 分，下次生成产出 8 维/40 分。
+
 ## [v0.6.6] - 2026-12-17
 
 - Feature: 单词卡右上角星标收藏（独立 `english_daily_fav_v1`，7 字段快照 + 可选中文翻译字段，按 word 小写去重）；复习区改为“复习收藏单词”，按 0 / 1–10 / >10 联动，支持往期补位、`⭐ 收藏 / 往期` 标签、换一批、取消收藏、复制 Markdown、导出/导入 JSON。
@@ -150,7 +157,8 @@
 | v0.6.3 | CI 兜底 | 生成失败自动补跑一次（retry job） |
 | v0.6.4 | 文档 | README 重写 + 忽略本地 HANDOFF |
 | v0.6.5 | 文档 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
-| v0.6.6 | 本次变更 | 单词收藏本 + 复习区联动 |
+| v0.6.6 | 收藏本 | 单词收藏本 + 复习区联动 |
+| v0.6.7 | 本次变更 | Humanizer 约束 + human_tone 八维评分 |
 
 ## 已知边界（不阻塞）
 

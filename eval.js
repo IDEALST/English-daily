@@ -3,7 +3,7 @@
 /**
  * 每日内容质检（Evals）
  * 读取 daily.json，调用豆包模型扮演「四级教研主任」按 Rubric 打分，
- * 输出 eval-report.json（7 维、满分 35）；由 generate.js 调用，也可手动运行。
+ * 输出 eval-report.json（8 维、满分 40）；由 generate.js 调用，也可手动运行。
  *
  * 本地运行：
  *   DOUBAO_API_KEY=xxx node eval.js
@@ -20,8 +20,20 @@ const IN_FILE = path.join(__dirname, 'daily.json');
 const OUT_FILE = path.join(__dirname, 'eval-report.json');
 const TMP_FILE = path.join(__dirname, '.eval-report.tmp.json');
 
-const MAX_SCORE = 35;
-const LOW_SCORE_THRESHOLD = 29;
+const MAX_SCORE = 40;
+const LOW_SCORE_THRESHOLD = 33;
+
+/** 评分维度清单（顺序即裁判 Prompt 与报告 dimensions 的顺序）。 */
+const SCORE_KEYS = [
+  'vocabulary_match',
+  'sentence_valid',
+  'exercise_accuracy',
+  'word_count',
+  'difficulty_match',
+  'template_ratio',
+  'vocab_coverage',
+  'human_tone'
+];
 
 const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负责给「每日精读」内容做质检。
 请严格按下面的 Rubric 给内容打分，每项 1-5 分（1=差，3=合格，5=优秀）：
@@ -34,6 +46,16 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
    同时必须看客观句长统计：如果超过 30 词的句子多于 1 句、短句（≤15 词）比例低于 60%、出现模板化开头或段首重复，difficulty_match 必须 ≤2；如果通篇长难句、几乎没有短句，给 1 分。
 6. template_ratio：模板句占比。模板句指 With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等开头或整句模板。模板句占比 >30% 必须 ≤2；10%–30% 可 3–4；<10% 可 4–5。
 7. vocab_coverage：生词率 5%–10%。150–170 词中超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词越多分越低；大量超纲词给 1–2。
+8. human_tone：读起来像不像真人写的。
+   - 5 分 = 读起来像真人写的，节奏自然，无明显模板感；
+   - 4 分 = 整体自然，有一两处轻微 AI 腔；
+   - 3 分 = 能看出 AI 痕迹，但信息有效；
+   - 2 分 = 明显 AI 腔；
+   - 1 分 = 高度模板化。
+   只看**结构性 AI 腔**：not X but Y / not just X, it's Y / It's not about X, it's about Y 句式；强行三段式并列（rule of three）；句尾堆叠 -ing 分析（highlighting / reflecting / showcasing / contributing to）；空洞拔高词（pivotal / crucial / vital / significant / testament / underscores / evolving landscape）；copula avoidance（该用 is/are 时为了显得高级而绕开）；filler phrases（in order to / due to the fact that / at this point in time）；破折号（—）滥用。
+   **边界（避免重复扣分）**：套话句占比（With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等）由 template_ratio 负责，human_tone 不再因同一句套话重复扣分。
+   **校准规则**：只要文章出现 not X but Y、pivotal、crucial、testament、underscores 等结构性 AI 腔，human_tone 不得高于 3 分。
+   **证据要求**：human_tone ≤4 时，必须在 human_tone_evidence 中引用**至少一句原文**（≤80 字符）作为扣分证据；human_tone = 5 时给空字符串。
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释：
 {
@@ -44,8 +66,10 @@ const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负�
     "word_count": 1-5,
     "difficulty_match": 1-5,
     "template_ratio": 1-5,
-    "vocab_coverage": 1-5
+    "vocab_coverage": 1-5,
+    "human_tone": 1-5
   },
+  "human_tone_evidence": "human_tone ≤4 时引用的一句原文证据，否则空字符串",
   "suggestions": "一句到两句可执行的改进建议（不超过 60 字）"
 }`;
 
@@ -151,6 +175,42 @@ function wordAppears(word, text) {
   return stem.length >= 4 && haystack.indexOf(stem) !== -1;
 }
 
+/**
+ * 结构性 AI 腔的客观探测：给裁判提供事实，也用于 human_tone 的校准兜底。
+ * 只查「表达层」问题，不碰 template_ratio 负责的套话句占比，避免重复扣分。
+ */
+function humanToneSignals(data) {
+  const text = essayText(data);
+  const collect = function (pattern) {
+    const out = [];
+    const re = new RegExp(pattern.source, pattern.flags.indexOf('g') === -1 ? pattern.flags + 'g' : pattern.flags);
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      out.push(m[0]);
+      if (m.index === re.lastIndex) re.lastIndex += 1;
+    }
+    return out;
+  };
+
+  const notXButY = collect(/\bnot\s+(?:just\s+|merely\s+|simply\s+)?[a-z][^,.;:!?]{0,60}?\s+but\b/i)
+    .concat(collect(/\bit(?:'s|\s+is)\s+not\s+(?:about|just)\b/i));
+  const inflated = collect(/\b(?:pivotal|crucial|vital|significant|testament|underscores?|evolving landscape)\b/i);
+  const ingTail = collect(/\b(?:highlighting|reflecting|showcasing|contributing to)\b/i);
+  const filler = collect(/\b(?:in order to|due to the fact that|at this point in time)\b/i);
+  const emDashCount = (text.match(/—/g) || []).length;
+
+  return {
+    notXButY: notXButY,
+    inflatedWords: inflated,
+    ingTail: ingTail,
+    fillerPhrases: filler,
+    emDashCount: emDashCount,
+    emDashOverLimit: emDashCount > 1,
+    // 任务规定的校准触发项：not X but Y + 空洞拔高词
+    calibrationHit: notXButY.length > 0 || inflated.length > 0
+  };
+}
+
 /** 先做客观检测，给裁判模型提供事实依据，减少“拍脑袋打分”。 */
 function objectiveChecks(data) {
   const essay = essayText(data);
@@ -177,7 +237,8 @@ function objectiveChecks(data) {
     detailQuestionCount: details.length,
     badAnswerIndexes: badAnswers,
     wordCountOutOfRange: essayWords < 150 || essayWords > 170,
-    sentenceStats: sentenceStats(data)
+    sentenceStats: sentenceStats(data),
+    humanTone: humanToneSignals(data)
   };
 }
 
@@ -212,7 +273,7 @@ function extractJsonObject(raw) {
 }
 
 function normalizeScores(scores) {
-  const keys = ['vocabulary_match', 'sentence_valid', 'exercise_accuracy', 'word_count', 'difficulty_match', 'template_ratio', 'vocab_coverage'];
+  const keys = SCORE_KEYS;
   const out = {};
   keys.forEach(function (key) {
     const value = Number(scores && scores[key]);
@@ -224,7 +285,7 @@ function normalizeScores(scores) {
   return out;
 }
 
-/** 确定性兜底：句式硬伤/词数越界/模板句超量时，主动压低对应维度。 */
+/** 确定性兜底：句式硬伤/词数越界/模板句超量/结构性 AI 腔时，主动压低对应维度。 */
 function applyStyleGate(scores, checks) {
   const out = Object.assign({}, scores);
   if (checks && checks.sentenceStats && checks.sentenceStats.styleViolation) {
@@ -236,22 +297,29 @@ function applyStyleGate(scores, checks) {
   if (checks && checks.wordCountOutOfRange) {
     out.word_count = Math.min(out.word_count, 2);
   }
+  // 校准规则：出现 not X but Y / pivotal / crucial / testament / underscores 等，human_tone 不得高于 3。
+  if (out.human_tone != null && checks && checks.humanTone && checks.humanTone.calibrationHit) {
+    out.human_tone = Math.min(out.human_tone, 3);
+  }
   return out;
 }
 
-function buildReport(data, scores, suggestions, model, checks) {
+function buildReport(data, scores, suggestions, model, checks, humanToneEvidence) {
   const total = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
   const styleViolation = !!(checks && checks.sentenceStats && checks.sentenceStats.styleViolation);
-  const weakNewDimensions = scores.template_ratio <= 2 || scores.vocab_coverage <= 2;
+  const weakNewDimensions = scores.template_ratio <= 2 || scores.vocab_coverage <= 2 || scores.human_tone <= 2;
+  const evidenceText = String(humanToneEvidence || '').trim().slice(0, 160);
   return {
     ok: true,
     date: data.date || todayInChina(),
     generatedAt: new Date().toISOString(),
     model: model,
+    dimensions: SCORE_KEYS.slice(),
     scores: scores,
     total: total,
     max: MAX_SCORE,
     suggestions: String(suggestions || '').trim().slice(0, 120),
+    human_tone_evidence: evidenceText || (scores.human_tone <= 4 ? '（裁判未提供原文证据）' : ''),
     evidence: checks,
     low_quality: total < LOW_SCORE_THRESHOLD || styleViolation || weakNewDimensions,
     style_violation: styleViolation
@@ -335,16 +403,17 @@ async function judge(apiKey, model, data, checks) {
 
   return {
     scores: normalizeScores(parsed.scores),
-    suggestions: parsed.suggestions
+    suggestions: parsed.suggestions,
+    humanToneEvidence: parsed.human_tone_evidence
   };
 }
 
-/** 完整评测：客观检测 → 裁判打分 → 确定性风格/词数压低 → 报告。 */
+/** 完整评测：客观检测 → 裁判打分 → 确定性风格/词数/人味压低 → 报告。 */
 async function evaluate(data, apiKey, model) {
   const checks = objectiveChecks(data);
   const result = await judge(apiKey, model, data, checks);
   const scores = applyStyleGate(result.scores, checks);
-  return buildReport(data, scores, result.suggestions, model, checks);
+  return buildReport(data, scores, result.suggestions, model, checks, result.humanToneEvidence);
 }
 
 function buildFailureReport(data, model, err) {
@@ -357,9 +426,11 @@ function buildFailureReport(data, model, err) {
     model: model,
     error: String(err && err.message ? err.message : err).slice(0, 300),
     scores: null,
+    dimensions: SCORE_KEYS.slice(),
     total: null,
     max: MAX_SCORE,
     suggestions: '',
+    human_tone_evidence: '',
     evidence: checks,
     low_quality: false
   };
@@ -409,6 +480,7 @@ module.exports = {
   normalizeScores: normalizeScores,
   objectiveChecks: objectiveChecks,
   sentenceStats: sentenceStats,
+  humanToneSignals: humanToneSignals,
   applyStyleGate: applyStyleGate,
   buildReport: buildReport,
   buildFailureReport: buildFailureReport,
@@ -416,6 +488,7 @@ module.exports = {
   writeReport: writeReport,
   wordAppears: wordAppears,
   countWords: countWords,
+  SCORE_KEYS: SCORE_KEYS,
   LOW_SCORE_THRESHOLD: LOW_SCORE_THRESHOLD,
   MAX_SCORE: MAX_SCORE
 };

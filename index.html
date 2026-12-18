@@ -2766,34 +2766,53 @@ body.fb-lock{overflow:hidden}
       })
       .then(function (report) {
         if (!report || report.date !== dataDate) return;
-        chip.className = 'qchip';
-        if (report.ok === false) {
-          if (report.forced === true) {
-            chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
-            chip.className = 'qchip low';
+        try {
+          chip.className = 'qchip';
+          if (report.ok === false) {
+            if (report.forced === true) {
+              chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
+              chip.className = 'qchip low';
+              chip.title = report.error || '';
+              chip.hidden = false;
+              return;
+            }
+            chip.textContent = '质检暂不可用';
             chip.title = report.error || '';
             chip.hidden = false;
             return;
           }
-          chip.textContent = '质检暂不可用';
-          chip.title = report.error || '';
+          var total = Number(report.total);
+          if (!isFinite(total)) return;
+
+          // 满分一律取报告里的 max；旧报告没有 max 时按维度数×5 推导，再不行就不带分母显示。
+          var scores = (report.scores && typeof report.scores === 'object') ? report.scores : null;
+          var dimCount = scores ? Object.keys(scores).length : 0;
+          var rawMax = Number(report.max);
+          var max = (isFinite(rawMax) && rawMax > 0)
+            ? rawMax
+            : (dimCount > 0 ? dimCount * 5 : 0);
+          var denom = max > 0 ? '/' + max : '';
+          // 旧报告没有 human_tone：只在有值时展示，不影响徽章主文案。
+          var toneRaw = scores ? Number(scores.human_tone) : NaN;
+          var toneNote = (isFinite(toneRaw) && toneRaw > 0) ? ' · 人味 ' + toneRaw + '/5' : '';
+          var toneEvidence = typeof report.human_tone_evidence === 'string' ? report.human_tone_evidence : '';
+          var qualityText = '教研质检 ' + total + denom + toneNote;
+
+          if (report.low_quality === true || report.forced === true) {
+            chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
+            chip.className = 'qchip ' + (max > 0 && total >= max * 0.7 ? 'mid' : 'low');
+            chip.title = qualityText + (report.suggestions ? ' · ' + report.suggestions : '') + (toneEvidence ? ' · ' + toneEvidence : '');
+            chip.hidden = false;
+            return;
+          }
+          chip.textContent = qualityText;
+          chip.className = 'qchip ' + (max > 0 ? (total >= max * 0.9 ? 'good' : total >= max * 0.7 ? 'mid' : 'low') : 'mid');
+          chip.title = (report.suggestions || '') + (toneEvidence ? ' · ' + toneEvidence : '');
           chip.hidden = false;
-          return;
+        } catch (err) {
+          // 报告结构异常（缺 max / 缺 human_tone / 分数非数字）一律静默降级：保持隐藏，不白屏。
+          chip.hidden = true;
         }
-        var total = Number(report.total);
-        var max = Number(report.max) || 35;
-        if (!isFinite(total)) return;
-        if (report.low_quality === true || report.forced === true) {
-          chip.textContent = report.badge_note || '今日文章难度偏高，酌情阅读';
-          chip.className = 'qchip ' + (total >= max * 0.7 ? 'mid' : 'low');
-          chip.title = '教研质检 ' + total + '/' + max + (report.suggestions ? ' · ' + report.suggestions : '');
-          chip.hidden = false;
-          return;
-        }
-        chip.textContent = '教研质检 ' + total + '/' + max;
-        chip.className = 'qchip ' + (total >= max * 0.9 ? 'good' : total >= max * 0.7 ? 'mid' : 'low');
-        chip.title = report.suggestions || '';
-        chip.hidden = false;
       })
       .catch(function () { /* 没有评测文件时保持隐藏 */ });
   }
