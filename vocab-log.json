@@ -795,5 +795,105 @@
       "slop",
       "overflow"
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "addictive",
+    "meaning": "adj. 使人上瘾的，使人入迷的",
+    "phrase": "addictive design",
+    "synonyms": [
+      "habit-forming",
+      "obsessive"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "regulator",
+    "meaning": "n. 监管机构，监管者",
+    "phrase": "digital regulators",
+    "synonyms": [
+      "supervisor",
+      "oversight body"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "fine",
+    "meaning": "v. 对…处以罚款",
+    "phrase": "fine sb. for sth.",
+    "synonyms": [
+      "penalize",
+      "charge a penalty"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "push back",
+    "meaning": "（短语动词）强烈反对，抵制",
+    "phrase": "push back against a habit",
+    "synonyms": [
+      "resist",
+      "object"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "shape",
+    "meaning": "v. 影响，决定…的形成与发展",
+    "phrase": "shape usage limits",
+    "synonyms": [
+      "influence",
+      "determine"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "bypass",
+    "meaning": "v. 绕开，规避（规则、流程等）",
+    "phrase": "bypass intentional decision-making",
+    "synonyms": [
+      "circumvent",
+      "avoid"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "hook",
+    "meaning": "v. 吸引，使入迷",
+    "phrase": "hook user attention",
+    "synonyms": [
+      "captivate",
+      "engage"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "disable",
+    "meaning": "v. 关闭（设备功能），使失效",
+    "phrase": "disable autoplay",
+    "synonyms": [
+      "deactivate",
+      "turn off"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "tweak",
+    "meaning": "n. 小幅调整，小改动",
+    "phrase": "small tweaks",
+    "synonyms": [
+      "adjustment",
+      "modification"
+    ]
+  },
+  {
+    "date": "2026-12-20",
+    "word": "sacrifice",
+    "meaning": "v. 牺牲，舍弃（有价值的事物）",
+    "phrase": "sacrifice study time",
+    "synonyms": [
+      "give up",
+      "forgo"
+    ]
   }
 ]

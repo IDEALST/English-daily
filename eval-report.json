@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-18T16:53:34.144Z",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-19T16:54:15.227Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -15,31 +15,34 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 4,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
     "word_count": 5,
-    "difficulty_match": 5,
+    "difficulty_match": 4,
     "template_ratio": 5,
     "vocab_coverage": 5,
     "human_tone": 5
   },
   "total": 39,
   "max": 40,
-  "suggestions": "建议优化长难句的成分标注，将第二分句的各语法成分对应到正确字段，提升拆解严谨性。",
+  "suggestions": "可适当增加1个中等长度复合句提升难度，将wind down等常用短语补充进核心词汇表。",
   "human_tone_evidence": "",
   "evidence": {
     "essayWordCount": 152,
     "vocabularyCount": 10,
-    "missingWords": [],
+    "missingWords": [
+      "shape",
+      "sacrifice"
+    ],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 11,
-      "short15": 10,
+      "sentenceCount": 13,
+      "short15": 12,
       "long30": 1,
-      "shortRatio": 0.91,
-      "avgWords": 13.8,
+      "shortRatio": 0.92,
+      "avgWords": 11.7,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
