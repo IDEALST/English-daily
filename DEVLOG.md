@@ -4,6 +4,14 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.8] - 2026-12-19
+
+- Feature: 双轨选材——`generate.js` 新增 `fetchSourceArticle()`：从 RSS 信源池随机取未使用 item，生成前注入 BEGIN_SOURCE 素材块；无可用素材时原样使用既有 `SYSTEM_PROMPT` 降级，不改变原有话题/句式/生词/Humanizer 约束。
+- Data: 新增 `used_sources.json`，生成成功后记录本次 `guid`（无则 link）并按去重追加；`.github/workflows/daily.yml` 的两个提交步骤都加入该文件。
+- Deps: 新增 `rss-parser` 3.13.0（package.json / package-lock）。
+- Optimization: 保留用户给的 3 个源，另加 NPR World 作为备用；本地探测 China Daily 指定 RSS 为 404、BBC 超时，NPR 可用。
+- Test: `node generate.js` 占位 key 本地跑，走到“今日信源：NPR News · World”后因 401 停止；未写 daily/used_sources。
+
 ## [v0.6.7] - 2026-12-18
 
 - Feature: 接入 Humanizer 写作约束（not X but Y、rule of three、-ing 堆叠、空洞拔高词、套话开头/结尾、破折号 ≤1、filler、copula avoidance），保留原有辩证结构与生成硬约束。
@@ -158,7 +166,8 @@
 | v0.6.4 | 文档 | README 重写 + 忽略本地 HANDOFF |
 | v0.6.5 | 文档 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
 | v0.6.6 | 收藏本 | 单词收藏本 + 复习区联动 |
-| v0.6.7 | 本次变更 | Humanizer 约束 + human_tone 八维评分 |
+| v0.6.7 | 评分 | Humanizer 约束 + human_tone 八维评分 |
+| v0.6.8 | 本次变更 | RSS 实时信源 + AI 加工双轨制 |
 
 ## 已知边界（不阻塞）
 

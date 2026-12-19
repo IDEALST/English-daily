@@ -25,6 +25,7 @@ English Daily 是一个“每天一小篇”的英语微习惯产品。它不做
 - **每日精读，不重样**：话题按教育 / 社会 / 科技 / 文化四类轮换，落到具体校园或生活场景，不写“XX 很重要”式空洞议论文。
 - **语境式学习**：词汇、例句、长难句、语法、阅读题全部来自同一篇范文。
 - **学习闭环**：连续打卡、错题本、往期词汇复习、翻译判分反馈；进度本地保存。
+- **实时信源 + AI 加工**：优先从 RSS 取当天未用过的世界/科技新闻作为素材，取不到时自动降级为纯约束生成。
 - **单词收藏本**：词卡右上角星标收藏；复习区按收藏数量联动（0 / 1–10 / >10），支持换一批、复制 Markdown、导入导出 JSON。
 - **发音辅助**：PC 使用浏览器 `speechSynthesis`；移动端（含微信 UA）自动降级为有道 `<audio>` 音频流，失败有 toast 提示。
 - **站内反馈**：右下角悬浮按钮打开原生反馈弹窗，提交 Bug / 建议，带本地 24 小时防刷。
@@ -64,7 +65,7 @@ flowchart LR
 - 失败时保留 `.daily-debug.json` 并上传 Actions artifact，避免“只看到 exit 1”；
 - 网络预检失败会 **20 秒内快速失败**，不再拖满 10 分钟；
 - 首次生成失败后，`retry` job 会等 90 秒换一台 runner **自动补跑一次**；两次都失败才需要人工补跑；
-- 每天由 bot 自动提交 `daily.json` / `daily.js` / `eval-report.json` / `vocab-log.json`。
+- 每天由 bot 自动提交 `daily.json` / `daily.js` / `eval-report.json` / `vocab-log.json` / `used_sources.json`。
 
 ### 八维评分
 
@@ -104,6 +105,7 @@ flowchart LR
 | `daily.js` | 同一份数据的 `window.__DAILY__` 快照，供 `file://` 兜底 | 与 `daily.json` 同源，不要单独手改 |
 | `eval-report.json` | 当日质检报告（满分 40，含 `max` / `dimensions` / `human_tone`），前端按日期匹配 | 旧报告缺 `max` / `human_tone` 时前端会自动降级显示 |
 | `vocab-log.json` | 历史词汇日志，按日期幂等追加 | 手改会被下次流水线覆盖 |
+| `used_sources.json` | 已用 RSS 信源的 guid / link，生成成功后追加去重 | 手改会被下次流水线覆盖 |
 
 ### 工程配置
 
@@ -111,7 +113,7 @@ flowchart LR
 |---|---|
 | `.github/workflows/daily.yml` | 每日生成：闸门 → 生成 → 质检 → 提交；失败自动补跑一次 |
 | `.github/workflows/retro.yml` | 每周日生成周度复盘 |
-| `package.json` / `package-lock.json` | 依赖与脚本（运行时仅 `openai` 一个依赖） |
+| `package.json` / `package-lock.json` | 依赖与脚本（运行时 `openai` + `rss-parser`） |
 | `.gitignore` | 忽略 `node_modules`、`.env`、临时调试文件 |
 
 ## 开发方式

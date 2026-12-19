@@ -5,14 +5,15 @@
  * 由 GitHub Actions 每天北京时间 00:00 触发，也可本地手动运行：
  *   DOUBAO_API_KEY=xxx node generate.js
  *
- * 依赖：openai（兼容 Ark / 火山方舟的 OpenAI 协议）
- * 输出：daily.json / daily.js / eval-report.json / vocab-log.json
+ * 依赖：openai（兼容 Ark / 火山方舟的 OpenAI 协议）、rss-parser（RSS 信源读取）
+ * 输出：daily.json / daily.js / eval-report.json / vocab-log.json / used_sources.json
  */
 
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const OpenAI = require('openai');
+const Parser = require('rss-parser');
 const evalMod = require('./eval.js');
 
 const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
@@ -22,6 +23,23 @@ const TMP_FILE = path.join(__dirname, '.daily.json.tmp');
 const DEBUG_FILE = path.join(__dirname, '.daily-debug.json');
 const VOCAB_LOG_FILE = process.env.VOCAB_LOG_FILE || path.join(__dirname, 'vocab-log.json');
 const VOCAB_LOG_TMP = path.join(path.dirname(VOCAB_LOG_FILE), '.vocab-log.json.tmp');
+const USED_SOURCES_FILE = process.env.USED_SOURCES_FILE || path.join(__dirname, 'used_sources.json');
+
+const RSS_SOURCES = [
+  { name: 'China Daily · World', url: 'https://www.chinadaily.com.cn/rss/world_rss.xml' },
+  { name: 'BBC News · World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+  { name: 'BBC News · Technology', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml' },
+  // 备用源：国内网络访问 BBC 容易超时，NPR World 本地实测可用。
+  { name: 'NPR News · World', url: 'https://feeds.npr.org/1004/rss.xml' }
+];
+
+const rssParser = new Parser({
+  timeout: 12000,
+  headers: {
+    'User-Agent': 'EnglishDaily/1.0 (+https://github.com/IDEALST/English-daily)',
+    'Accept': 'application/rss+xml, application/xml, text/xml, */*'
+  }
+});
 
 const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教练。请为当代大学生生成一份“每日英文精读”。
 
@@ -540,6 +558,138 @@ async function requestDataWithRetry(client, apiKey, model, messages, maxAttempts
   throw lastErr;
 }
 
+/* ---------------- 实时信源（RSS）→ AI 加工 ---------------- */
+
+function sourceId(source) {
+  if (!source) return '';
+  if (typeof source === 'string') return source.trim();
+  return String(source.guid || source.link || source.id || '').trim();
+}
+
+function cleanSourceText(value, maxLength) {
+  var text = String(value == null ? '' : value)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return maxLength && text.length > maxLength ? text.slice(0, maxLength).trim() + '…' : text;
+}
+
+function shuffleCopy(list) {
+  var copy = list.slice();
+  for (var i = copy.length - 1; i > 0; i -= 1) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+/** 读取已用 guid/link；文件缺失、损坏或非数组都视为空集合。 */
+function readUsedSources() {
+  try {
+    var raw = fs.readFileSync(USED_SOURCES_FILE, 'utf8').replace(/^\uFEFF/, '');
+    var parsed = JSON.parse(raw);
+    var list = Array.isArray(parsed) ? parsed : [];
+    var ids = new Set();
+    list.forEach(function (entry) {
+      var id = '';
+      if (typeof entry === 'string') id = entry.trim();
+      else if (entry && typeof entry === 'object') id = String(entry.guid || entry.link || entry.id || '').trim();
+      if (id) ids.add(id);
+    });
+    return ids;
+  } catch (err) {
+    return new Set();
+  }
+}
+
+/** 生成成功后记录本次 guid（没有 guid 则记录 link）；失败只告警，不影响主流程。 */
+function markSourceUsed(source) {
+  var id = sourceId(source);
+  if (!id) return false;
+  var used = readUsedSources();
+  if (used.has(id)) return false;
+  used.add(id);
+  try {
+    fs.writeFileSync(USED_SOURCES_FILE, JSON.stringify(Array.from(used), null, 2) + '\n', 'utf8');
+    return true;
+  } catch (err) {
+    console.warn('[daily] used_sources.json 写入失败（不影响今日内容）：' + err.message);
+    return false;
+  }
+}
+
+/**
+ * 随机顺序尝试信源，取一条未使用过的 item。
+ * 任何网络/解析/空列表/全部已用异常都不抛出；全部失败返回 null，走纯约束降级。
+ */
+async function fetchSourceArticle() {
+  var used = readUsedSources();
+  var feeds = shuffleCopy(RSS_SOURCES);
+  for (var f = 0; f < feeds.length; f += 1) {
+    var feed = feeds[f];
+    try {
+      var parsed = await rssParser.parseURL(feed.url);
+      var items = parsed && Array.isArray(parsed.items) ? parsed.items : [];
+      var fresh = [];
+      items.forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var id = sourceId(item);
+        if (!id || used.has(id)) return;
+        var title = cleanSourceText(item.title, 180);
+        var summary = cleanSourceText(
+          item.contentSnippet || item.summary || item.content || item.description || '',
+          900
+        );
+        if (!title && !summary) return;
+        fresh.push({
+          title: title,
+          summary: summary,
+          link: String(item.link || '').trim(),
+          guid: String(item.guid || item.id || '').trim(),
+          sourceName: feed.name
+        });
+      });
+      if (!fresh.length) continue;
+      return fresh[Math.floor(Math.random() * fresh.length)];
+    } catch (err) {
+      console.warn('[daily] RSS 读取失败：' + feed.name + ' | ' + String((err && err.message) || err).slice(0, 120));
+    }
+  }
+  return null;
+}
+
+/**
+ * 有素材时，在“话题范围”之后插入 BEGIN_SOURCE 块；无素材时原样返回 SYSTEM_PROMPT，
+ * 确保降级路径不改变任何既有约束。
+ */
+function buildSystemPrompt(source) {
+  if (!source) return SYSTEM_PROMPT;
+  var block = [
+    '以下为今日参考素材，只能基于 BEGIN_SOURCE 与 END_SOURCE 之间的事实、数据、机构或争议进行创作，不得编造区间外的事实。',
+    'BEGIN_SOURCE',
+    '标题：' + (source.title || ''),
+    '摘要：' + (source.summary || ''),
+    '来源：' + (source.sourceName || ''),
+    'END_SOURCE',
+    '',
+    '不要复述或翻译这篇报道。请以其核心争议或机制为起点，展开你原有的“对立观点 → 反驳 → 有条件立场”的思辨结构。文章末尾可加一行极短来源标注。',
+    '原有的话题轮换、Humanizer 8 条约束、句式比例、生词限制全部保留，不要删除。'
+  ].join('\n');
+  var marker = '2. 范文：';
+  if (SYSTEM_PROMPT.indexOf(marker) === -1) return SYSTEM_PROMPT + '\n\n' + block;
+  return SYSTEM_PROMPT.replace(marker, block + '\n' + marker);
+}
+
 async function generate() {
   const apiKey = process.env.DOUBAO_API_KEY;
   if (!apiKey) throw new Error('缺少环境变量 DOUBAO_API_KEY');
@@ -554,11 +704,18 @@ async function generate() {
   const date = todayInChina();
   const previousTopic = readPreviousTopic();
   const previousOpening = readPreviousOpening();
+  const source = await fetchSourceArticle();
+  if (source) {
+    console.log('[daily] 今日信源：' + source.sourceName + ' | ' + String(source.title || '').slice(0, 80));
+  } else {
+    console.log('[daily] 未取到可用信源，使用纯约束 Prompt');
+  }
+  const systemPrompt = buildSystemPrompt(source);
   const messages = buildUserPrompt(date, previousTopic, null, '', previousOpening);
 
   console.log('[daily] 第 1 次生成…');
   let data = await requestDataWithRetry(client, apiKey, model, [
-    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'system', content: systemPrompt },
     { role: 'user', content: messages }
   ], 3, '首轮生成');
 
@@ -609,7 +766,7 @@ async function generate() {
         previousOpening
       );
       const retryData = await requestDataWithRetry(client, apiKey, model, [
-        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'system', content: systemPrompt },
         { role: 'user', content: retryMessages }
       ], 2, '重写');
       data = retryData;
@@ -664,6 +821,16 @@ async function generate() {
 
   evalMod.writeReport(report);
   console.log('[daily] 质检报告：' + (report.ok ? report.total + '/' + report.max : '不可用') + (report.forced ? '（已强制标记低质量）' : ''));
+
+  // 只有真正生成成功后才把本次信源记入 used_sources.json；失败不占用信源。
+  if (source) {
+    if (markSourceUsed(source)) {
+      console.log('[daily] used_sources.json 已记录：' + source.sourceName + ' | ' + String(source.title || '').slice(0, 60));
+    } else {
+      console.log('[daily] used_sources.json 未新增（已记录或无 id）');
+    }
+  }
+
   return data;
 }
 
@@ -713,6 +880,11 @@ module.exports = {
   appendTodayVocabToLog: appendTodayVocabToLog,
   buildUserPrompt: buildUserPrompt,
   topicCategoryForDate: topicCategoryForDate,
+  fetchSourceArticle: fetchSourceArticle,
+  buildSystemPrompt: buildSystemPrompt,
+  readUsedSources: readUsedSources,
+  markSourceUsed: markSourceUsed,
+  sourceId: sourceId,
   SYSTEM_PROMPT: SYSTEM_PROMPT,
   DEFAULT_MODEL: DEFAULT_MODEL
 };
