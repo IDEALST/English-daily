@@ -895,5 +895,105 @@
       "give up",
       "forgo"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "curriculum",
+    "meaning": "n. （学校的）课程体系",
+    "phrase": "curriculum review",
+    "synonyms": [
+      "syllabus",
+      "course plan"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "permanent",
+    "meaning": "adj. 永久的，长期不变的",
+    "phrase": "permanent seat",
+    "synonyms": [
+      "fixed",
+      "long-lasting"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "elected",
+    "meaning": "adj. 选举产生的",
+    "phrase": "elected representative",
+    "synonyms": [
+      "voted-in",
+      "selected by ballot"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "replacement",
+    "meaning": "n. 替换，替代",
+    "phrase": "full replacement",
+    "synonyms": [
+      "substitution",
+      "swap"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "faculty",
+    "meaning": "n. （高等院校的）全体教职工",
+    "phrase": "frontline faculty",
+    "synonyms": [
+      "teaching staff",
+      "academic staff"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "specialized",
+    "meaning": "adj. 专业的，专门的",
+    "phrase": "specialized expertise",
+    "synonyms": [
+      "expert",
+      "targeted"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "expertise",
+    "meaning": "n. 专业技能，专业知识",
+    "phrase": "deep expertise",
+    "synonyms": [
+      "skill",
+      "know-how"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "short-sighted",
+    "meaning": "adj. 短视的，缺乏长远考虑的",
+    "phrase": "short-sighted choice",
+    "synonyms": [
+      "unwise",
+      "short-term"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "candidate",
+    "meaning": "n. 候选人，参选者",
+    "phrase": "elected candidate",
+    "synonyms": [
+      "contender",
+      "applicant"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "word": "echo",
+    "meaning": "v. 与…思路一致，呼应",
+    "phrase": "echo a proposal",
+    "synonyms": [
+      "mirror",
+      "match"
+    ]
   }
 ]

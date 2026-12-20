@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-19T16:54:15.227Z",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-20T16:54:46.630Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -15,34 +15,31 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 4,
     "exercise_accuracy": 5,
-    "word_count": 5,
-    "difficulty_match": 4,
+    "word_count": 2,
+    "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 5,
     "human_tone": 5
   },
-  "total": 39,
+  "total": 36,
   "max": 40,
-  "suggestions": "可适当增加1个中等长度复合句提升难度，将wind down等常用短语补充进核心词汇表。",
+  "suggestions": "可补充少量衔接词将词数调整至150-170区间，同时优化长难句拆解的字段标注。",
   "human_tone_evidence": "",
   "evidence": {
-    "essayWordCount": 152,
+    "essayWordCount": 147,
     "vocabularyCount": 10,
-    "missingWords": [
-      "shape",
-      "sacrifice"
-    ],
+    "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
-    "wordCountOutOfRange": false,
+    "wordCountOutOfRange": true,
     "sentenceStats": {
       "sentenceCount": 13,
       "short15": 12,
       "long30": 1,
       "shortRatio": 0.92,
-      "avgWords": 11.7,
+      "avgWords": 11.3,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -64,6 +61,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 39,
-  "final_total": 39
+  "draft_total": 36,
+  "final_total": 36
 }
