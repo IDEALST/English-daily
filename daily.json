@@ -1,194 +1,194 @@
 {
   "article": {
     "topic": {
-      "zh": "校园课程评审委员会组成规则改革",
-      "en": "Reform of the Campus Curriculum Review Panel Structure"
+      "zh": "地理小组借助AI工具模拟极端天气应急方案",
+      "en": "Using AI tools to simulate extreme weather response plans in geography group work"
     },
     "paragraphs": [
       {
-        "en": "Our campus is debating a long-standing curriculum review rule. The current review panel has 12 senior professors. They hold permanent seats on the committee. No student representatives have joined the panel in 40 years.",
-        "zh": "我校正在讨论一项沿袭已久的课程评审规则。现任评审小组共有12名资深教授。他们在委员会中拥有固定席位。过去40年里没有学生代表加入过该小组。"
+        "en": "Last week, our geography group tested an AI flood response simulator. It pulls real-world disaster data from recent global events. The tool cites the Ecuadorean coastal flash flood linked to El Niño rains. That event left 19 people dead, including five children.",
+        "zh": "上周，我们地理小组测试了一款AI洪水应急模拟工具。它会调取近期全球灾害的真实数据作为参考。该工具引用了厄瓜多尔沿海与厄尔尼诺降雨相关的山洪事件。这起事故造成19人死亡，其中包括5名儿童。"
       },
       {
-        "en": "Some student leaders call for a full replacement of the panel. They want an elected body of students, staff and frontline faculty. Critics argue that elected panel members lack deep, specialized expertise in course design, and may push for easy, low-effort course changes that damage long-term academic standards for every undergraduate on campus. Would unqualified representatives really make such short-sighted choices? Elected student candidates must pass a basic course design quiz and attend two-hour training.",
-        "zh": "部分学生领袖呼吁彻底替换现有评审小组。他们希望建立一个由学生、行政人员和一线教职工组成的民选机构。批评者认为，选举产生的小组成员缺乏深厚的课程设计专业知识，可能会推动简单、低投入的课程改动，损害全校每位本科生的长期学术标准。不合格的代表真的会做出这种短视的选择吗？参选的学生代表必须首先通过基础课程设计测试，参加两小时的培训。"
+        "en": "Should we rely on this tool for all our disaster prep plans? Some group members argue its data is fully reliable. They say it cuts hours of manual literature review time. When we compared its suggested evacuation route to San Vicente’s actual narrow alley network, we found the tool’s plan would have blocked half the local residents from reaching high ground in time. It misses granular local context that no public dataset can capture.",
+        "zh": "我们做所有灾害预案时都该依赖这款工具吗？部分组员认为它的数据完全可靠。他们说这能省下数小时手动查文献的时间。当我们把它给出的建议疏散路线，和圣文森特镇实际的狭窄巷道网络做对比时，发现这套方案会导致半数当地居民无法及时抵达高地。它会遗漏公开数据集无法覆盖的细碎本地场景信息。"
       },
       {
-        "en": "We do not need to pick an all-or-nothing path. Half the panel seats can go to regularly elected members. Senior professors keep the remaining half of seats. This balanced setup echoes the UK’s recent upper house reform proposal.",
-        "zh": "我们无需选择非此即彼的极端路径。评审小组一半席位留给定期选举产生的代表。资深教授保留剩下的一半席位。这种平衡设置和英国近期的上议院改革提议思路一致。"
+        "en": "Balance is the practical middle path. We can use AI to pull core climate trend data. We still need to verify every plan with local community input. We do not let the tool make final calls for real-world action. (Source: BBC News)",
+        "zh": "务实的折中路径是找到平衡点。我们可以用AI提取核心气候趋势数据。所有预案仍需结合当地社区的反馈核查。我们不会让工具为现实行动做最终决策。（素材来源：BBC新闻）"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "curriculum",
-      "meaning": "n. （学校的）课程体系",
-      "phrase": "curriculum review",
-      "phrase_zh": "课程评审",
-      "example": "Many students suggest adding more hands-on practice sessions to the college curriculum.",
-      "example_zh": "很多学生建议在大学课程体系中增加更多实操练习环节。",
+      "word": "simulator",
+      "meaning": "n. 模拟装置，仿真工具",
+      "phrase": "flood response simulator",
+      "phrase_zh": "洪水应急模拟工具",
+      "example": "Our engineering class built a small traffic flow simulator last semester.",
+      "example_zh": "我们工程课上学期搭建了一个小型交通流模拟工具。",
       "synonyms": [
-        "syllabus",
-        "course plan"
+        "emulator",
+        "modeling tool"
       ]
     },
     {
-      "word": "permanent",
-      "meaning": "adj. 永久的，长期不变的",
-      "phrase": "permanent seat",
-      "phrase_zh": "固定席位",
-      "example": "Some student clubs grant permanent membership to members who win three consecutive national awards.",
-      "example_zh": "部分学生社团会给连续三次获得国家级奖项的成员授予永久会员资格。",
+      "word": "cite",
+      "meaning": "v. 引用，援引",
+      "phrase": "cite real-world disaster data",
+      "phrase_zh": "引用真实世界的灾害数据",
+      "example": "The report cited three recent public surveys to support its claim.",
+      "example_zh": "这份报告引用了三份近期的公开调研来支撑自身观点。",
       "synonyms": [
-        "fixed",
-        "long-lasting"
+        "quote",
+        "reference"
       ]
     },
     {
-      "word": "elected",
-      "meaning": "adj. 选举产生的",
-      "phrase": "elected representative",
-      "phrase_zh": "民选代表",
-      "example": "The dorm committee invited elected representatives from each floor to draft quiet-hour rules.",
-      "example_zh": "宿舍委员会邀请每层的民选代表起草安静时段规则。",
+      "word": "flash",
+      "meaning": "adj. 突如其来的，迅猛的",
+      "phrase": "flash flood",
+      "phrase_zh": "山洪",
+      "example": "The sudden summer storm triggered a small flash flood in the valley.",
+      "example_zh": "突如其来的夏季暴雨在山谷里引发了小型山洪。",
       "synonyms": [
-        "voted-in",
-        "selected by ballot"
+        "sudden",
+        "violent"
       ]
     },
     {
-      "word": "replacement",
-      "meaning": "n. 替换，替代",
-      "phrase": "full replacement",
-      "phrase_zh": "彻底替换",
-      "example": "The library announced a full replacement of old desktop computers in the reading room.",
-      "example_zh": "图书馆宣布彻底替换阅览室里的老旧台式电脑。",
+      "word": "reliable",
+      "meaning": "adj. 可靠的，可信赖的",
+      "phrase": "fully reliable data",
+      "phrase_zh": "完全可靠的数据",
+      "example": "The old weather app is no longer reliable for outdoor trip planning.",
+      "example_zh": "这款老天气App用来规划户外行程已经不太可靠了。",
       "synonyms": [
-        "substitution",
-        "swap"
+        "trustworthy",
+        "dependable"
       ]
     },
     {
-      "word": "faculty",
-      "meaning": "n. （高等院校的）全体教职工",
-      "phrase": "frontline faculty",
-      "phrase_zh": "一线教职工",
-      "example": "The teaching workshop invited frontline faculty to share small-class teaching tips.",
-      "example_zh": "本次教学工作坊邀请一线教职工分享小班教学技巧。",
+      "word": "manual",
+      "meaning": "adj. 手动的，人工的",
+      "phrase": "manual literature review",
+      "phrase_zh": "手动文献查阅",
+      "example": "The factory replaced most manual sorting work with robotic arms.",
+      "example_zh": "这家工厂用机械臂替代了大部分人工分拣工作。",
       "synonyms": [
-        "teaching staff",
-        "academic staff"
+        "hand-operated",
+        "physical"
       ]
     },
     {
-      "word": "specialized",
-      "meaning": "adj. 专业的，专门的",
-      "phrase": "specialized expertise",
-      "phrase_zh": "专业知识",
-      "example": "The campus makerspace has specialized tools for cutting and shaping recycled materials.",
-      "example_zh": "校园创客空间有专门的工具用来切割和塑形回收材料。",
+      "word": "evacuation",
+      "meaning": "n. 疏散，撤离",
+      "phrase": "suggested evacuation route",
+      "phrase_zh": "建议的疏散路线",
+      "example": "The community practiced the emergency evacuation drill every quarter.",
+      "example_zh": "社区每季度都会开展应急疏散演练。",
       "synonyms": [
-        "expert",
-        "targeted"
+        "withdrawal",
+        "retreat"
       ]
     },
     {
-      "word": "expertise",
-      "meaning": "n. 专业技能，专业知识",
-      "phrase": "deep expertise",
-      "phrase_zh": "深厚的专业知识",
-      "example": "The team hired a graphic designer with expertise in promoting environmental protection events.",
-      "example_zh": "团队聘请了一位在环保活动宣传方面有专业知识的平面设计师。",
+      "word": "granular",
+      "meaning": "adj. 细碎的，细节详尽的",
+      "phrase": "granular local context",
+      "phrase_zh": "细碎的本地场景信息",
+      "example": "The research team collected granular data on student daily commute habits.",
+      "example_zh": "研究团队收集了关于学生日常通勤习惯的细碎数据。",
       "synonyms": [
-        "skill",
-        "know-how"
+        "detailed",
+        "fine-grained"
       ]
     },
     {
-      "word": "short-sighted",
-      "meaning": "adj. 短视的，缺乏长远考虑的",
-      "phrase": "short-sighted choice",
-      "phrase_zh": "短视的选择",
-      "example": "Cutting campus green space to build more parking lots is a short-sighted decision.",
-      "example_zh": "砍掉校园绿地来建更多停车场是一项短视的决定。",
+      "word": "verify",
+      "meaning": "v. 核实，核查",
+      "phrase": "verify the plan details",
+      "phrase_zh": "核查预案细节",
+      "example": "Please verify your student identity before entering the exam hall.",
+      "example_zh": "进入考场前请核实你的学生身份。",
       "synonyms": [
-        "unwise",
-        "short-term"
+        "confirm",
+        "validate"
       ]
     },
     {
-      "word": "candidate",
-      "meaning": "n. 候选人，参选者",
-      "phrase": "elected candidate",
-      "phrase_zh": "参选代表",
-      "example": "Each candidate for student union president must submit a 300-word work plan in advance.",
-      "example_zh": "每个学生会主席候选人都必须提前提交一份300字的工作计划。",
+      "word": "trend",
+      "meaning": "n. 趋势，动向",
+      "phrase": "climate trend data",
+      "phrase_zh": "气候趋势数据",
+      "example": "The latest report tracks the trend of online learning participation.",
+      "example_zh": "这份最新报告追踪了在线学习的参与度趋势。",
       "synonyms": [
-        "contender",
-        "applicant"
+        "direction",
+        "tendency"
       ]
     },
     {
-      "word": "echo",
-      "meaning": "v. 与…思路一致，呼应",
-      "phrase": "echo a proposal",
-      "phrase_zh": "呼应一项提议",
-      "example": "Her plan for a campus book-sharing program echoes the school’s reading promotion goal.",
-      "example_zh": "她的校园图书共享计划和学校的阅读推广目标思路一致。",
+      "word": "input",
+      "meaning": "n. 意见反馈，输入信息",
+      "phrase": "community input",
+      "phrase_zh": "社区反馈",
+      "example": "The student union collected input from 200 undergraduates for the new dorm rule.",
+      "example_zh": "学生会为新宿舍规则收集了200名本科生的意见反馈。",
       "synonyms": [
-        "mirror",
-        "match"
+        "feedback",
+        "comments"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "Critics argue that elected panel members lack deep, specialized expertise in course design, and may push for easy, low-effort course changes that damage long-term academic standards for every undergraduate on campus.",
+    "sentence": "When we compared its suggested evacuation route to San Vicente’s actual narrow alley network, we found the tool’s plan would have blocked half the local residents from reaching high ground in time.",
     "breakdown": {
-      "subject": "Critics",
-      "verb": "argue",
-      "object": "that elected panel members lack deep, specialized expertise in course design",
-      "rest": "由并列连词and连接宾语从句中的第二个并列谓语结构"
+      "subject": "we",
+      "verb": "found",
+      "object": "the tool’s plan would have blocked half the local residents from reaching high ground in time",
+      "rest": "时间状语从句：When we compared its suggested evacuation route to San Vicente’s actual narrow alley network"
     },
     "secondClause": {
-      "subject": "elected panel members",
-      "verb": "may push for",
-      "adverbial": "宾语：easy, low-effort course changes；第三谓语：damage；宾语：long-term academic standards；状语：for every undergraduate on campus"
+      "subject": "the tool’s plan",
+      "verb": "would have blocked",
+      "adverbial": "宾语：half the local residents；补语：from reaching high ground in time"
     },
-    "zh": "批评者认为，选举产生的小组成员缺乏深厚的课程设计专业知识，可能会推动简单、低投入的课程改动，损害全校每位本科生的长期学术标准。"
+    "zh": "当我们把它给出的建议疏散路线，和圣文森特镇实际的狭窄巷道网络做对比时，发现这套方案会导致半数当地居民无法及时抵达高地。"
   },
   "grammar": {
-    "point": "that引导的限制性定语从句修饰先行名词短语",
-    "explanation": "本句中that指代前面的“easy, low-effort course changes”，在定语从句中作主语，无需逗号隔开，用来明确说明这些课程改动会造成的实际影响。",
-    "example": "Many students note that the newly assigned reading tasks that cover obscure book chapters add heavy workload to their weekends."
+    "point": "when引导的时间状语从句置于句首，从句与主句均使用一般过去时呼应动作先后顺序",
+    "explanation": "这句话里when后面“对比路线”的动作先发生，用一般过去时compared，对应主句中“发现问题”的动作found，把从句放在句首能明确结论的得出场景，避免逻辑模糊。",
+    "example": "When we tested the new campus canteen ordering system last week, we found 30% of students faced delayed meal delivery."
   },
   "detailQuestions": [
     {
-      "question": "What do we know about the current campus curriculum review panel?",
+      "question": "What disaster case does the AI simulator reference in the group’s test?",
       "options": [
-        "A. It has 12 senior professors as permanent members",
-        "B. It includes 12 elected student representatives",
-        "C. It has run for 12 years without any rule changes",
-        "D. It invites external experts to join every year"
-      ],
-      "answer": "A",
-      "explanation": "A选项正确，第一段明确提到现任评审小组共有12名资深教授，且拥有委员会固定席位。B选项错误，第一段提到40年来没有学生代表加入该小组，并非包含12名学生代表。C选项错误，文中仅说明评审规则沿袭已久，未提及小组运行时长为12年。D选项错误，文中完全没有提到每年邀请校外专家参与的内容，属于考生容易脑补的干扰项。"
-    },
-    {
-      "question": "What is the balanced reform proposal mentioned in the final paragraph?",
-      "options": [
-        "A. Replace all senior professors with elected student members",
-        "B. Keep half of the seats for senior professors and half for elected members",
-        "C. Require all panel members to pass a course design quiz",
-        "D. Postpone the panel reform for another 40 years"
+        "A. A flash flood in a mountain town caused by summer storms",
+        "B. A coastal Ecuadorean flood linked to El Niño rains",
+        "C. A river overflow incident in a northern Chinese city",
+        "D. A mudslide event triggered by illegal logging"
       ],
       "answer": "B",
-      "explanation": "B选项正确，最后一段明确提出平衡方案：一半评审席位留给定期选举产生的代表，另一半保留给资深教授。A选项错误，彻底替换资深教授是学生领袖最初的激进诉求，并非最后提出的平衡立场。C选项错误，通过课程设计测试是参选学生代表的资格要求，不是平衡席位方案的核心内容。D选项错误，文中没有提及推迟改革的相关内容，属于无中生有的干扰项。"
+      "explanation": "A选项错误，文中提到的事件是厄瓜多尔沿海的山洪，并非山区小镇由夏季暴雨引发的洪水；C选项错误，全文未提及中国北方城市的河流漫溢事件；D选项错误，文中没有涉及非法伐木引发的泥石流场景。文中明确说明工具引用了厄瓜多尔沿海与厄尔尼诺降雨相关的山洪事件，因此B正确，常见陷阱是将沿海城镇的灾害脑补成其他类型的极端天气事件。"
+    },
+    {
+      "question": "What is the group’s final stance on using the AI flood simulator?",
+      "options": [
+        "A. They will stop using the tool for all geography assignments completely",
+        "B. They will replace manual research entirely with the tool’s simulation results",
+        "C. They will use the tool for core data collection but verify plans with local input",
+        "D. They will ask the tool to make final evacuation route decisions for local towns"
+      ],
+      "answer": "C",
+      "explanation": "A选项错误，小组并未完全弃用工具，只是不依赖它做出最终决策；B选项错误，小组指出工具存在细节缺失，不会完全替代人工核查工作；D选项错误，小组明确表示不会让工具为现实行动做最终决策。文中提到小组计划用AI提取核心气候趋势数据，结合本地社区反馈核查预案，因此C正确，常见陷阱是将“不依赖工具做最终决策”脑补成完全否定工具的应用价值。"
     }
   ],
   "translation": {
-    "zh": "我们无需选择非此即彼的极端路径。",
-    "en": "We do not need to pick an all-or-nothing path."
+    "zh": "所有预案仍需结合当地社区的反馈核查。",
+    "en": "We still need to verify every plan with local community input."
   },
-  "date": "2026-12-21",
-  "generatedAt": "2026-12-20T16:53:00.857Z"
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-21T16:52:20.622Z"
 }

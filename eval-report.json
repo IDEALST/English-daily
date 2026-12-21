@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-21",
-  "generatedAt": "2026-12-20T16:54:46.630Z",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-21T16:53:20.431Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -15,30 +15,30 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 4,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
-    "word_count": 2,
+    "word_count": 5,
     "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 5,
     "human_tone": 5
   },
-  "total": 36,
+  "total": 40,
   "max": 40,
-  "suggestions": "可补充少量衔接词将词数调整至150-170区间，同时优化长难句拆解的字段标注。",
+  "suggestions": "可优化长难句第二分句的成分标注，修正字段名误用，使语法拆解更清晰规范。",
   "human_tone_evidence": "",
   "evidence": {
-    "essayWordCount": 147,
+    "essayWordCount": 158,
     "vocabularyCount": 10,
     "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
-    "wordCountOutOfRange": true,
+    "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 13,
-      "short15": 12,
+      "sentenceCount": 14,
+      "short15": 13,
       "long30": 1,
-      "shortRatio": 0.92,
+      "shortRatio": 0.93,
       "avgWords": 11.3,
       "templateSentences": 0,
       "templateRatio": 0,
@@ -61,6 +61,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 36,
-  "final_total": 36
+  "draft_total": 40,
+  "final_total": 40
 }

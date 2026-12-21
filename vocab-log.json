@@ -995,5 +995,105 @@
       "mirror",
       "match"
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "simulator",
+    "meaning": "n. 模拟装置，仿真工具",
+    "phrase": "flood response simulator",
+    "synonyms": [
+      "emulator",
+      "modeling tool"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "cite",
+    "meaning": "v. 引用，援引",
+    "phrase": "cite real-world disaster data",
+    "synonyms": [
+      "quote",
+      "reference"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "flash",
+    "meaning": "adj. 突如其来的，迅猛的",
+    "phrase": "flash flood",
+    "synonyms": [
+      "sudden",
+      "violent"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "reliable",
+    "meaning": "adj. 可靠的，可信赖的",
+    "phrase": "fully reliable data",
+    "synonyms": [
+      "trustworthy",
+      "dependable"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "manual",
+    "meaning": "adj. 手动的，人工的",
+    "phrase": "manual literature review",
+    "synonyms": [
+      "hand-operated",
+      "physical"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "evacuation",
+    "meaning": "n. 疏散，撤离",
+    "phrase": "suggested evacuation route",
+    "synonyms": [
+      "withdrawal",
+      "retreat"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "granular",
+    "meaning": "adj. 细碎的，细节详尽的",
+    "phrase": "granular local context",
+    "synonyms": [
+      "detailed",
+      "fine-grained"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "verify",
+    "meaning": "v. 核实，核查",
+    "phrase": "verify the plan details",
+    "synonyms": [
+      "confirm",
+      "validate"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "trend",
+    "meaning": "n. 趋势，动向",
+    "phrase": "climate trend data",
+    "synonyms": [
+      "direction",
+      "tendency"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "word": "input",
+    "meaning": "n. 意见反馈，输入信息",
+    "phrase": "community input",
+    "synonyms": [
+      "feedback",
+      "comments"
+    ]
   }
 ]
