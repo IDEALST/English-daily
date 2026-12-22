@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-21T16:53:20.431Z",
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-22T16:53:52.224Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -18,28 +18,30 @@
     "sentence_valid": 5,
     "exercise_accuracy": 5,
     "word_count": 5,
-    "difficulty_match": 5,
+    "difficulty_match": 4,
     "template_ratio": 5,
     "vocab_coverage": 5,
     "human_tone": 5
   },
-  "total": 40,
+  "total": 39,
   "max": 40,
-  "suggestions": "可优化长难句第二分句的成分标注，修正字段名误用，使语法拆解更清晰规范。",
+  "suggestions": "可适当增加1-2个复合句提升难度，删除突兀的海事行动参考注释。",
   "human_tone_evidence": "",
   "evidence": {
-    "essayWordCount": 158,
+    "essayWordCount": 161,
     "vocabularyCount": 10,
-    "missingWords": [],
+    "missingWords": [
+      "sweep"
+    ],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 14,
-      "short15": 13,
+      "sentenceCount": 15,
+      "short15": 14,
       "long30": 1,
       "shortRatio": 0.93,
-      "avgWords": 11.3,
+      "avgWords": 10.7,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -61,6 +63,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 40,
-  "final_total": 40
+  "draft_total": 39,
+  "final_total": 39
 }

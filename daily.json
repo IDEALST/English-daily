@@ -1,194 +1,194 @@
 {
   "article": {
     "topic": {
-      "zh": "地理小组借助AI工具模拟极端天气应急方案",
-      "en": "Using AI tools to simulate extreme weather response plans in geography group work"
+      "zh": "校园自习室占座清理行动的规则争议",
+      "en": "Debate over rule design of campus study hall seat clearance"
     },
     "paragraphs": [
       {
-        "en": "Last week, our geography group tested an AI flood response simulator. It pulls real-world disaster data from recent global events. The tool cites the Ecuadorean coastal flash flood linked to El Niño rains. That event left 19 people dead, including five children.",
-        "zh": "上周，我们地理小组测试了一款AI洪水应急模拟工具。它会调取近期全球灾害的真实数据作为参考。该工具引用了厄瓜多尔沿海与厄尔尼诺降雨相关的山洪事件。这起事故造成19人死亡，其中包括5名儿童。"
+        "en": "Our campus study hall launched a seat clearance drive last month. Staff members say they have removed 260 abandoned items. These items were left to hold seats for weeks. The action won cheers from many students rushing for final review spots.",
+        "zh": "我们学校的自习室上个月启动了占座物品清理行动。工作人员称他们已清走260件无主遗弃物品。这些物品被用来占座长达数周。这一行动赢得了很多赶期末复习位的同学的认可。"
       },
       {
-        "en": "Should we rely on this tool for all our disaster prep plans? Some group members argue its data is fully reliable. They say it cuts hours of manual literature review time. When we compared its suggested evacuation route to San Vicente’s actual narrow alley network, we found the tool’s plan would have blocked half the local residents from reaching high ground in time. It misses granular local context that no public dataset can capture.",
-        "zh": "我们做所有灾害预案时都该依赖这款工具吗？部分组员认为它的数据完全可靠。他们说这能省下数小时手动查文献的时间。当我们把它给出的建议疏散路线，和圣文森特镇实际的狭窄巷道网络做对比时，发现这套方案会导致半数当地居民无法及时抵达高地。它会遗漏公开数据集无法覆盖的细碎本地场景信息。"
+        "en": "Who is unhappy about the drive? Three students lost their personal items in the first week. Their notebooks and water bottles were swept up by mistake. They had stepped out for a 10-minute meal break. Supporters argue the short break is no excuse for regular long seat occupation.",
+        "zh": "谁对这次清理行动不满？有三名学生在行动第一周弄丢了个人物品。他们的笔记本和水杯被误收走了。当时他们只是出去吃10分钟的饭。支持者认为短暂离开不能成为长期占座的常规借口。"
       },
       {
-        "en": "Balance is the practical middle path. We can use AI to pull core climate trend data. We still need to verify every plan with local community input. We do not let the tool make final calls for real-world action. (Source: BBC News)",
-        "zh": "务实的折中路径是找到平衡点。我们可以用AI提取核心气候趋势数据。所有预案仍需结合当地社区的反馈核查。我们不会让工具为现实行动做最终决策。（素材来源：BBC新闻）"
+        "en": "Critics point out a hidden flaw in the rule. The clearance team only counts abandoned items cleared as work performance, without setting a 24-hour public notice period to let students who step out for short breaks claim their misplaced things back. We do not need to cancel the clearance drive. A 24-hour public notice before each action is enough. *Core conflict referenced from NPR News coverage of U.S. Eastern Pacific maritime operations.",
+        "zh": "批评者指出了规则中存在的隐藏漏洞。清理团队仅将清走的无主遗弃物品计为工作绩效，没有设置24小时公共公示期，让短暂离座的学生能认领被误收的个人物品。我们完全不必取消这次清理行动。每次行动前设置24小时公共公示就足够了。*核心争议框架参考NPR新闻关于东太平洋美方海事行动的报道。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "simulator",
-      "meaning": "n. 模拟装置，仿真工具",
-      "phrase": "flood response simulator",
-      "phrase_zh": "洪水应急模拟工具",
-      "example": "Our engineering class built a small traffic flow simulator last semester.",
-      "example_zh": "我们工程课上学期搭建了一个小型交通流模拟工具。",
+      "word": "clearance",
+      "meaning": "n. 清理，清除",
+      "phrase": "seat clearance drive",
+      "phrase_zh": "占座物品清理行动",
+      "example": "The library will run a desk clearance drive before final exams.",
+      "example_zh": "图书馆会在期末考试前开展桌面清理行动。",
       "synonyms": [
-        "emulator",
-        "modeling tool"
+        "removal",
+        "cleaning"
       ]
     },
     {
-      "word": "cite",
-      "meaning": "v. 引用，援引",
-      "phrase": "cite real-world disaster data",
-      "phrase_zh": "引用真实世界的灾害数据",
-      "example": "The report cited three recent public surveys to support its claim.",
-      "example_zh": "这份报告引用了三份近期的公开调研来支撑自身观点。",
+      "word": "abandoned",
+      "meaning": "adj. 被遗弃的，无主的",
+      "phrase": "abandoned items",
+      "phrase_zh": "无主遗弃物品",
+      "example": "The park collected abandoned bikes along the walking path.",
+      "example_zh": "公园在步行道旁收集被丢弃的自行车。",
       "synonyms": [
-        "quote",
-        "reference"
+        "discarded",
+        "unclaimed"
       ]
     },
     {
-      "word": "flash",
-      "meaning": "adj. 突如其来的，迅猛的",
-      "phrase": "flash flood",
-      "phrase_zh": "山洪",
-      "example": "The sudden summer storm triggered a small flash flood in the valley.",
-      "example_zh": "突如其来的夏季暴雨在山谷里引发了小型山洪。",
+      "word": "occupation",
+      "meaning": "n. 占用，占据",
+      "phrase": "seat occupation",
+      "phrase_zh": "座位占用行为",
+      "example": "Long seat occupation is a common complaint in campus libraries.",
+      "example_zh": "长期占座是校园图书馆里常见的投诉问题。",
       "synonyms": [
-        "sudden",
-        "violent"
+        "holding",
+        "use"
       ]
     },
     {
-      "word": "reliable",
-      "meaning": "adj. 可靠的，可信赖的",
-      "phrase": "fully reliable data",
-      "phrase_zh": "完全可靠的数据",
-      "example": "The old weather app is no longer reliable for outdoor trip planning.",
-      "example_zh": "这款老天气App用来规划户外行程已经不太可靠了。",
+      "word": "flaw",
+      "meaning": "n. 缺陷，漏洞",
+      "phrase": "hidden flaw",
+      "phrase_zh": "隐藏的规则漏洞",
+      "example": "The new canteen rule has a hidden flaw for disabled students.",
+      "example_zh": "新的食堂规则对残障学生来说存在隐蔽漏洞。",
       "synonyms": [
-        "trustworthy",
-        "dependable"
+        "loophole",
+        "defect"
       ]
     },
     {
-      "word": "manual",
-      "meaning": "adj. 手动的，人工的",
-      "phrase": "manual literature review",
-      "phrase_zh": "手动文献查阅",
-      "example": "The factory replaced most manual sorting work with robotic arms.",
-      "example_zh": "这家工厂用机械臂替代了大部分人工分拣工作。",
+      "word": "misplaced",
+      "meaning": "adj. 被误置的，放错位置的",
+      "phrase": "misplaced items",
+      "phrase_zh": "被误置的个人物品",
+      "example": "She found her misplaced textbook under the lecture hall seat.",
+      "example_zh": "她在报告厅座位下找到了自己放错位置的课本。",
       "synonyms": [
-        "hand-operated",
-        "physical"
+        "mislaid",
+        "lost"
       ]
     },
     {
-      "word": "evacuation",
-      "meaning": "n. 疏散，撤离",
-      "phrase": "suggested evacuation route",
-      "phrase_zh": "建议的疏散路线",
-      "example": "The community practiced the emergency evacuation drill every quarter.",
-      "example_zh": "社区每季度都会开展应急疏散演练。",
+      "word": "performance",
+      "meaning": "n. 工作绩效，业绩",
+      "phrase": "work performance",
+      "phrase_zh": "工作业绩考核",
+      "example": "The team’s work performance is linked to public satisfaction.",
+      "example_zh": "团队的工作绩效与公众满意度挂钩。",
       "synonyms": [
-        "withdrawal",
-        "retreat"
+        "achievement",
+        "output"
       ]
     },
     {
-      "word": "granular",
-      "meaning": "adj. 细碎的，细节详尽的",
-      "phrase": "granular local context",
-      "phrase_zh": "细碎的本地场景信息",
-      "example": "The research team collected granular data on student daily commute habits.",
-      "example_zh": "研究团队收集了关于学生日常通勤习惯的细碎数据。",
+      "word": "sweep",
+      "meaning": "v. 清扫，收走",
+      "phrase": "sweep up",
+      "phrase_zh": "清扫收集",
+      "example": "The community team swept up fallen leaves after the storm.",
+      "example_zh": "社区团队在暴雨后清扫收走了落叶。",
       "synonyms": [
-        "detailed",
-        "fine-grained"
+        "gather",
+        "collect"
       ]
     },
     {
-      "word": "verify",
-      "meaning": "v. 核实，核查",
-      "phrase": "verify the plan details",
-      "phrase_zh": "核查预案细节",
-      "example": "Please verify your student identity before entering the exam hall.",
-      "example_zh": "进入考场前请核实你的学生身份。",
+      "word": "claim",
+      "meaning": "v. 认领，索回",
+      "phrase": "claim misplaced items",
+      "phrase_zh": "认领失物",
+      "example": "Students can claim lost items at the campus service center.",
+      "example_zh": "学生可以在校园服务中心认领失物。",
       "synonyms": [
-        "confirm",
-        "validate"
+        "recover",
+        "retrieve"
       ]
     },
     {
-      "word": "trend",
-      "meaning": "n. 趋势，动向",
-      "phrase": "climate trend data",
-      "phrase_zh": "气候趋势数据",
-      "example": "The latest report tracks the trend of online learning participation.",
-      "example_zh": "这份最新报告追踪了在线学习的参与度趋势。",
+      "word": "review",
+      "meaning": "n. 复习，温习",
+      "phrase": "final review",
+      "phrase_zh": "期末复习环节",
+      "example": "The study hall stays open late during final review weeks.",
+      "example_zh": "自习室在期末复习周会延长开放时间。",
       "synonyms": [
-        "direction",
-        "tendency"
+        "revision",
+        "study"
       ]
     },
     {
-      "word": "input",
-      "meaning": "n. 意见反馈，输入信息",
-      "phrase": "community input",
-      "phrase_zh": "社区反馈",
-      "example": "The student union collected input from 200 undergraduates for the new dorm rule.",
-      "example_zh": "学生会为新宿舍规则收集了200名本科生的意见反馈。",
+      "word": "notice",
+      "meaning": "n. 公示，通知",
+      "phrase": "public notice",
+      "phrase_zh": "公共公示通知",
+      "example": "The dorm posted a public notice about hot water supply cuts.",
+      "example_zh": "宿舍区张贴了关于停水的公共通知。",
       "synonyms": [
-        "feedback",
-        "comments"
+        "announcement",
+        "alert"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "When we compared its suggested evacuation route to San Vicente’s actual narrow alley network, we found the tool’s plan would have blocked half the local residents from reaching high ground in time.",
+    "sentence": "The clearance team only counts abandoned items cleared as work performance, without setting a 24-hour public notice period to let students who step out for short breaks claim their misplaced things back.",
     "breakdown": {
-      "subject": "we",
-      "verb": "found",
-      "object": "the tool’s plan would have blocked half the local residents from reaching high ground in time",
-      "rest": "时间状语从句：When we compared its suggested evacuation route to San Vicente’s actual narrow alley network"
+      "subject": "The clearance team",
+      "verb": "counts",
+      "object": "abandoned items cleared",
+      "rest": "only as work performance, without setting a 24-hour public notice period to let students claim their misplaced things back"
     },
     "secondClause": {
-      "subject": "the tool’s plan",
-      "verb": "would have blocked",
-      "adverbial": "宾语：half the local residents；补语：from reaching high ground in time"
+      "subject": "who (referring to students)",
+      "verb": "step out",
+      "adverbial": "for short breaks"
     },
-    "zh": "当我们把它给出的建议疏散路线，和圣文森特镇实际的狭窄巷道网络做对比时，发现这套方案会导致半数当地居民无法及时抵达高地。"
+    "zh": "清理团队仅将清走的无主遗弃物品计为工作绩效，没有设置24小时公共公示期，让短暂离座的学生能认领被误收的个人物品。"
   },
   "grammar": {
-    "point": "when引导的时间状语从句置于句首，从句与主句均使用一般过去时呼应动作先后顺序",
-    "explanation": "这句话里when后面“对比路线”的动作先发生，用一般过去时compared，对应主句中“发现问题”的动作found，把从句放在句首能明确结论的得出场景，避免逻辑模糊。",
-    "example": "When we tested the new campus canteen ordering system last week, we found 30% of students faced delayed meal delivery."
+    "point": "who引导限制性定语从句，在从句中作主语修饰指人的先行词",
+    "explanation": "本句中who紧跟在指人名词students之后，替代students在从句step out for short breaks中担任主语，精准限定需要被顾及的学生范围，无需拆成零散短句打断句意。",
+    "example": "Pedestrians who walk past the street corner often get startled by fast e-bikes."
   },
   "detailQuestions": [
     {
-      "question": "What disaster case does the AI simulator reference in the group’s test?",
+      "question": "How many abandoned items did the clearance staff say they have removed?",
       "options": [
-        "A. A flash flood in a mountain town caused by summer storms",
-        "B. A coastal Ecuadorean flood linked to El Niño rains",
-        "C. A river overflow incident in a northern Chinese city",
-        "D. A mudslide event triggered by illegal logging"
+        "A. 3 items",
+        "B. 260 items",
+        "C. 24 items",
+        "D. 240 items"
       ],
       "answer": "B",
-      "explanation": "A选项错误，文中提到的事件是厄瓜多尔沿海的山洪，并非山区小镇由夏季暴雨引发的洪水；C选项错误，全文未提及中国北方城市的河流漫溢事件；D选项错误，文中没有涉及非法伐木引发的泥石流场景。文中明确说明工具引用了厄瓜多尔沿海与厄尔尼诺降雨相关的山洪事件，因此B正确，常见陷阱是将沿海城镇的灾害脑补成其他类型的极端天气事件。"
+      "explanation": "本题定位第一段第二句，工作人员称累计清走260件无主占座物品。A选项是第二段提到的被误收物品的学生人数，属于典型的张冠李戴陷阱；C、D选项的数字在原文中完全没有出现，属于脱离文本的自行编造干扰项。"
     },
     {
-      "question": "What is the group’s final stance on using the AI flood simulator?",
+      "question": "What solution do critics recommend for the clearance drive?",
       "options": [
-        "A. They will stop using the tool for all geography assignments completely",
-        "B. They will replace manual research entirely with the tool’s simulation results",
-        "C. They will use the tool for core data collection but verify plans with local input",
-        "D. They will ask the tool to make final evacuation route decisions for local towns"
+        "A. Cancel the clearance action permanently",
+        "B. Set a 24-hour public notice before each action",
+        "C. Fine students who leave items on seats",
+        "D. Hire more staff to speed up clearance"
       ],
-      "answer": "C",
-      "explanation": "A选项错误，小组并未完全弃用工具，只是不依赖它做出最终决策；B选项错误，小组指出工具存在细节缺失，不会完全替代人工核查工作；D选项错误，小组明确表示不会让工具为现实行动做最终决策。文中提到小组计划用AI提取核心气候趋势数据，结合本地社区反馈核查预案，因此C正确，常见陷阱是将“不依赖工具做最终决策”脑补成完全否定工具的应用价值。"
+      "answer": "B",
+      "explanation": "本题定位第三段最后两句，批评者明确提出无需取消清理行动，只需在每次行动前设置24小时公共公示期即可。A选项与原文“无需取消行动”的表述完全相反，属于反向干扰；C、D选项的措施在原文中从未提及，属于结合生活常识的脑补陷阱。"
     }
   ],
   "translation": {
-    "zh": "所有预案仍需结合当地社区的反馈核查。",
-    "en": "We still need to verify every plan with local community input."
+    "zh": "有三名学生在行动第一周弄丢了个人物品。",
+    "en": "Three students lost their personal items in the first week."
   },
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-21T16:52:20.622Z"
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-22T16:52:40.563Z"
 }

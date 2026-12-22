@@ -1095,5 +1095,105 @@
       "feedback",
       "comments"
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "clearance",
+    "meaning": "n. 清理，清除",
+    "phrase": "seat clearance drive",
+    "synonyms": [
+      "removal",
+      "cleaning"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "abandoned",
+    "meaning": "adj. 被遗弃的，无主的",
+    "phrase": "abandoned items",
+    "synonyms": [
+      "discarded",
+      "unclaimed"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "occupation",
+    "meaning": "n. 占用，占据",
+    "phrase": "seat occupation",
+    "synonyms": [
+      "holding",
+      "use"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "flaw",
+    "meaning": "n. 缺陷，漏洞",
+    "phrase": "hidden flaw",
+    "synonyms": [
+      "loophole",
+      "defect"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "misplaced",
+    "meaning": "adj. 被误置的，放错位置的",
+    "phrase": "misplaced items",
+    "synonyms": [
+      "mislaid",
+      "lost"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "performance",
+    "meaning": "n. 工作绩效，业绩",
+    "phrase": "work performance",
+    "synonyms": [
+      "achievement",
+      "output"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "sweep",
+    "meaning": "v. 清扫，收走",
+    "phrase": "sweep up",
+    "synonyms": [
+      "gather",
+      "collect"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "claim",
+    "meaning": "v. 认领，索回",
+    "phrase": "claim misplaced items",
+    "synonyms": [
+      "recover",
+      "retrieve"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "review",
+    "meaning": "n. 复习，温习",
+    "phrase": "final review",
+    "synonyms": [
+      "revision",
+      "study"
+    ]
+  },
+  {
+    "date": "2026-12-23",
+    "word": "notice",
+    "meaning": "n. 公示，通知",
+    "phrase": "public notice",
+    "synonyms": [
+      "announcement",
+      "alert"
+    ]
   }
 ]
