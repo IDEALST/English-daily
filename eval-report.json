@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-23",
-  "generatedAt": "2026-12-22T16:53:52.224Z",
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-23T16:54:01.863Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -15,33 +15,31 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
-    "exercise_accuracy": 5,
+    "sentence_valid": 4,
+    "exercise_accuracy": 4,
     "word_count": 5,
-    "difficulty_match": 4,
+    "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 5,
     "human_tone": 5
   },
-  "total": 39,
+  "total": 38,
   "max": 40,
-  "suggestions": "可适当增加1-2个复合句提升难度，删除突兀的海事行动参考注释。",
+  "suggestions": "修正长难句中adapt to的成分划分，调整第二题解析的不实表述，保证内容严谨准确。",
   "human_tone_evidence": "",
   "evidence": {
-    "essayWordCount": 161,
+    "essayWordCount": 151,
     "vocabularyCount": 10,
-    "missingWords": [
-      "sweep"
-    ],
+    "missingWords": [],
     "detailQuestionCount": 2,
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 15,
-      "short15": 14,
+      "sentenceCount": 16,
+      "short15": 15,
       "long30": 1,
-      "shortRatio": 0.93,
-      "avgWords": 10.7,
+      "shortRatio": 0.94,
+      "avgWords": 9.4,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -63,6 +61,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 39,
-  "final_total": 39
+  "draft_total": 38,
+  "final_total": 38
 }

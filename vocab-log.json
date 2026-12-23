@@ -1195,5 +1195,105 @@
       "announcement",
       "alert"
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "pack",
+    "meaning": "v. 把…塞满，排满",
+    "phrase": "pack daily schedules tight",
+    "synonyms": [
+      "fill",
+      "cram"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "volume",
+    "meaning": "n. 量，数额",
+    "phrase": "practice volume",
+    "synonyms": [
+      "amount",
+      "quantity"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "slam",
+    "meaning": "v. 猛烈批评，抨击",
+    "phrase": "slam an approach",
+    "synonyms": [
+      "criticize",
+      "condemn"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "self-defeating",
+    "meaning": "adj. 自我挫败的，事与愿违的",
+    "phrase": "self-defeating race",
+    "synonyms": [
+      "counterproductive",
+      "self-sabotaging"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "fatigue",
+    "meaning": "n. 疲劳，疲惫",
+    "phrase": "cause sharp fatigue",
+    "synonyms": [
+      "tiredness",
+      "exhaustion"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "nuance",
+    "meaning": "n. 细微差别，细节",
+    "phrase": "miss a key nuance",
+    "synonyms": [
+      "detail",
+      "subtlety"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "reckless",
+    "meaning": "adj. 鲁莽的，不计后果的",
+    "phrase": "reckless schedule",
+    "synonyms": [
+      "rash",
+      "careless"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "adapt",
+    "meaning": "v. 适应，适配",
+    "phrase": "adapt to new routines",
+    "synonyms": [
+      "adjust",
+      "acclimate"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "reserve",
+    "meaning": "v. 预留，留出",
+    "phrase": "reserve time for breaks",
+    "synonyms": [
+      "allocate",
+      "set aside"
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "word": "burnout",
+    "meaning": "n. （过度劳累导致的）倦怠，耗竭",
+    "phrase": "prevent study burnout",
+    "synonyms": [
+      "exhaustion",
+      "breakdown"
+    ]
   }
 ]
