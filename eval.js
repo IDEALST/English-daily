@@ -3,7 +3,7 @@
 /**
  * 每日内容质检（Evals）
  * 读取 daily.json，调用豆包模型扮演「四级教研主任」按 Rubric 打分，
- * 输出 eval-report.json（8 维、满分 40）；由 generate.js 调用，也可手动运行。
+ * 输出 eval-report.json（9 维、满分 = 维度数 × 5）；由 generate.js 调用，也可手动运行。
  *
  * 本地运行：
  *   DOUBAO_API_KEY=xxx node eval.js
@@ -20,9 +20,6 @@ const IN_FILE = path.join(__dirname, 'daily.json');
 const OUT_FILE = path.join(__dirname, 'eval-report.json');
 const TMP_FILE = path.join(__dirname, '.eval-report.tmp.json');
 
-const MAX_SCORE = 40;
-const LOW_SCORE_THRESHOLD = 33;
-
 /** 评分维度清单（顺序即裁判 Prompt 与报告 dimensions 的顺序）。 */
 const SCORE_KEYS = [
   'vocabulary_match',
@@ -32,45 +29,48 @@ const SCORE_KEYS = [
   'difficulty_match',
   'template_ratio',
   'vocab_coverage',
-  'human_tone'
+  'human_tone',
+  'exam_alignment'
 ];
 
-const JUDGE_PROMPT = `你是一位资深的大学英语四级教研主任，负责给「每日精读」内容做质检。
-请严格按下面的 Rubric 给内容打分，每项 1-5 分（1=差，3=合格，5=优秀）：
+/** 满分与重写阈值一律动态计算：新增/删除维度时不需要再改数字。 */
+const MAX_SCORE = SCORE_KEYS.length * 5;
+const LOW_SCORE_THRESHOLD = Math.round(MAX_SCORE * 0.82);
 
-1. vocabulary_match：给出的 10 个核心词是否全部出现在范文原文中（词形变化可视为命中），且是否属于四级高频词而非初中基础词。
-2. sentence_valid：长难句的主谓宾拆解（含第二分句，如有）是否准确，中文翻译是否与句子对应。
-3. exercise_accuracy：细节题的答案是否唯一，解析是否正确，干扰项是否合理（有没有“原文没提”的脑补项）。
-4. word_count：全文词数是否在 150-170 之间（参考给出的客观词数，容忍连字符/缩写的差异）。
-5. difficulty_match：整体难度是否符合“大学英语四级偏上”。如果大量出现六级/考研超纲词、长难句过于晦涩，或反过来通篇初中词汇，都要打低分。
-   同时必须看客观句长统计：如果超过 30 词的句子多于 1 句、短句（≤15 词）比例低于 60%、出现模板化开头或段首重复，difficulty_match 必须 ≤2；如果通篇长难句、几乎没有短句，给 1 分。
-6. template_ratio：模板句占比。模板句指 With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等开头或整句模板。模板句占比 >30% 必须 ≤2；10%–30% 可 3–4；<10% 可 4–5。
-7. vocab_coverage：生词率 5%–10%。150–170 词中超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词越多分越低；大量超纲词给 1–2。
-8. human_tone：读起来像不像真人写的。
-   - 5 分 = 读起来像真人写的，节奏自然，无明显模板感；
-   - 4 分 = 整体自然，有一两处轻微 AI 腔；
-   - 3 分 = 能看出 AI 痕迹，但信息有效；
-   - 2 分 = 明显 AI 腔；
-   - 1 分 = 高度模板化。
-   只看**结构性 AI 腔**：not X but Y / not just X, it's Y / It's not about X, it's about Y 句式；强行三段式并列（rule of three）；句尾堆叠 -ing 分析（highlighting / reflecting / showcasing / contributing to）；空洞拔高词（pivotal / crucial / vital / significant / testament / underscores / evolving landscape）；copula avoidance（该用 is/are 时为了显得高级而绕开）；filler phrases（in order to / due to the fact that / at this point in time）；破折号（—）滥用。
-   **边界（避免重复扣分）**：套话句占比（With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等）由 template_ratio 负责，human_tone 不再因同一句套话重复扣分。
-   **校准规则**：只要文章出现 not X but Y、pivotal、crucial、testament、underscores 等结构性 AI 腔，human_tone 不得高于 3 分。
-   **证据要求**：human_tone ≤4 时，必须在 human_tone_evidence 中引用**至少一句原文**（≤80 字符）作为扣分证据；human_tone = 5 时给空字符串。
+/** 词数区间（目标 250 词）：区间内 5 分，偏差 ≤20 词 4 分，明显超出 ≤3 分。 */
+const WORD_MIN = 230;
+const WORD_MAX = 270;
+const WORD_TOLERANCE = 20;
+
+/** 生词上限（250 词下生词率约 8%–9%）。 */
+const VOCAB_HARD_LIMIT = 22;
+
+/** 裁判采样温度：低温防幻觉，固定在 0.1–0.2 区间。 */
+const JUDGE_TEMPERATURE = 0.15;
+
+/**
+ * 紧凑评分卡：只列维度 + 1–5 整数分 + 每项最多 1 句短证据（≤20 词）。
+ * 不要求模型算总分（总分由 eval.js 确定性累加），证据不足时要求给保守分。
+ */
+const JUDGE_PROMPT = `你是资深大学英语四级教研主任，给「每日精读」内容质检。
+按下面 9 个维度各打 1–5 的整数分（1=差，3=合格，5=优秀），每维只给 1 句短证据（≤20 词）。
+证据不足时给保守分（3 或更低），不要猜测、不要拔高；不要计算总分。
+
+1. vocabulary_match：10 个核心词是否全部出现在范文（词形变化算命中），且属四级高频词。
+2. sentence_valid：长难句主谓宾（含第二分句）拆解与中文翻译是否准确。
+3. exercise_accuracy：细节题与主旨题答案是否唯一、解析是否成立；主旨题干扰项不能只是局部细节。
+4. word_count：全文 230–270 词得 5；偏差 ≤20 词得 4；明显超出得 ≤3。
+5. difficulty_match：语言难度是否四级偏上（只看语言，不看选题）；>30 词长句多于 1 句、短句 ≤15 词占比 <60%、段首重复或模板开头时 ≤2。
+6. template_ratio：套话句（With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed）占比 >30% 得 ≤2；10%–30% 得 3–4；<10% 得 4–5。
+7. vocab_coverage：超四级大纲生词 ≤20–22 个且都落在当天 vocabulary 中；vocabulary 之外超纲词越多分越低。
+8. human_tone：只看结构性 AI 腔（not X but Y、强行三段式、句尾 -ing 堆叠、pivotal/crucial/vital/significant/testament/underscores/evolving landscape、copula avoidance、filler phrases、破折号滥用）；套话句占比归 template_ratio，不重复扣分。命中 not X but Y 或空洞拔高词时 ≤3。
+9. exam_alignment：只看选题与讨论层次像不像四六级真题（不看语言难度）。5=典型四六级题材且有机制/数据/政策视角；4=方向对但略浅；3=能学但像校园随笔；≤2=偏门或纯校园小事。
 
 只输出一个 JSON 对象，不要 Markdown 代码块，不要任何解释：
 {
-  "scores": {
-    "vocabulary_match": 1-5,
-    "sentence_valid": 1-5,
-    "exercise_accuracy": 1-5,
-    "word_count": 1-5,
-    "difficulty_match": 1-5,
-    "template_ratio": 1-5,
-    "vocab_coverage": 1-5,
-    "human_tone": 1-5
-  },
-  "human_tone_evidence": "human_tone ≤4 时引用的一句原文证据，否则空字符串",
-  "suggestions": "一句到两句可执行的改进建议（不超过 60 字）"
+  "scores": { "vocabulary_match": 1-5, "sentence_valid": 1-5, "exercise_accuracy": 1-5, "word_count": 1-5, "difficulty_match": 1-5, "template_ratio": 1-5, "vocab_coverage": 1-5, "human_tone": 1-5, "exam_alignment": 1-5 },
+  "evidence": { "vocabulary_match": "≤20 词", "sentence_valid": "≤20 词", "exercise_accuracy": "≤20 词", "word_count": "≤20 词", "difficulty_match": "≤20 词", "template_ratio": "≤20 词", "vocab_coverage": "≤20 词", "human_tone": "≤20 词", "exam_alignment": "≤20 词" },
+  "suggestions": "一到两句可执行建议（不超过 60 字）"
 }`;
 
 function todayInChina() {
@@ -223,20 +223,26 @@ function objectiveChecks(data) {
 
   const details = Array.isArray(data.detailQuestions) ? data.detailQuestions : [];
   const badAnswers = [];
+  let mainIdeaCount = 0;
   details.forEach(function (q, idx) {
     const answer = String((q && q.answer) || '').trim().charAt(0).toUpperCase();
     const options = Array.isArray(q && q.options) ? q.options : [];
     if (options.length < 4 || 'ABCD'.indexOf(answer) === -1) badAnswers.push(idx + 1);
+    if (String((q && q.type) || '').trim().toLowerCase() === 'main_idea') mainIdeaCount += 1;
   });
 
   const essayWords = countWords(essay);
+  const overLimit = essayWords < WORD_MIN ? WORD_MIN - essayWords : (essayWords > WORD_MAX ? essayWords - WORD_MAX : 0);
   return {
     essayWordCount: essayWords,
+    wordCountRange: [WORD_MIN, WORD_MAX],
+    wordCountDelta: overLimit,
     vocabularyCount: words.length,
     missingWords: missing,
     detailQuestionCount: details.length,
+    mainIdeaQuestionCount: mainIdeaCount,
     badAnswerIndexes: badAnswers,
-    wordCountOutOfRange: essayWords < 150 || essayWords > 170,
+    wordCountOutOfRange: overLimit > 0,
     sentenceStats: sentenceStats(data),
     humanTone: humanToneSignals(data)
   };
@@ -285,6 +291,19 @@ function normalizeScores(scores) {
   return out;
 }
 
+/** 每维一句短证据（≤20 词）：只做长度裁剪，缺失不报错（旧报告/保守输出都能吃）。 */
+function normalizeEvidence(evidence) {
+  const out = {};
+  if (!evidence || typeof evidence !== 'object') return out;
+  SCORE_KEYS.forEach(function (key) {
+    const raw = typeof evidence[key] === 'string' ? evidence[key].trim() : '';
+    if (!raw) return;
+    const words = raw.split(/\s+/).filter(Boolean);
+    out[key] = (words.length > 20 ? words.slice(0, 20).join(' ') : raw).slice(0, 160);
+  });
+  return out;
+}
+
 /** 确定性兜底：句式硬伤/词数越界/模板句超量/结构性 AI 腔时，主动压低对应维度。 */
 function applyStyleGate(scores, checks) {
   const out = Object.assign({}, scores);
@@ -294,8 +313,14 @@ function applyStyleGate(scores, checks) {
   if (checks && checks.sentenceStats && checks.sentenceStats.templateRatio > 0.3) {
     out.template_ratio = Math.min(out.template_ratio, 2);
   }
-  if (checks && checks.wordCountOutOfRange) {
-    out.word_count = Math.min(out.word_count, 2);
+  // 词数：230–270 内 5 分；偏差 ≤20 词封顶 4；明显超出封顶 3。
+  if (checks && checks.wordCountOutOfRange && out.word_count != null) {
+    const delta = Number(checks.wordCountDelta) || 0;
+    out.word_count = Math.min(out.word_count, delta > WORD_TOLERANCE ? 3 : 4);
+  }
+  // 主旨题缺席：exercise_accuracy 不得高于 3（题目体系不完整）。
+  if (out.exercise_accuracy != null && checks && checks.mainIdeaQuestionCount === 0) {
+    out.exercise_accuracy = Math.min(out.exercise_accuracy, 3);
   }
   // 校准规则：出现 not X but Y / pivotal / crucial / testament / underscores 等，human_tone 不得高于 3。
   if (out.human_tone != null && checks && checks.humanTone && checks.humanTone.calibrationHit) {
@@ -304,11 +329,15 @@ function applyStyleGate(scores, checks) {
   return out;
 }
 
-function buildReport(data, scores, suggestions, model, checks, humanToneEvidence) {
+function buildReport(data, scores, suggestions, model, checks, humanToneEvidence, dimensionEvidence) {
   const total = Object.keys(scores).reduce(function (sum, key) { return sum + scores[key]; }, 0);
   const styleViolation = !!(checks && checks.sentenceStats && checks.sentenceStats.styleViolation);
-  const weakNewDimensions = scores.template_ratio <= 2 || scores.vocab_coverage <= 2 || scores.human_tone <= 2;
+  const weakNewDimensions = scores.template_ratio <= 2
+    || scores.vocab_coverage <= 2
+    || scores.human_tone <= 2
+    || scores.exam_alignment <= 2;
   const evidenceText = String(humanToneEvidence || '').trim().slice(0, 160);
+  const dimEvidence = normalizeEvidence(dimensionEvidence);
   return {
     ok: true,
     date: data.date || todayInChina(),
@@ -318,8 +347,10 @@ function buildReport(data, scores, suggestions, model, checks, humanToneEvidence
     scores: scores,
     total: total,
     max: MAX_SCORE,
+    low_score_threshold: LOW_SCORE_THRESHOLD,
     suggestions: String(suggestions || '').trim().slice(0, 120),
-    human_tone_evidence: evidenceText || (scores.human_tone <= 4 ? '（裁判未提供原文证据）' : ''),
+    human_tone_evidence: evidenceText || dimEvidence.human_tone || (scores.human_tone <= 4 ? '（裁判未提供原文证据）' : ''),
+    dimension_evidence: dimEvidence,
     evidence: checks,
     low_quality: total < LOW_SCORE_THRESHOLD || styleViolation || weakNewDimensions,
     style_violation: styleViolation
@@ -334,7 +365,7 @@ function writeReport(report) {
 function requestViaCurl(apiKey, model, messages) {
   const body = JSON.stringify({
     model: model,
-    temperature: 0.2,
+    temperature: JUDGE_TEMPERATURE,
     max_tokens: 800,
     messages: messages
   });
@@ -375,7 +406,7 @@ async function judge(apiKey, model, data, checks) {
   try {
     const completion = await client.chat.completions.create({
       model: model,
-      temperature: 0.2,
+      temperature: JUDGE_TEMPERATURE,
       max_tokens: 800,
       messages: messages
     });
@@ -402,10 +433,26 @@ async function judge(apiKey, model, data, checks) {
   }
 
   return {
-    scores: normalizeScores(parsed.scores),
+    scores: normalizeScores(fillConservativeScores(parsed.scores)),
     suggestions: parsed.suggestions,
-    humanToneEvidence: parsed.human_tone_evidence
+    humanToneEvidence: parsed.human_tone_evidence,
+    dimensionEvidence: parsed.evidence
   };
+}
+
+/**
+ * 裁判漏维度（尤其新加的 exam_alignment）时补保守分 3，而不是让整份评测失败。
+ * 只补「缺失 / 非数字」，越界数值（<1 或 >5）仍交给 normalizeScores 抛错暴露问题。
+ */
+function fillConservativeScores(scores) {
+  const out = {};
+  const src = scores && typeof scores === 'object' ? scores : {};
+  SCORE_KEYS.forEach(function (key) {
+    const raw = src[key];
+    const missing = raw == null || raw === '' || typeof raw === 'boolean';
+    out[key] = !missing && Number.isFinite(Number(raw)) ? raw : 3;
+  });
+  return out;
 }
 
 /** 完整评测：客观检测 → 裁判打分 → 确定性风格/词数/人味压低 → 报告。 */
@@ -413,7 +460,7 @@ async function evaluate(data, apiKey, model) {
   const checks = objectiveChecks(data);
   const result = await judge(apiKey, model, data, checks);
   const scores = applyStyleGate(result.scores, checks);
-  return buildReport(data, scores, result.suggestions, model, checks, result.humanToneEvidence);
+  return buildReport(data, scores, result.suggestions, model, checks, result.humanToneEvidence, result.dimensionEvidence);
 }
 
 function buildFailureReport(data, model, err) {
@@ -478,6 +525,7 @@ if (require.main === module) {
 module.exports = {
   extractJsonObject: extractJsonObject,
   normalizeScores: normalizeScores,
+  normalizeEvidence: normalizeEvidence,
   objectiveChecks: objectiveChecks,
   sentenceStats: sentenceStats,
   humanToneSignals: humanToneSignals,
@@ -490,5 +538,10 @@ module.exports = {
   countWords: countWords,
   SCORE_KEYS: SCORE_KEYS,
   LOW_SCORE_THRESHOLD: LOW_SCORE_THRESHOLD,
-  MAX_SCORE: MAX_SCORE
+  MAX_SCORE: MAX_SCORE,
+  WORD_MIN: WORD_MIN,
+  WORD_MAX: WORD_MAX,
+  VOCAB_HARD_LIMIT: VOCAB_HARD_LIMIT,
+  JUDGE_TEMPERATURE: JUDGE_TEMPERATURE,
+  JUDGE_PROMPT: JUDGE_PROMPT
 };

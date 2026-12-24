@@ -45,10 +45,10 @@ try {
   fail('daily.json：' + String(err.message).slice(0, 200));
 }
 
-/* 2. eval 评分契约：必须 8 维（含 template_ratio / vocab_coverage / human_tone），满分 40，且拦截非法分数 */
+/* 2. eval 评分契约：必须 9 维（含 exam_alignment），满分/阈值动态计算，且拦截非法分数 */
 try {
   const evalMod = require('./eval.js');
-  const eight = evalMod.normalizeScores({
+  const nine = evalMod.normalizeScores({
     vocabulary_match: 5,
     sentence_valid: 4,
     exercise_accuracy: 4,
@@ -56,33 +56,63 @@ try {
     difficulty_match: 5,
     template_ratio: 5,
     vocab_coverage: 4,
-    human_tone: 5
+    human_tone: 5,
+    exam_alignment: 4
   });
-  if (Object.keys(eight).length === 8
-    && eight.difficulty_match === 5
-    && eight.template_ratio === 5
-    && eight.human_tone === 5) {
-    ok('eval 八维评分契约');
+  if (evalMod.SCORE_KEYS.length === 9
+    && Object.keys(nine).length === 9
+    && nine.difficulty_match === 5
+    && nine.template_ratio === 5
+    && nine.human_tone === 5
+    && nine.exam_alignment === 4) {
+    ok('eval 九维评分契约');
   } else {
-    fail('eval 维度不是 8 项');
+    fail('eval 维度不是 9 项');
   }
 
-  if (evalMod.MAX_SCORE === 40 && evalMod.LOW_SCORE_THRESHOLD === 33) {
-    ok('eval 满分 40 / 阈值 33');
+  const expectMax = evalMod.SCORE_KEYS.length * 5;
+  const expectThreshold = Math.round(expectMax * 0.82);
+  if (evalMod.MAX_SCORE === expectMax
+    && evalMod.LOW_SCORE_THRESHOLD === expectThreshold
+    && expectMax === 45
+    && expectThreshold === 37) {
+    ok('eval 满分/阈值动态计算（' + evalMod.MAX_SCORE + ' / ' + evalMod.LOW_SCORE_THRESHOLD + '）');
   } else {
-    fail('eval 分值契约不是 40 / 33（实际 ' + evalMod.MAX_SCORE + ' / ' + evalMod.LOW_SCORE_THRESHOLD + '）');
+    fail('eval 分值契约异常：实际 ' + evalMod.MAX_SCORE + ' / ' + evalMod.LOW_SCORE_THRESHOLD +
+      '，期望 ' + expectMax + ' / ' + expectThreshold);
   }
 
   // human_tone 校准：出现 not X but Y / 空洞拔高词时不得高于 3 分
   const gated = evalMod.applyStyleGate(
-    { human_tone: 5, vocabulary_match: 5, sentence_valid: 5, exercise_accuracy: 5, word_count: 5, difficulty_match: 5, template_ratio: 5, vocab_coverage: 5 },
+    { human_tone: 5, vocabulary_match: 5, sentence_valid: 5, exercise_accuracy: 5, word_count: 5, difficulty_match: 5, template_ratio: 5, vocab_coverage: 5, exam_alignment: 5 },
     { humanTone: { calibrationHit: true } }
   );
   if (gated.human_tone <= 3) ok('human_tone 校准兜底'); else fail('human_tone 未被校准到 ≤3');
 
+  // 主旨题缺席：exercise_accuracy 不得高于 3
+  const noMainIdea = evalMod.applyStyleGate(
+    { human_tone: 5, vocabulary_match: 5, sentence_valid: 5, exercise_accuracy: 5, word_count: 5, difficulty_match: 5, template_ratio: 5, vocab_coverage: 5, exam_alignment: 5 },
+    { mainIdeaQuestionCount: 0 }
+  );
+  if (noMainIdea.exercise_accuracy <= 3) ok('主旨题缺席时 exercise_accuracy 封顶 3'); else fail('主旨题缺席未压低 exercise_accuracy');
+
   let rejected = false;
   try { evalMod.normalizeScores({ vocabulary_match: 9 }); } catch (err) { rejected = true; }
   if (rejected) ok('eval 非法分数拦截'); else fail('eval 未拦截非法分数');
+
+  // 裁判 Prompt：必须是紧凑评分卡（9 维、无旧词数区间、不要求算总分）
+  const prompt = String(evalMod.JUDGE_PROMPT || '');
+  if (prompt.indexOf('exam_alignment') === -1) fail('裁判 Prompt 缺少 exam_alignment');
+  else if (prompt.indexOf('150-170') !== -1 || prompt.indexOf('150–170') !== -1) fail('裁判 Prompt 仍是旧词数区间');
+  else if (prompt.indexOf('230') === -1) fail('裁判 Prompt 未写入 230–270 词区间');
+  else if (/总分/.test(prompt) && !/不要计算总分/.test(prompt)) fail('裁判 Prompt 不应要求模型计算总分');
+  else ok('裁判 Prompt 为紧凑评分卡（9 维 / 230–270 词 / 不算总分）');
+
+  if (evalMod.JUDGE_TEMPERATURE >= 0.1 && evalMod.JUDGE_TEMPERATURE <= 0.2) {
+    ok('裁判 temperature 在 0.1–0.2（实际 ' + evalMod.JUDGE_TEMPERATURE + '）');
+  } else {
+    fail('裁判 temperature 超出 0.1–0.2：' + evalMod.JUDGE_TEMPERATURE);
+  }
 } catch (err) {
   fail('eval.js 加载：' + String(err.message).slice(0, 200));
 }
@@ -106,6 +136,10 @@ try {
   if (/<link[^>]+href="https?:/i.test(html)) fail('出现外部样式'); else ok('无外部样式');
   if (/\.vocab-card\s*\{/.test(html)) ok('新词汇卡样式存在'); else fail('缺少 .vocab-card 样式');
   if (/\.para-zh\s*\{/.test(html)) ok('分段译文折叠样式存在'); else fail('缺少 .para-zh 样式');
+  if (/\.detail-tag/.test(html) && html.indexOf('主旨题') !== -1) ok('主旨题/细节题标签存在');
+  else fail('缺少主旨题标签（.detail-tag）');
+  if (/report\.max/.test(html) && !/\/\s*40\b/.test(html)) ok('质检徽章读取 report.max，未写死满分');
+  else fail('质检徽章未读取 report.max 或存在写死的满分');
 } catch (err) {
   fail('index.html：' + String(err.message));
 }

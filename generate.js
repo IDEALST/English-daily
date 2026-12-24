@@ -50,12 +50,13 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - 文化价值观 15%：传统文化传承、跨文化交流、公共空间礼仪等。
    本次优先类别由 user prompt 指定；有 RSS 素材时，场景以素材块中的场景规则为准；常规生成尽量落到具体的校园/生活场景（如“宿舍里的 AI 学习工具”“图书馆占座与时间管理”），禁止写成“AI 很重要”“传统文化很重要”式空洞议论文；不得与昨天主题重复。
 2. 范文：
-   - 全文 150–170 词，四级偏上难度，不要少于 150 词。
+   - 全文 230–270 词（目标 250 词），四级偏上难度，不要少于 230 词，也不要超过 270 词。
    - 句长分布（硬约束）：约 60% 为简单句/短句（每句 ≤15 词），复合句不超过 40%；**严禁通篇长难句**。全文**最多只能有 1 句超过 30 个单词**，且该句必须就是 longSentence.sentence；超过即不合格，必须改写。
    - 模板控制（硬约束）：With the development of / Every coin has two sides / While some people / Nowadays / In recent years / In modern society / It is widely believed 等模板句占全文句数不超过 30%；模板句超量视为低质。
    - 句式多样性（硬约束）：每段开头不得重复；**严禁**使用上述模板化开头。逻辑递进优先用平实短句、设问句/反问句（全文至少 1 处），不要靠堆从句。
-   - 生词控制：超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词视为不合格。
-   - 拆成 3–4 个自然段，每段 2–4 句；每段都要有对应的中文翻译，段落一一对应。
+   - 生词控制：超出四级大纲的生词不超过 20–22 个（生词率约 8%–9%），且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词视为不合格。
+   - 拆成 4–5 个自然段，每段 3–5 句；每段都要有对应的中文翻译，段落一一对应。
+   - 选题要求（四六级贴合度）：优先选四六级常考题材（教育机制、科技与社会、职场与经济、公共政策、环境保护、健康与心理等），并尽量带出机制 / 数据 / 政策视角；避免写成纯校园小事随笔或偏门轶事。
    - 结构二档（由话题/素材决定，禁止为了凑结构硬造反方）：
      * A 档辩论型：素材/话题有明确立场冲突时使用——对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场；此时才需要正面回应一次反方观点。
      * B 档解释型：素材是科普/机制/趋势/日常现象时使用——围绕一个核心问题解释背景、机制、成因、影响或变化；不要求反方，也不要强行折中。
@@ -67,9 +68,12 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
      * 每个词必须给出 7 个字段：word（单词，小写）、meaning（词性 + 中文核心意思）、phrase（该词在文中或常用的核心短语/搭配）、phrase_zh（该短语的准确中文翻译）、example（脱离原文自造的例句，不要照抄原句）、example_zh（例句的准确中文翻译）、synonyms（该词在本文语境下的 1–2 个英文近义表达/同义替换，词性一致；确实没有合适近义词时给空数组）。短语与例句的中文必须一一对应，不要意译跑偏。
    - longSentence：从范文中挑 1 个典型长难句（必须就是全文唯一超过 30 词的那句；如果没有 >30 词句子，选最复杂的复合句），给出主句主干拆解（subject / verb / object / rest）和中文翻译。拆解规则：按主句第一个谓语拆；若动词是系动词（grow / become / seem 等），object 写「表语/主语补足语：...」而不是硬写宾语；rest 放状语/补语等剩余成分。如果句子有第二个并列谓语，再补 secondClause（subject / verb / adverbial）；adverbial 写该分句剩余成分，并用「宾语：/状语：/补语：」标注，不要把第一分句的状语塞进第二分句。**如果句子有 3 个及以上并列谓语**：breakdown 拆第一个，secondClause 拆第二个；其余谓语全部写进 secondClause.adverbial，并用「第三谓语：reserve ...；宾语：...」逐项标注，动词用原形，不得用 -ing 形式冒充谓语。
    - grammar：grammar.point 必须是本次 longSentence 中实际出现的一个**具体**语法结构（如“which 指代整个主句”“not until 的倒装结构”“when 从句中的一般现在时被动”），不能是泛泛的“虚拟语气”“被动语态”；用一句大白话解释这个结构在这句话里为什么这样用，不要教科书定义；explanation 必须能对应到 longSentence 中的具体位置/成分或词形变化；例句要换成与原文主题不同的新句子，但必须演示同一个语法点。
-   - detailQuestions：紧扣原文出 2 道细节题（单选，每道 4 个选项），覆盖不同段落；question 题干与 options 选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
+   - detailQuestions：共 3 道单选题（每道 4 个选项），题干与选项必须为英文（不得含中文字符）；answer 用 A/B/C/D 字母；explanation 必须用中文说明为什么对、其他为什么错，并点出常见脑补陷阱。
+     * 前 2 道为细节题（type 写 "detail"），紧扣原文、覆盖不同段落；
+     * 第 3 道为主旨题（type 必须写 "main_idea"），考查全文主旨 / 作者立场 / 最佳标题，不能是细节复述；4 个选项中答案唯一，干扰项必须包含“把局部细节冒充主旨”的陷阱（例如把某一段的例证或数字说成全文观点）。
+     * 三道题都使用同一套字段：question / options / answer / explanation，type 只是新增标记。
    - translation：从范文中挑 1 句（不要挑最长最难的），给出中文和英文参考答案。
-4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 150–170 词；超过 30 词的句子不超过 1 句且就是 longSentence；短句占比 ≥60%；模板句占比 ≤30%；每段开头不重复；grammar.point 能在 longSentence 中找到；vocabulary 之外的超纲生词为 0；破折号（—）全篇不超过 1 处；无 not X but Y / 空洞拔高词 / filler phrases。不合格先改写，再输出。
+4. 输出限制：必须严格返回纯 JSON；绝对不要包含 Markdown 代码块（如 \`\`\`json）；不要输出 JSON 以外的任何解释。生成后自检：全文 230–270 词（目标 250 词）、4–5 段；超过 30 词的句子不超过 1 句且就是 longSentence；短句占比 ≥60%；模板句占比 ≤30%；每段开头不重复；grammar.point 能在 longSentence 中找到；vocabulary 之外的超纲生词为 0；破折号（—）全篇不超过 1 处；无 not X but Y / 空洞拔高词 / filler phrases；detailQuestions 共 3 道且其中 1 道 type 为 "main_idea"。不合格先改写，再输出。
 5. 人味约束（Humanizer 表达禁令，写完逐条自查，命中任意一条即改写）：
    a. 禁止 not X but Y / not just X, it's Y / It's not about X, it's about Y 句式——有观点就直接陈述，不要靠否定式对比来制造“深刻感”。
    b. 禁止强行三段式并列（rule of three）：并列几项由内容需要决定，可以是两项、四项或不并列，不要为了凑三项而排比。
@@ -88,7 +92,8 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
     "paragraphs": [
       { "en": "第一段英文", "zh": "第一段中文" },
       { "en": "第二段英文", "zh": "第二段中文" },
-      { "en": "第三段英文", "zh": "第三段中文" }
+      { "en": "第三段英文", "zh": "第三段中文" },
+      { "en": "第四段英文", "zh": "第四段中文" }
     ]
   },
   "vocabulary": [
@@ -115,10 +120,25 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
   },
   "detailQuestions": [
     {
-      "question": "What is the main idea of the second paragraph?",
+      "type": "detail",
+      "question": "What does the second paragraph mainly explain?",
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
       "answer": "B",
       "explanation": "中文解析：为什么对、其他为什么错"
+    },
+    {
+      "type": "detail",
+      "question": "细节题题干",
+      "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+      "answer": "A",
+      "explanation": "中文解析：为什么对、其他为什么错"
+    },
+    {
+      "type": "main_idea",
+      "question": "What is the main idea of the passage?",
+      "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+      "answer": "C",
+      "explanation": "中文解析：为什么 C 概括全文；A/B/D 只是局部细节冒充主旨"
     }
   ],
   "translation": {
@@ -249,7 +269,11 @@ function assertStringArray(value, label, minLength) {
   });
 }
 
-/** 严格校验前端渲染依赖的结构，避免坏数据写进 daily.json。 */
+/**
+ * 严格校验前端渲染依赖的结构，避免坏数据写进 daily.json。
+ * 结构校验对历史数据保持宽容（3 段起、题目可无 type），
+ * 新格式的硬要求（4–5 段、含主旨题）由 validateNewFormat 单独把关。
+ */
 function validatePayload(data) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     throw new Error('返回内容不是一个 JSON 对象');
@@ -262,8 +286,8 @@ function validatePayload(data) {
   if (!Array.isArray(data.article.paragraphs) || data.article.paragraphs.length < 3) {
     throw new Error('article.paragraphs 至少需要 3 段');
   }
-  if (data.article.paragraphs.length > 4) {
-    throw new Error('article.paragraphs 最多 4 段');
+  if (data.article.paragraphs.length > 5) {
+    throw new Error('article.paragraphs 最多 5 段');
   }
   data.article.paragraphs.forEach(function (para, index) {
     if (!para || typeof para !== 'object') throw new Error('article.paragraphs[' + index + '] 不是对象');
@@ -331,6 +355,13 @@ function validatePayload(data) {
   }
   data.detailQuestions.forEach(function (item, index) {
     if (!item || typeof item !== 'object') throw new Error('detailQuestions[' + index + '] 不是对象');
+    // type 为新增可选字段：detail（默认）/ main_idea。旧数据没有 type，按细节题处理。
+    if (item.type != null) {
+      const type = String(item.type).trim().toLowerCase();
+      if (type !== 'detail' && type !== 'main_idea') {
+        throw new Error('detailQuestions[' + index + '].type 只能是 detail 或 main_idea：' + item.type);
+      }
+    }
     assertString(item.question, 'detailQuestions[' + index + '].question');
     if (/[\u4e00-\u9fff]/.test(item.question)) {
       throw new Error('detailQuestions[' + index + '].question 不得含中文字符（必须为英文）：' + item.question);
@@ -348,6 +379,29 @@ function validatePayload(data) {
   if (!data.translation || typeof data.translation !== 'object') throw new Error('缺少 translation');
   assertString(data.translation.zh, 'translation.zh');
   assertString(data.translation.en, 'translation.en');
+}
+
+/**
+ * 新格式硬要求（仅用于新生成的内容，不套用历史 daily.json）：
+ * 4–5 段、至少 3 道题且其中 1 道是主旨题。
+ * 词数（230–270）与生词上限由 eval.js 的 word_count / vocab_coverage 打分把关，
+ * 这里不做硬拦截，避免模型因词数抖动反复重试。
+ */
+function validateNewFormat(data) {
+  const paragraphs = data && data.article && data.article.paragraphs;
+  if (!Array.isArray(paragraphs) || paragraphs.length < 4 || paragraphs.length > 5) {
+    throw new Error('新格式要求 4–5 段，当前 ' + (Array.isArray(paragraphs) ? paragraphs.length : 0) + ' 段');
+  }
+  const questions = Array.isArray(data.detailQuestions) ? data.detailQuestions : [];
+  if (questions.length < 3) {
+    throw new Error('新格式要求至少 3 道题（2 细节 + 1 主旨），当前 ' + questions.length + ' 道');
+  }
+  const mainIdea = questions.filter(function (q) {
+    return q && String(q.type || '').trim().toLowerCase() === 'main_idea';
+  });
+  if (mainIdea.length !== 1) {
+    throw new Error('必须恰好有 1 道 type 为 main_idea 的主旨题，当前 ' + mainIdea.length + ' 道');
+  }
 }
 
 function extractContent(payload) {
@@ -451,12 +505,14 @@ function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) 
   if (previousOpening) {
     lines.push('昨天的开头是「' + previousOpening.slice(0, 120) + '」，今天的每段开头必须与它不同，禁止复用相同句式/短语。');
   }
-  lines.push('硬性风格要求：短句（≤15 词）≥60%、复合句 ≤40%；全文最多 1 句 >30 词且该句必须是 longSentence；模板句占比 ≤30%；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
+  lines.push('硬性风格要求：全文 230–270 词（目标 250 词）、4–5 段；短句（≤15 词）≥60%、复合句 ≤40%；全文最多 1 句 >30 词且该句必须是 longSentence；模板句占比 ≤30%；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
+  lines.push('题目要求：detailQuestions 共 3 道——2 道细节题（type 写 detail，覆盖不同段落）+ 1 道主旨题（type 写 main_idea，考查全文主旨/作者立场/最佳标题，干扰项要有“局部细节冒充主旨”的陷阱）。');
+  lines.push('选题要求：优先四六级常考题材（教育机制、科技与社会、职场经济、公共政策、环保、健康心理等），带出机制/数据/政策视角，避免纯校园小事随笔或偏门轶事。');
   lines.push('人味要求：禁止 not X but Y / not just X, it\'s Y / It\'s not about X, it\'s about Y；禁止强行三段式并列；禁止句尾堆叠 -ing 分析；禁止 pivotal / crucial / vital / significant / testament / underscores / evolving landscape；破折号（—）全篇不超过 1 处；禁止 in order to / due to the fact that / at this point in time；该用 is/are 时就用。结构按系统消息第 2 条二档选择：A 档保留辩证交锋，B 档按解释型展开，禁止硬造反方或折中。');
   if (feedback) {
     lines.push('本次是重写：请保持主题「' + (topic || '今日主题') + '」不变，但必须完整重写，不要只改几处。');
     lines.push('上一版被教研质检判为低分，必须修复以下问题：' + String(feedback).slice(0, 500));
-    lines.push('重写后必须满足 150–170 词、短句为主、最多 1 句超过 30 词。');
+    lines.push('重写后必须满足 230–270 词、4–5 段、短句为主、最多 1 句超过 30 词，并保留 1 道 type 为 main_idea 的主旨题。');
   }
   lines.push('再次强调：只输出 JSON 本身，不要任何说明文字，不要 Markdown 代码块。');
   return lines.join('\n');
@@ -520,6 +576,7 @@ async function requestData(client, apiKey, model, messages) {
 
   try {
     validatePayload(data);
+    validateNewFormat(data);
   } catch (err) {
     dumpRejected(raw, err.message);
     throw retryableError('字段校验未通过：' + err.message, err);
@@ -898,6 +955,7 @@ if (require.main === module) {
 module.exports = {
   extractJsonObject: extractJsonObject,
   validatePayload: validatePayload,
+  validateNewFormat: validateNewFormat,
   requestViaCurl: requestViaCurl,
   requestDataWithRetry: requestDataWithRetry,
   fillMissingObject: fillMissingObject,

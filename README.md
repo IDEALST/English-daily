@@ -15,7 +15,7 @@ English Daily 是一个“每天一小篇”的英语微习惯产品。它不做
 - 10 个四级核心词汇 / 短语，带释义、搭配、例句和近义词；
 - 1 个长难句的主干拆解；
 - 1 个与该长难句强绑定的语法点；
-- 2 道细节选择题；
+- 2 道细节选择题 + 1 道文章主旨题；
 - 1 句翻译实战，用 **Bigram 重合率**判分。
 
 页面底部还有连续打卡、错题本、往期词汇复习和访问量徽章。所有学习状态只写入 `localStorage`，没有账号、没有后端、没有数据库。
@@ -29,7 +29,7 @@ English Daily 是一个“每天一小篇”的英语微习惯产品。它不做
 - **单词收藏本**：词卡右上角星标收藏；复习区按收藏数量联动（0 / 1–10 / >10），支持换一批、复制 Markdown、导入导出 JSON。
 - **发音辅助**：PC 使用浏览器 `speechSynthesis`；移动端（含微信 UA）自动降级为有道 `<audio>` 音频流，失败有 toast 提示。
 - **站内反馈**：右下角悬浮按钮打开原生反馈弹窗，提交 Bug / 建议，带本地 24 小时防刷。
-- **质量闸门**：结构校验 + 八维教研评分；不达标自动重写；模板句、长难句、词数、生词覆盖、AI 腔都有硬约束。
+- **质量闸门**：结构校验 + 九维教研评分；不达标自动重写；模板句、长难句、词数、生词覆盖、AI 腔、选题贴合度都有硬约束。
 - **全端自适应**：390 / 320 窄屏适配，单词卡、反馈 FAB、弹窗都做过移动端回归。
 - **零构建、零框架**：没有打包步骤，推上 `main` 就是线上。
 
@@ -46,7 +46,7 @@ flowchart LR
   E -->|失败| F["带错误原因重试"]
   F --> D
   E -->|通过| G["daily.json / daily.js"]
-  G --> H["eval.js 八维质检"]
+  G --> H["eval.js 九维质检"]
   H --> I["eval-report.json"]
   G --> J["bot 提交回 main"]
   I --> J
@@ -59,31 +59,43 @@ flowchart LR
 
 ### 质量与兜底
 
-- `check.js`：提交前检查语法、`daily.json` 结构、八维评分契约、单文件约束；
+- `check.js`：提交前检查语法、`daily.json` 结构、九维评分契约、裁判 Prompt 形态、单文件约束；
 - `generate.js`：模型输出清洗、结构校验、原子写文件；校验/解析失败会带原因重试（首轮最多 3 次，重写最多 2 次）；
-- `eval.js`：八维教研评分（每项 1–5 分，满分 40），低于 **33/40**、句式硬伤或新维度低分会触发自动重写；
+- `eval.js`：九维教研评分（每项 1–5 分，满分 = 维度数 × 5 = 45），低于 **动态阈值**（`Math.round(满分 × 0.82)` = 37）、句式硬伤或新维度低分会触发自动重写；
 - 失败时保留 `.daily-debug.json` 并上传 Actions artifact，避免“只看到 exit 1”；
 - 网络预检失败会 **20 秒内快速失败**，不再拖满 10 分钟；
 - 首次生成失败后，`retry` job 会等 90 秒换一台 runner **自动补跑一次**；两次都失败才需要人工补跑；
 - 每天由 bot 自动提交 `daily.json` / `daily.js` / `eval-report.json` / `vocab-log.json` / `used_sources.json`。
 
-### 八维评分
+### 范文与题目规格
+
+- 范文 **230–270 词（目标 250 词）**、**4–5 段**，四级偏上难度；
+- 短句（≤15 词）≥60%、模板句 ≤30%、全文最多 1 句 >30 词且必须就是 `longSentence`；
+- 超纲生词 **≤20–22 个**（生词率约 8%–9%），且必须落在当天 `vocabulary` 中；
+- 题目共 3 道：2 道细节题（`type: "detail"`）+ 1 道主旨题（`type: "main_idea"`，考查全文主旨 / 作者立场 / 最佳标题，干扰项含“局部细节冒充主旨”陷阱）；
+- 旧 `daily.json` 没有 `type` 字段时前端按细节题渲染；旧数据没有主旨题时页面照常显示，不白屏。
+
+### 九维评分
 
 | 维度 | 看什么 |
 |---|---|
 | `vocabulary_match` | 10 个核心词是否全部出现在范文中，且不是初中基础词 |
 | `sentence_valid` | 长难句主谓宾拆解 / 第二分句 / 中文翻译是否准确 |
-| `exercise_accuracy` | 细节题答案是否唯一，解析与干扰项是否合理 |
-| `word_count` | 全文是否在 150–170 词 |
-| `difficulty_match` | 是否四级偏上，长短句比例是否合理 |
+| `exercise_accuracy` | 细节题与主旨题答案是否唯一、解析是否成立；主旨题干扰项不能只是局部细节 |
+| `word_count` | 全文是否在 230–270 词（区间内 5 分，偏差 ≤20 词 4 分，明显超出 ≤3） |
+| `difficulty_match` | **语言难度**是否四级偏上，长短句比例是否合理 |
 | `template_ratio` | 模板句占比是否 ≤30%（**只看套话句占比**） |
-| `vocab_coverage` | 超纲生词是否 ≤15 个，且都落在当天 vocabulary 中 |
+| `vocab_coverage` | 超纲生词是否 ≤20–22 个，且都落在当天 vocabulary 中 |
 | `human_tone` | 结构性 AI 腔：not X but Y、强行三段式、句尾 -ing 堆叠、空洞拔高词、copula avoidance |
+| `exam_alignment` | **选题与讨论层次**像不像四六级真题（5=典型题材且有机制/数据/政策视角；4=方向对但略浅；3=像校园随笔；≤2=偏门或纯校园小事） |
 
-**`human_tone` 是干什么的**：前七个维度管“内容对不对”，`human_tone` 管“像不像人写的”。
+**满分与阈值是动态的**：`MAX_SCORE = 维度数 × 5`、`LOW_SCORE_THRESHOLD = Math.round(MAX_SCORE × 0.82)`。当前 9 维 → 45 / 37；增减维度时不需要再改任何硬编码数字，`generate.js` 的重写判定直接读 `eval.js` 导出的常量。
+**`difficulty_match` 与 `exam_alignment` 的分工**：前者只看语言难度（词汇 / 句长 / 句式），后者只看选题与讨论层次，互不重复扣分。
+**`human_tone` 是干什么的**：前八个维度管“内容对不对 / 像不像真题”，`human_tone` 管“像不像人写的”。
 1–5 分口径：5 = 像真人写的，节奏自然无模板感；4 = 整体自然，一两处轻微 AI 腔；3 = 看得出 AI 痕迹但信息有效；2 = 明显 AI 腔；1 = 高度模板化。
-裁判扣分时必须在 `human_tone_evidence` 里引用至少一句原文；出现 not X but Y、pivotal / crucial / testament / underscores 等，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
+裁判每维只给 1 句短证据（≤20 词），证据不足时给保守分；出现 not X but Y、pivotal / crucial / testament / underscores 等，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
 **边界**：套话句占比由 `template_ratio` 负责，`human_tone` 只看结构性 AI 腔，避免同一问题重复扣分。
+**裁判 Prompt**：紧凑评分卡，只列 9 个维度 + 1–5 整数分 + 每维一句短证据，不要求模型算总分（总分由 `eval.js` 确定性累加），temperature 固定 0.15。
 生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变第 2 条二档结构：A 档辩论型保留辩证交锋，B 档解释型不硬凑反方或折中。
 
 ## 项目结构
@@ -98,12 +110,12 @@ flowchart LR
 
 | 文件 | 作用 | 改动注意 |
 |---|---|---|
-| `generate.js` | 调模型、清洗、校验、重试、原子写文件 | 改 schema 必须同步 `validatePayload` 与 Prompt 示例 |
-| `eval.js` | 八维教研质检；可被流水线调用，也可手动重跑 | 增减评分维度需同步前端徽章与 `check.js` 契约 |
+| `generate.js` | 调模型、清洗、校验、重试、原子写文件 | 改 schema 必须同步 `validatePayload` / `validateNewFormat` 与 Prompt 示例 |
+| `eval.js` | 九维教研质检；可被流水线调用，也可手动重跑 | 增减评分维度需同步前端徽章与 `check.js` 契约（满分/阈值自动跟随维度数） |
 | `check.js` | 静态审核闸门 | 提交前执行 `npm run check` |
 | `daily.json` | 当日学习数据（含 top-level `source` 元数据），由流水线生成 | **不要手改**；结构变化会让历史数据渲染异常 |
 | `daily.js` | 同一份数据的 `window.__DAILY__` 快照，供 `file://` 兜底 | 与 `daily.json` 同源，不要单独手改 |
-| `eval-report.json` | 当日质检报告（满分 40，含 `max` / `dimensions` / `human_tone`），前端按日期匹配 | 旧报告缺 `max` / `human_tone` 时前端会自动降级显示 |
+| `eval-report.json` | 当日质检报告（满分 45，含 `max` / `dimensions` / `dimension_evidence`），前端按日期匹配 | 旧报告缺 `max` / `exam_alignment` / `dimension_evidence` 时前端会自动降级显示 |
 | `vocab-log.json` | 历史词汇日志，按日期幂等追加 | 手改会被下次流水线覆盖 |
 | `used_sources.json` | 已用 RSS 信源的 guid / link，生成成功后追加去重 | 手改会被下次流水线覆盖 |
 
@@ -170,7 +182,7 @@ FORCE=1 npm run generate
 # 仅重跑当日质检（不重试，直接覆盖报告）
 npm run eval
 
-# 静态审核：语法 / 结构 / 八维评分 / 单文件约束
+# 静态审核：语法 / 结构 / 九维评分契约 / 裁判 Prompt 形态 / 单文件约束
 npm run check
 ```
 
@@ -203,7 +215,7 @@ python -m http.server 8080
 
 ## 已知边界
 
-- **AI 生成内容**：文章与题目由模型生成，虽有结构校验和八维质检，仍可能有语言或事实瑕疵；发现后可以点右下角反馈。
+- **AI 生成内容**：文章与题目由模型生成，虽有结构校验和九维质检，仍可能有语言或事实瑕疵；发现后可以点右下角反馈。
 - **纯静态、无后端**：没有账号系统、云同步或服务端数据库；换浏览器 / 清缓存会丢本地进度。
 - **第三方依赖**：移动端发音依赖有道 `dictvoice` 公共接口；反馈依赖 Web3Forms；访问量依赖 Abacus；任何第三方不可用都不影响核心阅读流程，但对应功能会降级。
 - **Web3Forms key**：前端使用的是 Web3Forms 公开表单 key，不是服务端密钥；本地 24 小时防刷只能挡住普通用户，不能替代服务端风控。

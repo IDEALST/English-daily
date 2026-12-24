@@ -4,6 +4,13 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.7.0] - 2026-12-24
+
+- Feature: 范文扩到 230–270 词（目标 250，4–5 段），生词上限 20–22；`detailQuestions` 增第 3 道主旨题（`type: "main_idea"`），前端标注“主旨题/细节题”。
+- Evals: 新增第 9 维 `exam_alignment`；满分/阈值改为动态 `SCORE_KEYS.length * 5` 与 `Math.round(MAX_SCORE * 0.82)`（当前 45 / 37）；裁判 Prompt 精简为紧凑评分卡。
+- Docs: README 同步 250 词、九维、动态满分与主旨题；`check.js` 同步 9 维/45/37 断言。
+- Note: T29/T30 的 WorkBuddy 回执文本曾串台，但代码已通过 `node check.js`；当前 12-24 日报仍是旧 163 词，明天自动生成会使用新契约。
+
 ## [v0.6.9] - 2026-12-24
 
 - RSS: 删除 China Daily（world_rss 与 china_rss 均 404）；保留 NPR World / BBC World，新增 BBC News Main / Guardian World；每个源只取 `title` + `contentSnippet`，不抓全文。
@@ -176,7 +183,8 @@
 | v0.6.6 | 收藏本 | 单词收藏本 + 复习区联动 |
 | v0.6.7 | 评分 | Humanizer 约束 + human_tone 八维评分 |
 | v0.6.8 | 信源 | RSS 实时信源 + AI 加工双轨制 |
-| v0.6.9 | 本次变更 | RSS 源修复 + source 元数据 + 两档结构 |
+| v0.6.9 | 信源/结构 | RSS 源修复 + source 元数据 + 两档结构 |
+| v0.7.0 | 本次变更 | 250 词 + 主旨题 + exam_alignment + 九维动态满分 |
 
 ## 已知边界（不阻塞）
 

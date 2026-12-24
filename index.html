@@ -706,6 +706,13 @@ textarea:focus{outline:none;border-color:#DCC0A4;box-shadow:0 0 0 3px rgba(192,1
 .link-back:active{opacity:.65}
 .detail-block{margin-top:12px;padding-top:12px;border-top:1px dashed #EEDFCC}
 .detail-block:first-child{margin-top:0;padding-top:0;border-top:0}
+.detail-head{display:flex;align-items:flex-start;gap:8px;margin:0}
+.detail-tag{
+  flex:0 0 auto;margin-top:2px;padding:2px 8px;
+  font-size:11px;font-weight:600;line-height:1.6;letter-spacing:.02em;
+  color:#8A6A4E;background:#F6ECDD;border:1px solid #EBD9C0;border-radius:999px;
+}
+.detail-tag.main{color:#5F7A55;background:#EDF4E7;border-color:#C7D9BA}
 .detail-q{font-size:14px;font-weight:600;line-height:1.7;color:#3F362F}
 .detail-opts{display:grid;gap:7px;margin-top:8px}
 .detail-opt{
@@ -938,7 +945,7 @@ body.fb-lock{overflow:hidden}
       <a class="step" href="#sec-vocab" data-step="vocab"><b>01</b><span>词汇</span></a>
       <a class="step" href="#sec-article" data-step="read"><b>02</b><span>精读</span></a>
       <a class="step" href="#sec-long" data-step="long"><b>03</b><span>长句</span></a>
-      <a class="step" href="#sec-detail" data-step="detail"><b>04</b><span>细节</span></a>
+      <a class="step" href="#sec-detail" data-step="detail"><b>04</b><span>阅读</span></a>
       <a class="step" href="#sec-trans" data-step="trans"><b>05</b><span>翻译</span></a>
     </nav>
   </header>
@@ -987,10 +994,10 @@ body.fb-lock{overflow:hidden}
 
     <section class="card" id="sec-detail">
       <div class="card-head">
-        <h2><span class="idx">04</span>细节定位</h2>
+        <h2><span class="idx">04</span>阅读定位</h2>
         <span class="count" id="detail-count"></span>
       </div>
-      <p class="hint">先回原文找到那句话，再选。选项里可能混着「原文没提」的干扰项。</p>
+      <p class="hint">细节题先回原文找到那句话再选；主旨题看全文在说什么，别被局部细节带跑。</p>
       <div id="detail-list"></div>
     </section>
 
@@ -2038,16 +2045,33 @@ body.fb-lock{overflow:hidden}
       return;
     }
     if (sec) sec.hidden = false;
-    setText('#detail-count', items.length + ' 道');
+
+    // 题型标记：旧数据没有 type，一律按细节题处理，不影响渲染。
+    var mainIdeaCount = items.filter(function (q) {
+      return q && String(q.type || '').trim().toLowerCase() === 'main_idea';
+    }).length;
+    setText('#detail-count', mainIdeaCount > 0
+      ? items.length + ' 道 · 含主旨题'
+      : items.length + ' 道');
 
     items.forEach(function (q) {
       var block = document.createElement('div');
       block.className = 'detail-block';
 
-      var question = document.createElement('p');
+      var isMainIdea = String((q && q.type) || '').trim().toLowerCase() === 'main_idea';
+      var head = document.createElement('p');
+      head.className = 'detail-head';
+
+      var tag = document.createElement('span');
+      tag.className = 'detail-tag' + (isMainIdea ? ' main' : '');
+      tag.textContent = isMainIdea ? '主旨题' : '细节题';
+      head.appendChild(tag);
+
+      var question = document.createElement('span');
       question.className = 'detail-q';
       question.textContent = text(q.question);
-      block.appendChild(question);
+      head.appendChild(question);
+      block.appendChild(head);
 
       var opts = document.createElement('div');
       opts.className = 'detail-opts';
