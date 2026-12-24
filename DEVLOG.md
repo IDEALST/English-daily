@@ -10,7 +10,7 @@
 - Prompt: 删除“不要复述或翻译报道”的丢事实指令，改为至少 2 个 SOURCE 事实锚点并用于支撑论点；增加“国际/社会/科技素材不强行校园化”的场景规则；结构改为 A 档辩论型 / B 档解释型，取消每篇强制辩证。
 - Schema: `daily.json` 新增 top-level `source`（title/link/sourceName/usedDate/usedRss）；RSS 失败时写 `sourceName: 'generated-fallback'`、`usedRss: false`。
 - CI: `daily.yml` 加回原生 schedule `17 16 * * *`；`FORCE` 仅在 workflow_dispatch 生效，保留 concurrency 与幂等。
-- Test: 手动 force 生成结果见本轮回执。
+- Test: 手动 force run `51574118133` 成功；`source` 为 The Guardian · World、`usedRss=true`；新日报 3 段 163 词，38/40，`human_tone=5`；B 档解释型，未硬凑反方；SOURCE 事实锚点包括 Al Carns、UK Labour MP、11 medals、Dorset、£50,000 reward；`used_sources.json` 5 → 6。
 
 ## [v0.6.8] - 2026-12-19
 
