@@ -84,7 +84,7 @@ flowchart LR
 1–5 分口径：5 = 像真人写的，节奏自然无模板感；4 = 整体自然，一两处轻微 AI 腔；3 = 看得出 AI 痕迹但信息有效；2 = 明显 AI 腔；1 = 高度模板化。
 裁判扣分时必须在 `human_tone_evidence` 里引用至少一句原文；出现 not X but Y、pivotal / crucial / testament / underscores 等，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
 **边界**：套话句占比由 `template_ratio` 负责，`human_tone` 只看结构性 AI 腔，避免同一问题重复扣分。
-生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变「对立观点 → 反驳 → 有条件立场」的辩证结构。
+生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变第 2 条二档结构：A 档辩论型保留辩证交锋，B 档解释型不硬凑反方或折中。
 
 ## 项目结构
 
@@ -101,7 +101,7 @@ flowchart LR
 | `generate.js` | 调模型、清洗、校验、重试、原子写文件 | 改 schema 必须同步 `validatePayload` 与 Prompt 示例 |
 | `eval.js` | 八维教研质检；可被流水线调用，也可手动重跑 | 增减评分维度需同步前端徽章与 `check.js` 契约 |
 | `check.js` | 静态审核闸门 | 提交前执行 `npm run check` |
-| `daily.json` | 当日学习数据，由流水线生成 | **不要手改**；结构变化会让历史数据渲染异常 |
+| `daily.json` | 当日学习数据（含 top-level `source` 元数据），由流水线生成 | **不要手改**；结构变化会让历史数据渲染异常 |
 | `daily.js` | 同一份数据的 `window.__DAILY__` 快照，供 `file://` 兜底 | 与 `daily.json` 同源，不要单独手改 |
 | `eval-report.json` | 当日质检报告（满分 40，含 `max` / `dimensions` / `human_tone`），前端按日期匹配 | 旧报告缺 `max` / `human_tone` 时前端会自动降级显示 |
 | `vocab-log.json` | 历史词汇日志，按日期幂等追加 | 手改会被下次流水线覆盖 |

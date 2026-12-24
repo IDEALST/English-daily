@@ -1,7 +1,9 @@
 name: Daily English Essay
 
-# 仅保留手动触发：外部 cron（cron-job.org）通过 workflow_dispatch 调用。
+# 外部 cron（00:50）为主；原生 schedule（00:17）兜底。concurrency + 日期幂等防重复。
 on:
+  schedule:
+    - cron: '17 16 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -56,7 +58,7 @@ jobs:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
           # 手动触发时可勾选 force；外部 cron 不带 inputs 时为空，保持幂等。
-          FORCE: ${{ inputs.force == true && '1' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true && '1' || '' }}
           NODE_OPTIONS: --dns-result-order=ipv4first
         run: node generate.js
 
@@ -127,7 +129,7 @@ jobs:
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
-          FORCE: ${{ inputs.force == true && '1' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true && '1' || '' }}
           NODE_OPTIONS: --dns-result-order=ipv4first
         run: node generate.js
 

@@ -4,6 +4,14 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.6.9] - 2026-12-24
+
+- RSS: 删除 China Daily（world_rss 与 china_rss 均 404）；保留 NPR World / BBC World，新增 BBC News Main / Guardian World；每个源只取 `title` + `contentSnippet`，不抓全文。
+- Prompt: 删除“不要复述或翻译报道”的丢事实指令，改为至少 2 个 SOURCE 事实锚点并用于支撑论点；增加“国际/社会/科技素材不强行校园化”的场景规则；结构改为 A 档辩论型 / B 档解释型，取消每篇强制辩证。
+- Schema: `daily.json` 新增 top-level `source`（title/link/sourceName/usedDate/usedRss）；RSS 失败时写 `sourceName: 'generated-fallback'`、`usedRss: false`。
+- CI: `daily.yml` 加回原生 schedule `17 16 * * *`；`FORCE` 仅在 workflow_dispatch 生效，保留 concurrency 与幂等。
+- Test: 手动 force 生成结果见本轮回执。
+
 ## [v0.6.8] - 2026-12-19
 
 - Feature: 双轨选材——`generate.js` 新增 `fetchSourceArticle()`：从 RSS 信源池随机取未使用 item，生成前注入 BEGIN_SOURCE 素材块；无可用素材时原样使用既有 `SYSTEM_PROMPT` 降级，不改变原有话题/句式/生词/Humanizer 约束。
@@ -167,7 +175,8 @@
 | v0.6.5 | 文档 | 删除 PROJECT_SUMMARY + 归档旧 PRD |
 | v0.6.6 | 收藏本 | 单词收藏本 + 复习区联动 |
 | v0.6.7 | 评分 | Humanizer 约束 + human_tone 八维评分 |
-| v0.6.8 | 本次变更 | RSS 实时信源 + AI 加工双轨制 |
+| v0.6.8 | 信源 | RSS 实时信源 + AI 加工双轨制 |
+| v0.6.9 | 本次变更 | RSS 源修复 + source 元数据 + 两档结构 |
 
 ## 已知边界（不阻塞）
 

@@ -26,11 +26,10 @@ const VOCAB_LOG_TMP = path.join(path.dirname(VOCAB_LOG_FILE), '.vocab-log.json.t
 const USED_SOURCES_FILE = process.env.USED_SOURCES_FILE || path.join(__dirname, 'used_sources.json');
 
 const RSS_SOURCES = [
-  { name: 'China Daily · World', url: 'https://www.chinadaily.com.cn/rss/world_rss.xml' },
+  { name: 'NPR News · World', url: 'https://feeds.npr.org/1004/rss.xml' },
   { name: 'BBC News · World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
-  { name: 'BBC News · Technology', url: 'https://feeds.bbci.co.uk/news/technology/rss.xml' },
-  // 备用源：国内网络访问 BBC 容易超时，NPR World 本地实测可用。
-  { name: 'NPR News · World', url: 'https://feeds.npr.org/1004/rss.xml' }
+  { name: 'BBC News · Main', url: 'https://feeds.bbci.co.uk/news/rss.xml' },
+  { name: 'The Guardian · World', url: 'https://www.theguardian.com/world/rss' }
 ];
 
 const rssParser = new Parser({
@@ -49,7 +48,7 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - 社会现象 30%：内卷与心理健康、消费观、职业规划、校园人际关系等；
    - 科技发展 20%：AI 与学习、社交媒体影响、算法推荐等；
    - 文化价值观 15%：传统文化传承、跨文化交流、公共空间礼仪等。
-   本次优先类别由 user prompt 指定；每篇必须落到一个具体的校园/生活场景（如“宿舍里的 AI 学习工具”“图书馆占座与时间管理”），禁止写成“AI 很重要”“传统文化很重要”式空洞议论文；不得与昨天主题重复。
+   本次优先类别由 user prompt 指定；有 RSS 素材时，场景以素材块中的场景规则为准；常规生成尽量落到具体的校园/生活场景（如“宿舍里的 AI 学习工具”“图书馆占座与时间管理”），禁止写成“AI 很重要”“传统文化很重要”式空洞议论文；不得与昨天主题重复。
 2. 范文：
    - 全文 150–170 词，四级偏上难度，不要少于 150 词。
    - 句长分布（硬约束）：约 60% 为简单句/短句（每句 ≤15 词），复合句不超过 40%；**严禁通篇长难句**。全文**最多只能有 1 句超过 30 个单词**，且该句必须就是 longSentence.sentence；超过即不合格，必须改写。
@@ -57,8 +56,10 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    - 句式多样性（硬约束）：每段开头不得重复；**严禁**使用上述模板化开头。逻辑递进优先用平实短句、设问句/反问句（全文至少 1 处），不要靠堆从句。
    - 生词控制：超出四级大纲的生词不超过 15 个，且这些生词必须出现在当天 vocabulary 中；vocabulary 之外的超纲词视为不合格。
    - 拆成 3–4 个自然段，每段 2–4 句；每段都要有对应的中文翻译，段落一一对应。
-   - 结构要有真正的辩证交锋：对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场，禁止和稀泥。
-   - 中间要正面回应一次反方观点（“对方会说……，但……”），不能只一句带过。
+   - 结构二档（由话题/素材决定，禁止为了凑结构硬造反方）：
+     * A 档辩论型：素材/话题有明确立场冲突时使用——对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场；此时才需要正面回应一次反方观点。
+     * B 档解释型：素材是科普/机制/趋势/日常现象时使用——围绕一个核心问题解释背景、机制、成因、影响或变化；不要求反方，也不要强行折中。
+   - 只选 A 或 B 一档，不要把 B 档解释文硬写成辩论，也不要在没有立场冲突时制造“对手”。
 3. 从同一篇范文中提取：
    - vocabulary：10 个四级核心词汇/短语，必须来自范文。
      * 避开 skip、ban、good、big 这类初中级基础词；优先选范文里可迁移的搭配与中高阶表达。
@@ -78,7 +79,7 @@ const SYSTEM_PROMPT = `你是一位精通英语写作与四级教学的精读教
    f. 全篇破折号（—）不超过 1 处。
    g. 禁止 filler phrases：in order to / due to the fact that / at this point in time（能直接说就直说）。
    h. 避免 copula avoidance：该用 is/are 时就用 is/are，不要为了显得高级而绕开系动词。
-   说明：以上是**表达层禁令**，不改变第 2 条要求的辩证结构——「对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场」必须保留，禁止和稀泥；也不削弱句长分布、模板句、生词等任何原有硬约束。
+   说明：以上是**表达层禁令**，不改变第 2 条的结构要求：A 档保留“对立观点 → 对方最强理由 → 盲区与反驳 → 有条件立场”的辩证交锋，B 档按解释型展开、禁止硬造反方或折中；也不削弱句长分布、模板句、生词等任何原有硬约束。
 
 必须严格遵循以下 JSON 结构（前端按此渲染，缺一不可）：
 {
@@ -445,13 +446,13 @@ function buildUserPrompt(date, previousTopic, feedback, topic, previousOpening) 
     '今天是 ' + date + '。',
     '请生成今天的精读训练，严格按系统消息里的 JSON 结构返回。',
     previousTopic ? '昨天的主题是「' + previousTopic + '」，今天必须换一个完全不同的主题。' : '这是第一天，请直接选一个主题。',
-    '今天优先话题类别：' + topicCategoryForDate(date) + '。请从该类别选一个具体的校园/生活场景，禁止写成“XX 很重要”式空洞议论文。'
+    '今天优先话题类别：' + topicCategoryForDate(date) + '。常规生成请选具体的校园/生活场景；如提供了今日参考素材，场景以素材块规则为准；禁止写成“XX 很重要”式空洞议论文。'
   ];
   if (previousOpening) {
     lines.push('昨天的开头是「' + previousOpening.slice(0, 120) + '」，今天的每段开头必须与它不同，禁止复用相同句式/短语。');
   }
   lines.push('硬性风格要求：短句（≤15 词）≥60%、复合句 ≤40%；全文最多 1 句 >30 词且该句必须是 longSentence；模板句占比 ≤30%；每段开头不得重复，禁止模板化开头；全文至少 1 处设问/反问。');
-  lines.push('人味要求：禁止 not X but Y / not just X, it\'s Y / It\'s not about X, it\'s about Y；禁止强行三段式并列；禁止句尾堆叠 -ing 分析；禁止 pivotal / crucial / vital / significant / testament / underscores / evolving landscape；破折号（—）全篇不超过 1 处；禁止 in order to / due to the fact that / at this point in time；该用 is/are 时就用。辩证结构（对立观点→反驳→有条件立场）必须保留。');
+  lines.push('人味要求：禁止 not X but Y / not just X, it\'s Y / It\'s not about X, it\'s about Y；禁止强行三段式并列；禁止句尾堆叠 -ing 分析；禁止 pivotal / crucial / vital / significant / testament / underscores / evolving landscape；破折号（—）全篇不超过 1 处；禁止 in order to / due to the fact that / at this point in time；该用 is/are 时就用。结构按系统消息第 2 条二档选择：A 档保留辩证交锋，B 档按解释型展开，禁止硬造反方或折中。');
   if (feedback) {
     lines.push('本次是重写：请保持主题「' + (topic || '今日主题') + '」不变，但必须完整重写，不要只改几处。');
     lines.push('上一版被教研质检判为低分，必须修复以下问题：' + String(feedback).slice(0, 500));
@@ -646,11 +647,9 @@ async function fetchSourceArticle() {
         var id = sourceId(item);
         if (!id || used.has(id)) return;
         var title = cleanSourceText(item.title, 180);
-        var summary = cleanSourceText(
-          item.contentSnippet || item.summary || item.content || item.description || '',
-          900
-        );
-        if (!title && !summary) return;
+        // 只取 title + contentSnippet，不抓全文。
+        var summary = cleanSourceText(item.contentSnippet || '', 900);
+        if (!title || !summary) return;
         fresh.push({
           title: title,
           summary: summary,
@@ -682,12 +681,34 @@ function buildSystemPrompt(source) {
     '来源：' + (source.sourceName || ''),
     'END_SOURCE',
     '',
-    '不要复述或翻译这篇报道。请以其核心争议或机制为起点，展开你原有的“对立观点 → 反驳 → 有条件立场”的思辨结构。文章末尾可加一行极短来源标注。',
-    '原有的话题轮换、Humanizer 8 条约束、句式比例、生词限制全部保留，不要删除。'
+    '必须使用至少 2 个来自 SOURCE 的事实锚点（机构/人物/地点/数据/政策名），并用于支撑论点；不得编造 SOURCE 之外的具体数据。',
+    '场景规则：国际/社会/科技素材停留在该新闻层面，不强行降落到校园小事；只有素材本身适合校园时才用校园切入点。',
+    '结构选择：若素材有明确立场冲突，用 A 档辩论型；若为科普/机制/趋势/日常现象，用 B 档解释型，禁止硬凑反方和折中立场。',
+    '文章末尾可加一行极短来源标注。原有的话题轮换、Humanizer 8 条约束、句式比例、生词限制全部保留，不要删除。'
   ].join('\n');
   var marker = '2. 范文：';
   if (SYSTEM_PROMPT.indexOf(marker) === -1) return SYSTEM_PROMPT + '\n\n' + block;
   return SYSTEM_PROMPT.replace(marker, block + '\n' + marker);
+}
+
+/** daily.json 的 source 元数据：信源成功与降级都必须写入。 */
+function buildSourceMetadata(source, date) {
+  if (source) {
+    return {
+      title: source.title || '',
+      link: source.link || '',
+      sourceName: source.sourceName || '',
+      usedDate: date,
+      usedRss: true
+    };
+  }
+  return {
+    title: '',
+    link: '',
+    sourceName: 'generated-fallback',
+    usedDate: date,
+    usedRss: false
+  };
 }
 
 async function generate() {
@@ -799,6 +820,9 @@ async function generate() {
   report.final_total = typeof report.total === 'number' ? report.total : null;
   if (retryError) report.retry_error = retryError;
 
+  // source 元数据由系统写入，不依赖模型 JSON；降级也写 generated-fallback。
+  data.source = buildSourceMetadata(source, date);
+
   // 先写临时文件再原子改名，避免生成到一半时 daily.json 被写坏。
   fs.writeFileSync(TMP_FILE, JSON.stringify(data, null, 2) + '\n', 'utf8');
   fs.renameSync(TMP_FILE, OUT_FILE);
@@ -882,6 +906,7 @@ module.exports = {
   topicCategoryForDate: topicCategoryForDate,
   fetchSourceArticle: fetchSourceArticle,
   buildSystemPrompt: buildSystemPrompt,
+  buildSourceMetadata: buildSourceMetadata,
   readUsedSources: readUsedSources,
   markSourceUsed: markSourceUsed,
   sourceId: sourceId,
