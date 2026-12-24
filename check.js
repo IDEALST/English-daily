@@ -100,13 +100,71 @@ try {
   try { evalMod.normalizeScores({ vocabulary_match: 9 }); } catch (err) { rejected = true; }
   if (rejected) ok('eval 非法分数拦截'); else fail('eval 未拦截非法分数');
 
-  // 裁判 Prompt：必须是紧凑评分卡（9 维、无旧词数区间、不要求算总分）
+  // 裁判 Prompt：只评 5 个语义维度，客观项交给代码，不要求算总分
   const prompt = String(evalMod.JUDGE_PROMPT || '');
   if (prompt.indexOf('exam_alignment') === -1) fail('裁判 Prompt 缺少 exam_alignment');
   else if (prompt.indexOf('150-170') !== -1 || prompt.indexOf('150–170') !== -1) fail('裁判 Prompt 仍是旧词数区间');
-  else if (prompt.indexOf('230') === -1) fail('裁判 Prompt 未写入 230–270 词区间');
+  else if (['word_count', 'template_ratio', 'vocab_coverage', 'vocabulary_match'].some(function (k) {
+    return prompt.indexOf('"' + k + '"') !== -1;
+  })) fail('裁判 Prompt 仍在给客观维度打分（应由代码计算）');
   else if (/总分/.test(prompt) && !/不要计算总分/.test(prompt)) fail('裁判 Prompt 不应要求模型计算总分');
-  else ok('裁判 Prompt 为紧凑评分卡（9 维 / 230–270 词 / 不算总分）');
+  else if (prompt.indexOf('≤20 词') === -1) fail('裁判 Prompt 未限制每维证据长度');
+  else ok('裁判 Prompt 只评 5 个语义维度（证据 ≤20 词 / 不算总分）');
+
+  // 维度分工：语义 5 维 + 客观 4 维 = 9 维，且互不重叠
+  const sem = evalMod.SEMANTIC_KEYS || [];
+  const obj = evalMod.OBJECTIVE_KEYS || [];
+  const union = sem.concat(obj);
+  if (sem.length === 5 && obj.length === 4
+    && union.length === evalMod.SCORE_KEYS.length
+    && evalMod.SCORE_KEYS.every(function (k) { return union.indexOf(k) !== -1; })) {
+    ok('裁判/代码维度分工（语义 ' + sem.length + ' + 客观 ' + obj.length + '）');
+  } else {
+    fail('维度分工异常：语义 ' + sem.length + ' / 客观 ' + obj.length);
+  }
+
+  // 客观维度必须由代码打分，且仍是 1–5 整数
+  const objective = evalMod.objectiveScores({
+    essayWordCount: 250,
+    wordCountDelta: 0,
+    vocabularyCount: 10,
+    missingWords: [],
+    basicVocabHits: [],
+    beyondSyllabusCount: 5,
+    sentenceStats: { templateRatio: 0, templateSentences: 0, sentenceCount: 14, bannedOpenings: [] }
+  });
+  const objectiveOk = obj.every(function (k) {
+    const v = objective[k];
+    return Number.isInteger(v) && v >= 1 && v <= 5;
+  });
+  if (objectiveOk && objective.word_count === 5 && objective.vocabulary_match === 5) {
+    ok('客观维度由代码打分（每项 1–5 整数）');
+  } else {
+    fail('客观维度打分异常：' + JSON.stringify(objective));
+  }
+
+  // 词数契约：230–270（目标 250），不允许与旧区间并存
+  if (evalMod.WORD_MIN === 230 && evalMod.WORD_MAX === 270 && evalMod.VOCAB_HARD_LIMIT === 22) {
+    ok('词数 230–270 / 生词上限 22');
+  } else {
+    fail('词数或生词上限异常：' + evalMod.WORD_MIN + '–' + evalMod.WORD_MAX + ' / ' + evalMod.VOCAB_HARD_LIMIT);
+  }
+
+  // 默认模型统一为 lite（生成与裁判）
+  const generate = require('./generate.js');
+  if (/lite/.test(String(evalMod.DEFAULT_MODEL)) && /lite/.test(String(generate.DEFAULT_MODEL))) {
+    ok('生成/裁判默认模型均为 lite');
+  } else {
+    fail('默认模型不是 lite：eval=' + evalMod.DEFAULT_MODEL + ' / generate=' + generate.DEFAULT_MODEL);
+  }
+
+  // token 预算：生成 2200–2500、裁判 400–500
+  if (generate.GEN_MAX_TOKENS >= 2200 && generate.GEN_MAX_TOKENS <= 2500
+    && evalMod.JUDGE_MAX_TOKENS >= 400 && evalMod.JUDGE_MAX_TOKENS <= 500) {
+    ok('max_tokens 预算（生成 ' + generate.GEN_MAX_TOKENS + ' / 裁判 ' + evalMod.JUDGE_MAX_TOKENS + '）');
+  } else {
+    fail('max_tokens 超出预算：生成 ' + generate.GEN_MAX_TOKENS + ' / 裁判 ' + evalMod.JUDGE_MAX_TOKENS);
+  }
 
   if (evalMod.JUDGE_TEMPERATURE >= 0.1 && evalMod.JUDGE_TEMPERATURE <= 0.2) {
     ok('裁判 temperature 在 0.1–0.2（实际 ' + evalMod.JUDGE_TEMPERATURE + '）');

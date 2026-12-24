@@ -22,7 +22,7 @@ English Daily 是一个“每天一小篇”的英语微习惯产品。它不做
 
 ## 功能亮点
 
-- **每日精读，不重样**：话题按教育 / 社会 / 科技 / 文化四类轮换，落到具体校园或生活场景，不写“XX 很重要”式空洞议论文。
+- **每日精读，不重样**：话题按教育 / 社会 / 科技 / 文化四类轮换；场景层级由素材决定（国际/社会/科技素材停留在新闻机制层面，素材适合校园时才用校园切口），不写“XX 很重要”式空洞议论文。
 - **语境式学习**：词汇、例句、长难句、语法、阅读题全部来自同一篇范文。
 - **学习闭环**：连续打卡、错题本、往期词汇复习、翻译判分反馈；进度本地保存。
 - **实时信源 + AI 加工**：优先从 RSS 取当天未用过的世界/科技新闻作为素材，取不到时自动降级为纯约束生成。
@@ -70,33 +70,36 @@ flowchart LR
 ### 范文与题目规格
 
 - 范文 **230–270 词（目标 250 词）**、**4–5 段**，四级偏上难度；
-- 短句（≤15 词）≥60%、模板句 ≤30%、全文最多 1 句 >30 词且必须就是 `longSentence`；
+- 句长以**自然节奏**为主：长短句交替，避免连续多句超长复合句，不为了凑比例切碎句子；全文允许 1–3 句 >30 词的复合句，长难句从自然生成的文本里挑结构清晰的一句，禁止为拆解硬造长句；
+- 模板句 ≤30%，每段开头不重复、禁止模板化开头；
 - 超纲生词 **≤20–22 个**（生词率约 8%–9%），且必须落在当天 `vocabulary` 中；
 - 题目共 3 道：2 道细节题（`type: "detail"`）+ 1 道主旨题（`type: "main_idea"`，考查全文主旨 / 作者立场 / 最佳标题，干扰项含“局部细节冒充主旨”陷阱）；
 - 旧 `daily.json` 没有 `type` 字段时前端按细节题渲染；旧数据没有主旨题时页面照常显示，不白屏。
 
 ### 九维评分
 
-| 维度 | 看什么 |
-|---|---|
-| `vocabulary_match` | 10 个核心词是否全部出现在范文中，且不是初中基础词 |
-| `sentence_valid` | 长难句主谓宾拆解 / 第二分句 / 中文翻译是否准确 |
-| `exercise_accuracy` | 细节题与主旨题答案是否唯一、解析是否成立；主旨题干扰项不能只是局部细节 |
-| `word_count` | 全文是否在 230–270 词（区间内 5 分，偏差 ≤20 词 4 分，明显超出 ≤3） |
-| `difficulty_match` | **语言难度**是否四级偏上，长短句比例是否合理 |
-| `template_ratio` | 模板句占比是否 ≤30%（**只看套话句占比**） |
-| `vocab_coverage` | 超纲生词是否 ≤20–22 个，且都落在当天 vocabulary 中 |
-| `human_tone` | 结构性 AI 腔：not X but Y、强行三段式、句尾 -ing 堆叠、空洞拔高词、copula avoidance |
-| `exam_alignment` | **选题与讨论层次**像不像四六级真题（5=典型题材且有机制/数据/政策视角；4=方向对但略浅；3=像校园随笔；≤2=偏门或纯校园小事） |
+| 维度 | 谁来评 | 看什么 |
+|---|---|---|
+| `vocabulary_match` | 代码 | 10 个核心词是否全部出现在范文中（词形变化算命中），是否混入初中基础词 |
+| `sentence_valid` | 裁判 | 长难句主谓宾拆解 / 第二分句 / 中文翻译是否准确 |
+| `exercise_accuracy` | 裁判 | 细节题与主旨题答案是否唯一、解析是否成立；主旨题干扰项不能只是局部细节 |
+| `word_count` | 代码 | 全文是否在 230–270 词（区间内 5 分，偏差 ≤20 词 4 分，≤40 词 3 分，再远 2 分） |
+| `difficulty_match` | 裁判 | **语言难度**是否四级偏上、节奏是否自然（只看语言，不看选题） |
+| `template_ratio` | 代码 | 模板句占比是否 ≤30%（**只看套话句占比**）；出现违禁开头直接压到 2 |
+| `vocab_coverage` | 代码 | 估算超纲生词是否 ≤20–22 个（长度 ≥9 且不在当天 vocabulary / 常见长词白名单中的去重词，属下限估算） |
+| `human_tone` | 裁判 | 结构性 AI 腔：not X but Y、强行三段式、句尾 -ing 堆叠、空洞拔高词、copula avoidance |
+| `exam_alignment` | 裁判 | **选题与讨论层次**像不像四六级真题（5=典型题材且有机制/数据/政策视角；4=方向对但略浅；3=像校园随笔；≤2=偏门或纯校园小事） |
 
+**裁判与代码的分工**：裁判模型只评 5 个语义维度（`sentence_valid` / `exercise_accuracy` / `difficulty_match` / `human_tone` / `exam_alignment`），每维最多 1 句短证据（≤20 词），不算总分、不复述客观项；词数、句长统计、模板占比、词汇命中、生词超量、破折号、违禁词全部由 `eval.js` 的 `objectiveChecks` / `objectiveScores` / `applyStyleGate` 确定性计算后合并。最终 `scores` 仍是 9 维、每项 1–5，`total` / `max` / `low_quality` 字段形状与旧报告一致（报告新增 `score_sources` 与 `usage`，前端不读这两个字段，旧报告缺它们时照常渲染）。
 **满分与阈值是动态的**：`MAX_SCORE = 维度数 × 5`、`LOW_SCORE_THRESHOLD = Math.round(MAX_SCORE × 0.82)`。当前 9 维 → 45 / 37；增减维度时不需要再改任何硬编码数字，`generate.js` 的重写判定直接读 `eval.js` 导出的常量。
 **`difficulty_match` 与 `exam_alignment` 的分工**：前者只看语言难度（词汇 / 句长 / 句式），后者只看选题与讨论层次，互不重复扣分。
 **`human_tone` 是干什么的**：前八个维度管“内容对不对 / 像不像真题”，`human_tone` 管“像不像人写的”。
 1–5 分口径：5 = 像真人写的，节奏自然无模板感；4 = 整体自然，一两处轻微 AI 腔；3 = 看得出 AI 痕迹但信息有效；2 = 明显 AI 腔；1 = 高度模板化。
-裁判每维只给 1 句短证据（≤20 词），证据不足时给保守分；出现 not X but Y、pivotal / crucial / testament / underscores 等，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
+裁判每维只给 1 句短证据（≤20 词），证据不足时给保守分；出现 not X but Y、pivotal / crucial / testament / underscores 等，或破折号超过 1 处，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
 **边界**：套话句占比由 `template_ratio` 负责，`human_tone` 只看结构性 AI 腔，避免同一问题重复扣分。
-**裁判 Prompt**：紧凑评分卡，只列 9 个维度 + 1–5 整数分 + 每维一句短证据，不要求模型算总分（总分由 `eval.js` 确定性累加），temperature 固定 0.15。
-生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变第 2 条二档结构：A 档辩论型保留辩证交锋，B 档解释型不硬凑反方或折中。
+**裁判 Prompt**：紧凑评分卡，只列 5 个语义维度 + 1–5 整数分 + 每维一句短证据，不要求模型算总分（总分由 `eval.js` 确定性累加），temperature 固定 0.15、`max_tokens` 480；输出不合法时在同一对话里追加一句短 follow-up 要 JSON，不重发整段系统提示。
+**模型与成本**：生成与裁判默认模型统一为 lite（`doubao-seed-2-1-lite-260915`），`DOUBAO_MODEL` / `DOUBAO_JUDGE_MODEL` / `DOUBAO_REWRITE_MODEL` 可分别覆盖（重写兜底默认仍用 lite）；生成 `max_tokens` 2400、裁判 480，RSS `contentSnippet` 截断到 360 字符。每次调用的 `usage.prompt_tokens` / `completion_tokens` 累加写入 `eval-report.json` 的 `usage`（`generate` / `judge` / `total` 三段），并在日志打印总 token。
+生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变第 2 条二档结构：A 档辩论型保留辩证交锋，B 档解释型不硬凑反方或折中。**生成端的用户提示只放“今天特有”的信息（日期 / 昨天主题 / 话题类别 / 昨天开头 / 重写反馈），句长、模板、人味、题目结构等条款一律以系统提示为唯一事实源。**
 
 ## 项目结构
 
@@ -115,7 +118,7 @@ flowchart LR
 | `check.js` | 静态审核闸门 | 提交前执行 `npm run check` |
 | `daily.json` | 当日学习数据（含 top-level `source` 元数据），由流水线生成 | **不要手改**；结构变化会让历史数据渲染异常 |
 | `daily.js` | 同一份数据的 `window.__DAILY__` 快照，供 `file://` 兜底 | 与 `daily.json` 同源，不要单独手改 |
-| `eval-report.json` | 当日质检报告（满分 45，含 `max` / `dimensions` / `dimension_evidence`），前端按日期匹配 | 旧报告缺 `max` / `exam_alignment` / `dimension_evidence` 时前端会自动降级显示 |
+| `eval-report.json` | 当日质检报告（满分 45，含 `max` / `dimensions` / `dimension_evidence` / `score_sources` / `usage`），前端按日期匹配 | 旧报告缺 `max` / `exam_alignment` / `dimension_evidence` / `usage` 时前端会自动降级显示 |
 | `vocab-log.json` | 历史词汇日志，按日期幂等追加 | 手改会被下次流水线覆盖 |
 | `used_sources.json` | 已用 RSS 信源的 guid / link，生成成功后追加去重 | 手改会被下次流水线覆盖 |
 
@@ -163,7 +166,9 @@ npm ci
 
 ```bash
 export DOUBAO_API_KEY=你的密钥
-export DOUBAO_MODEL=你的模型ID   # 可选，缺省使用脚本默认模型
+export DOUBAO_MODEL=你的模型ID          # 可选，生成模型；缺省 lite
+export DOUBAO_JUDGE_MODEL=你的模型ID    # 可选，裁判模型；缺省 lite
+export DOUBAO_REWRITE_MODEL=你的模型ID  # 可选，重写兜底模型；缺省沿用生成模型
 ```
 
 Windows PowerShell：

@@ -4,6 +4,17 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.7.1] - 2026-12-24
+
+- Contract: 词数区间统一为 230–270（目标 250）、生词上限 ≤22（`VOCAB_HARD_LIMIT`），`generate.js` / `eval.js` / `README.md` 三处一致；旧 150–170 只剩归档 PRD 与历史 DEVLOG 记录。
+- Prompt: 用户提示去重——删掉与系统提示重复的句长 / 模板 / 人味 / 题目结构 / 选题 5 条条款，系统提示成为唯一事实源；句长硬约束改软（自然节奏、避免连续多句超长复合句、不为凑比例切碎句子、允许 1–3 句 >30 词、长难句从自然文本里挑、禁止为拆解硬造长句）；场景规则改为“素材决定层级”，取消“必须落到校园”。
+- Evals: 裁判只评 5 个语义维度（`sentence_valid` / `exercise_accuracy` / `difficulty_match` / `human_tone` / `exam_alignment`），词数 / 模板占比 / 词汇命中 / 生词超量改由 `objectiveScores()` 代码计算后合并；`sentenceStats` / `styleViolation` 同步放松（>30 词句超过 3 句、连续 3 句超长、短句占比 <20% 才算硬伤），不再因短句比例误触发重写；裁判输出不合法时追加一句短 follow-up，不重发整段系统提示。
+- Compat: `scores` 仍是 9 维、每项 1–5，`total` / `max` / `low_score_threshold` / `low_quality` 字段形状不变；报告新增 `score_sources` 与 `usage`（前端不读，旧报告照常渲染）；`dimension_evidence` 里客观维度的证据改由代码生成。
+- Cost: 生成与裁判默认模型统一 lite（`doubao-seed-2-1-lite-260915`），`DOUBAO_JUDGE_MODEL` / `DOUBAO_REWRITE_MODEL` 可分别覆盖（重写兜底默认仍 lite）；`max_tokens` 3000 → 2400、裁判 800 → 480；RSS `contentSnippet` 截断 900 → 360；每次调用的 `usage.prompt_tokens` / `completion_tokens` 累加写入 `eval-report.json` 的 `usage`（generate / judge / total）并在日志打印总 token。
+- Fix: 新增 `applyDeterministicFixes()`——词卡单词大小写、答案字母归一、题目 `type` 小写、缺省 `synonyms`、空宾语占位都由代码直接修，不为它们多花一次重试。
+- Check: `check.js` 新增维度分工 / 客观打分 1–5 / 词数 230–270 / lite 默认模型 / max_tokens 预算断言，裁判 Prompt 断言改为“只评 5 个语义维度”。
+- Note: 本次未跑真实 API（无 key），`node check.js` 全部通过；仓库里 `daily.json` 仍是旧 163 词、`eval-report.json` 仍是旧 8 维/40 分报告，下次生成后才是新契约。
+
 ## [v0.7.0] - 2026-12-24
 
 - Feature: 范文扩到 230–270 词（目标 250，4–5 段），生词上限 20–22；`detailQuestions` 增第 3 道主旨题（`type: "main_idea"`），前端标注“主旨题/细节题”。
