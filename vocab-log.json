@@ -1198,102 +1198,102 @@
   },
   {
     "date": "2026-12-24",
-    "word": "pack",
-    "meaning": "v. 把…塞满，排满",
-    "phrase": "pack daily schedules tight",
+    "word": "consecutive",
+    "meaning": "adj. 连续的，连贯的",
+    "phrase": "consecutive years",
     "synonyms": [
-      "fill",
-      "cram"
+      "successive",
+      "straight"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "volume",
-    "meaning": "n. 量，数额",
-    "phrase": "practice volume",
+    "word": "hard-earned",
+    "meaning": "adj. 辛苦挣得的，来之不易的",
+    "phrase": "hard-earned rewards",
     "synonyms": [
-      "amount",
-      "quantity"
+      "hard-won",
+      "well-deserved"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "slam",
-    "meaning": "v. 猛烈批评，抨击",
-    "phrase": "slam an approach",
+    "word": "raid",
+    "meaning": "n. 突袭，闯入",
+    "phrase": "a targeted raid",
     "synonyms": [
-      "criticize",
-      "condemn"
+      "invasion",
+      "foray"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "self-defeating",
-    "meaning": "adj. 自我挫败的，事与愿违的",
-    "phrase": "self-defeating race",
+    "word": "widespread",
+    "meaning": "adj. 广泛的，普遍的",
+    "phrase": "widespread public attention",
     "synonyms": [
-      "counterproductive",
-      "self-sabotaging"
+      "broad",
+      "extensive"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "fatigue",
-    "meaning": "n. 疲劳，疲惫",
-    "phrase": "cause sharp fatigue",
+    "word": "resale",
+    "meaning": "n. 转售，转卖",
+    "phrase": "resale value",
     "synonyms": [
-      "tiredness",
-      "exhaustion"
+      "second-hand sale",
+      "re-sale"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "nuance",
-    "meaning": "n. 细微差别，细节",
-    "phrase": "miss a key nuance",
+    "word": "dedicated",
+    "meaning": "adj. 投入的，尽责的",
+    "phrase": "dedicated public service",
     "synonyms": [
-      "detail",
-      "subtlety"
+      "committed",
+      "devoted"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "reckless",
-    "meaning": "adj. 鲁莽的，不计后果的",
-    "phrase": "reckless schedule",
+    "word": "targeted",
+    "meaning": "adj. 有针对性的，定向的",
+    "phrase": "targeted theft",
     "synonyms": [
-      "rash",
-      "careless"
+      "focused",
+      "aimed"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "adapt",
-    "meaning": "v. 适应，适配",
-    "phrase": "adapt to new routines",
+    "word": "violation",
+    "meaning": "n. 违反，侵犯",
+    "phrase": "violation of personal safe space",
     "synonyms": [
-      "adjust",
-      "acclimate"
+      "breach",
+      "infringement"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "reserve",
-    "meaning": "v. 预留，留出",
-    "phrase": "reserve time for breaks",
+    "word": "cherished",
+    "meaning": "adj. 珍贵的，珍藏的",
+    "phrase": "cherished personal mementos",
     "synonyms": [
-      "allocate",
-      "set aside"
+      "treasured",
+      "valued"
     ]
   },
   {
     "date": "2026-12-24",
-    "word": "burnout",
-    "meaning": "n. （过度劳累导致的）倦怠，耗竭",
-    "phrase": "prevent study burnout",
+    "word": "sympathy",
+    "meaning": "n. 同情，怜悯",
+    "phrase": "voice sympathy",
     "synonyms": [
-      "exhaustion",
-      "breakdown"
+      "compassion",
+      "empathy"
     ]
   }
 ]
