@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T11:24:35.578Z",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-25T21:32:16.348Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -11,35 +11,79 @@
     "difficulty_match",
     "template_ratio",
     "vocab_coverage",
-    "human_tone"
+    "human_tone",
+    "exam_alignment"
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 4,
+    "sentence_valid": 5,
     "exercise_accuracy": 5,
-    "word_count": 5,
+    "word_count": 4,
     "difficulty_match": 5,
     "template_ratio": 5,
     "vocab_coverage": 4,
-    "human_tone": 5
+    "human_tone": 5,
+    "exam_alignment": 4
   },
-  "total": 38,
-  "max": 40,
-  "suggestions": "修正长难句拆解中错标为状语的宾语成分及从句谓语笔误，补充少量超纲词进核心词汇表。",
-  "human_tone_evidence": "",
+  "total": 42,
+  "max": 45,
+  "low_score_threshold": 37,
+  "suggestions": "可补充少量美以政策相关具体细节，提升内容的真题仿真度。",
+  "human_tone_evidence": "无AI腔套话，行文语气符合新闻自然风格",
+  "dimension_evidence": {
+    "vocabulary_match": "10 个核心词全部命中",
+    "word_count": "全文 228 词（区间 230–270）",
+    "template_ratio": "模板句 0/10（0%）",
+    "vocab_coverage": "估算超纲长词 17 个（上限 22）",
+    "sentence_valid": "长难句拆解准确，中文翻译贴合原意",
+    "exercise_accuracy": "题目答案唯一，解析清晰，干扰项设置合理",
+    "difficulty_match": "语言难度适配四级偏上，行文节奏自然流畅",
+    "human_tone": "无AI腔套话，行文语气符合新闻自然风格",
+    "exam_alignment": "属典型四六级国际题材，政策讨论贴合真题"
+  },
   "evidence": {
-    "essayWordCount": 163,
+    "essayWordCount": 228,
+    "wordCountRange": [
+      230,
+      270
+    ],
+    "wordCountDelta": 2,
     "vocabularyCount": 10,
     "missingWords": [],
-    "detailQuestionCount": 2,
+    "basicVocabHits": [],
+    "beyondSyllabusCandidates": [
+      "diplomatic",
+      "reception",
+      "wednesday",
+      "netanyahu",
+      "statements",
+      "explicitly",
+      "anticipated",
+      "discussions",
+      "disagreements",
+      "acceptable",
+      "restrictions",
+      "leadership",
+      "positions",
+      "negotiations",
+      "observers",
+      "priorities",
+      "translates"
+    ],
+    "beyondSyllabusCount": 17,
+    "vocabHardLimit": 22,
+    "vocabOverLimit": false,
+    "detailQuestionCount": 3,
+    "mainIdeaQuestionCount": 1,
     "badAnswerIndexes": [],
-    "wordCountOutOfRange": false,
+    "wordCountOutOfRange": true,
     "sentenceStats": {
-      "sentenceCount": 12,
-      "short15": 11,
-      "long30": 1,
-      "shortRatio": 0.92,
-      "avgWords": 13.6,
+      "sentenceCount": 10,
+      "short15": 2,
+      "long30": 2,
+      "longRunMax": 2,
+      "shortRatio": 0.2,
+      "avgWords": 22.8,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -56,11 +100,46 @@
       "calibrationHit": false
     }
   },
+  "score_sources": {
+    "objective": [
+      "vocabulary_match",
+      "word_count",
+      "template_ratio",
+      "vocab_coverage"
+    ],
+    "judge": [
+      "sentence_valid",
+      "exercise_accuracy",
+      "difficulty_match",
+      "human_tone",
+      "exam_alignment"
+    ]
+  },
+  "usage": {
+    "generate": {
+      "calls": 3,
+      "prompt_tokens": 10300,
+      "completion_tokens": 38611,
+      "total_tokens": 48911
+    },
+    "judge": {
+      "calls": 1,
+      "prompt_tokens": 2790,
+      "completion_tokens": 4783,
+      "total_tokens": 7573
+    },
+    "total": {
+      "calls": 4,
+      "prompt_tokens": 13090,
+      "completion_tokens": 43394,
+      "total_tokens": 56484
+    }
+  },
   "low_quality": false,
   "style_violation": false,
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 38,
-  "final_total": 38
+  "draft_total": 42,
+  "final_total": 42
 }

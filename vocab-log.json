@@ -1295,5 +1295,105 @@
       "compassion",
       "empathy"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "installed",
+    "meaning": "adj. 正式就职的，已就任的",
+    "phrase": "install someone as head of government",
+    "synonyms": [
+      "appointed",
+      "inducted"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "cooling",
+    "meaning": "adj. 缓和的，降温的",
+    "phrase": "a cooling tone",
+    "synonyms": [
+      "calming",
+      "mollifying"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "closed-door",
+    "meaning": "adj. 闭门的，不对外公开的",
+    "phrase": "closed-door session",
+    "synonyms": [
+      "private",
+      "non-public"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "aid",
+    "meaning": "n. 援助，资助",
+    "phrase": "military and economic aid",
+    "synonyms": [
+      "relief",
+      "subsidy"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "observer",
+    "meaning": "n. 观察人士，观察员",
+    "phrase": "independent observer",
+    "synonyms": [
+      "analyst",
+      "monitor"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "routine",
+    "meaning": "adj. 常规的，例行的",
+    "phrase": "routine diplomatic exchange",
+    "synonyms": [
+      "standard",
+      "regular"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "shift",
+    "meaning": "n. 转变，调整",
+    "phrase": "policy shift",
+    "synonyms": [
+      "adjustment",
+      "change"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "immediate",
+    "meaning": "adj. 即时的，立刻的",
+    "phrase": "immediate action plan",
+    "synonyms": [
+      "prompt",
+      "instant"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "debated",
+    "meaning": "adj. 有争议的，被反复讨论的",
+    "phrase": "long-debated issue",
+    "synonyms": [
+      "disputed",
+      "contested"
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "word": "signal",
+    "meaning": "n. 信号，示意",
+    "phrase": "early policy signal",
+    "synonyms": [
+      "indication",
+      "sign"
+    ]
   }
 ]
