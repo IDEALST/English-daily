@@ -1395,5 +1395,103 @@
       "indication",
       "sign"
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "anecdote",
+    "meaning": "n. 轶事，趣闻",
+    "phrase": "collect amusing anecdotes",
+    "synonyms": [
+      "story",
+      "tale"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "low-stakes",
+    "meaning": "adj. 低利害的，无过重压力的",
+    "phrase": "low-stakes evaluation",
+    "synonyms": [
+      "low-pressure",
+      "low-risk"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "intake",
+    "meaning": "n. （信息的）接收，摄入",
+    "phrase": "daily information intake",
+    "synonyms": [
+      "absorption",
+      "consumption"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "algorithm",
+    "meaning": "n. 算法",
+    "phrase": "social media algorithm",
+    "synonyms": [
+      "computational formula"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "prioritize",
+    "meaning": "v. 优先考虑，优先排序",
+    "phrase": "prioritize key tasks",
+    "synonyms": [
+      "rank first"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "nuanced",
+    "meaning": "adj. 细致入微的，有细微差别的",
+    "phrase": "nuanced analysis",
+    "synonyms": [
+      "detailed",
+      "subtle"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "cram",
+    "meaning": "v. （考试前）临时突击填鸭式学习",
+    "phrase": "cram for an exam",
+    "synonyms": [
+      "swot",
+      "last-minute memorize"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "nudge",
+    "meaning": "v. 轻推，温和引导",
+    "phrase": "nudge people to act",
+    "synonyms": [
+      "prompt",
+      "gently encourage"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "recall",
+    "meaning": "n. 记忆力，回忆提取",
+    "phrase": "long-term recall",
+    "synonyms": [
+      "memory",
+      "retrieval"
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "word": "contrast",
+    "meaning": "n. 对比，反差",
+    "phrase": "sharp contrast",
+    "synonyms": [
+      "difference",
+      "comparison"
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-26",
-  "generatedAt": "2026-12-25T21:32:16.348Z",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-26T16:56:00.747Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -16,61 +16,55 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 5,
+    "sentence_valid": 3,
     "exercise_accuracy": 5,
     "word_count": 4,
-    "difficulty_match": 5,
+    "difficulty_match": 4,
     "template_ratio": 5,
-    "vocab_coverage": 4,
+    "vocab_coverage": 5,
     "human_tone": 5,
     "exam_alignment": 4
   },
-  "total": 42,
+  "total": 40,
   "max": 45,
   "low_score_threshold": 37,
-  "suggestions": "可补充少量美以政策相关具体细节，提升内容的真题仿真度。",
-  "human_tone_evidence": "无AI腔套话，行文语气符合新闻自然风格",
+  "suggestions": "可补充相关调研数据增强说服力，长难句拆解需明确并列从句关系。",
+  "human_tone_evidence": "无典型AI腔表达，行文自然平实",
   "dimension_evidence": {
     "vocabulary_match": "10 个核心词全部命中",
-    "word_count": "全文 228 词（区间 230–270）",
-    "template_ratio": "模板句 0/10（0%）",
-    "vocab_coverage": "估算超纲长词 17 个（上限 22）",
-    "sentence_valid": "长难句拆解准确，中文翻译贴合原意",
-    "exercise_accuracy": "题目答案唯一，解析清晰，干扰项设置合理",
-    "difficulty_match": "语言难度适配四级偏上，行文节奏自然流畅",
-    "human_tone": "无AI腔套话，行文语气符合新闻自然风格",
-    "exam_alignment": "属典型四六级国际题材，政策讨论贴合真题"
+    "word_count": "全文 225 词（区间 230–270）",
+    "template_ratio": "模板句 0/12（0%）",
+    "vocab_coverage": "估算超纲长词 11 个（上限 22）",
+    "sentence_valid": "翻译准确，并列宾语从句的拆解标注有偏差",
+    "exercise_accuracy": "题目答案唯一，干扰项设置合理，解析清晰",
+    "difficulty_match": "难度适配四级偏上，长短句结合读感流畅",
+    "human_tone": "无典型AI腔表达，行文自然平实",
+    "exam_alignment": "属典型四六级题材，有机制分析但深度略浅"
   },
   "evidence": {
-    "essayWordCount": 228,
+    "essayWordCount": 225,
     "wordCountRange": [
       230,
       270
     ],
-    "wordCountDelta": 2,
+    "wordCountDelta": 5,
     "vocabularyCount": 10,
     "missingWords": [],
     "basicVocabHits": [],
     "beyondSyllabusCandidates": [
-      "diplomatic",
-      "reception",
-      "wednesday",
-      "netanyahu",
-      "statements",
-      "explicitly",
-      "anticipated",
-      "discussions",
-      "disagreements",
-      "acceptable",
-      "restrictions",
-      "leadership",
-      "positions",
-      "negotiations",
-      "observers",
-      "priorities",
-      "translates"
+      "memorable",
+      "anecdotes",
+      "scheduled",
+      "participants",
+      "neighborhood",
+      "algorithms",
+      "shareable",
+      "emotional",
+      "awareness",
+      "structural",
+      "consistent"
     ],
-    "beyondSyllabusCount": 17,
+    "beyondSyllabusCount": 11,
     "vocabHardLimit": 22,
     "vocabOverLimit": false,
     "detailQuestionCount": 3,
@@ -78,12 +72,12 @@
     "badAnswerIndexes": [],
     "wordCountOutOfRange": true,
     "sentenceStats": {
-      "sentenceCount": 10,
-      "short15": 2,
+      "sentenceCount": 12,
+      "short15": 5,
       "long30": 2,
-      "longRunMax": 2,
-      "shortRatio": 0.2,
-      "avgWords": 22.8,
+      "longRunMax": 1,
+      "shortRatio": 0.42,
+      "avgWords": 18.8,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -117,22 +111,22 @@
   },
   "usage": {
     "generate": {
-      "calls": 3,
-      "prompt_tokens": 10300,
-      "completion_tokens": 38611,
-      "total_tokens": 48911
+      "calls": 2,
+      "prompt_tokens": 6768,
+      "completion_tokens": 22857,
+      "total_tokens": 29625
     },
     "judge": {
       "calls": 1,
-      "prompt_tokens": 2790,
-      "completion_tokens": 4783,
-      "total_tokens": 7573
+      "prompt_tokens": 2781,
+      "completion_tokens": 4907,
+      "total_tokens": 7688
     },
     "total": {
-      "calls": 4,
-      "prompt_tokens": 13090,
-      "completion_tokens": 43394,
-      "total_tokens": 56484
+      "calls": 3,
+      "prompt_tokens": 9549,
+      "completion_tokens": 27764,
+      "total_tokens": 37313
     }
   },
   "low_quality": false,
@@ -140,6 +134,6 @@
   "forced": false,
   "attempts": 1,
   "retried": false,
-  "draft_total": 42,
-  "final_total": 42
+  "draft_total": 40,
+  "final_total": 40
 }
