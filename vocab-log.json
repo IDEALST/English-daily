@@ -1591,5 +1591,104 @@
     "synonyms": [
       "avoidable"
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "intensifying",
+    "meaning": "adj. 强度不断提升的，逐渐增强的",
+    "phrase": "fast-intensifying storm",
+    "synonyms": [
+      "strengthening",
+      "escalating"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "gusts",
+    "meaning": "n. 阵发的强风，阵风",
+    "phrase": "strong gusts of wind",
+    "synonyms": [
+      "wind squalls",
+      "wind blasts"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "swathes",
+    "meaning": "n. 大片连续的区域",
+    "phrase": "wide swathes of land",
+    "synonyms": [
+      "expanses",
+      "stretches"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "overlapping",
+    "meaning": "adj. 时间或空间上重叠的，交叉的",
+    "phrase": "overlapping disruptions",
+    "synonyms": [
+      "coinciding",
+      "concurrent"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "commuters",
+    "meaning": "n. 每日往返居住地和工作地的通勤者",
+    "phrase": "regular commuters",
+    "synonyms": [
+      "daily riders",
+      "daily travelers"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "deployed",
+    "meaning": "v. 调度，部署（人员、物资用于特定目的）",
+    "phrase": "deploy emergency resources",
+    "synonyms": [
+      "dispatched",
+      "allocated"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "plows",
+    "meaning": "n. 用于清除路面积雪的扫雪设备",
+    "phrase": "snow plows",
+    "synonyms": [
+      "snow clearers"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "frequencies",
+    "meaning": "n. （交通、服务的）频次，班次密度",
+    "phrase": "peak-hour frequencies",
+    "synonyms": [
+      "service intervals",
+      "schedule rates"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "visibility",
+    "meaning": "n. （户外环境下的）能见度，可见范围",
+    "phrase": "low visibility conditions",
+    "synonyms": [
+      "sight range",
+      "clear sight distance"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "word": "urbanized",
+    "meaning": "adj. 城市化程度高的，城镇密集的",
+    "phrase": "heavily urbanized regions",
+    "synonyms": [
+      "built-up",
+      "developed"
+    ]
   }
 ]

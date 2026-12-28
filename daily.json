@@ -1,217 +1,218 @@
 {
   "article": {
     "topic": {
-      "zh": "AI水域监控对墨尔本摩托艇安全监管的支撑作用",
-      "en": "AI Water Monitoring’s Role in Jetski Safety Regulation in Melbourne"
+      "zh": "美国东西海岸强风暴对年末通勤与假期出行的影响",
+      "en": "Powerful Coastal Storms Disrupt End-of-Year Commutes and Holiday Travel in the US"
     },
     "paragraphs": [
       {
-        "en": "A recent fatal collision at a suburban Melbourne beach has put long-overdue water safety gaps under public scrutiny. Local police confirmed a jetski struck two swimmers — an adult man and a young girl — who died at the scene, prompting immediate demands for stricter coastal rule enforcement. The incident unfolded in a popular swimming zone where no dedicated real-time separation between motorized watercraft and swimmers existed at the time.",
-        "zh": "墨尔本一处郊区海滩最近发生的致命相撞事故，让长期存在的水域安全漏洞进入公众视野。当地警方证实，一辆摩托艇撞击了两名游泳者——一名成年男性和一名女童，二人当场身亡，这一事件也促使公众呼吁强化海岸规则执行力度。事故发生在热门游泳区域，当时该区域并未设置机动水上载具与游泳者之间的专属实时隔离机制。"
+        "en": "Strong, fast-intensifying storm systems swept across both U.S. east and west coasts on the second-to-last Monday of 2026. The weather event brought heavy snow, drenching rain, strong gusts, and flash flood risks across wide swathes of land. Official forecasts cover a broad coastal stretch from North Carolina to Maine on the eastern side of the country.",
+        "zh": "2026年倒数第二个周一，强劲且快速增强的风暴系统同时横扫美国东西海岸。此次天气过程带来了强降雪、倾盆大雨、强阵风与山洪风险，影响范围覆盖大片陆地区域。官方预报显示，仅东海岸的受影响范围就从北卡罗来纳州一直延伸至缅因州。"
       },
       {
-        "en": "Existing coastal patrols often fail to cover broad stretches of shoreline during peak summer crowds. AI-powered camera systems mounted on beach towers can instantly detect when fast watercraft enter marked swimming exclusion zones, and send immediate alerts to on-duty rangers. Unlike human patrols that rely on intermittent visual checks, these systems maintain continuous coverage without tiring.",
-        "zh": "在夏季客流高峰时段，现有的海岸巡逻往往无法覆盖漫长的岸线区域。安装在海滩瞭望塔上的AI摄像头系统，可以实时检测到快速行驶的水上载具闯入标注的游泳禁入区，并立刻向在岗的巡逻员发送警报。与依赖间歇性目视检查的人工巡逻不同，这些系统可以持续不间断地工作，不会出现疲劳疏漏。"
+        "en": "The timing of the storm creates overlapping disruptions for two separate groups of travelers. The first group consists of people returning home from long holiday weekend trips, who planned drives or train rides to wrap up year-end celebrations. The second group includes regular commuters heading to work during the year’s final week, who have grown used to predictable winter travel conditions.",
+        "zh": "此次风暴的发生时间，给两类不同的出行群体造成了叠加影响。第一类是结束长假旅程返程的人群，他们原本计划自驾或搭乘火车收尾年末的庆祝活动。第二类是当年最后一周日常通勤的上班族，他们早已习惯了冬季可预判的出行条件。"
       },
       {
-        "en": "Victoria’s premier Jess Wilson has publicly pledged to review current jetski usage restrictions in response to the tragedy. Her office noted existing rules only require speed limits in near-shore areas, with no automated enforcement mechanism to catch violators before collisions occur. Local coastal management teams have tested AI camera pilot programs at smaller regional beaches, cutting reported watercraft-safety breaches by 42% over a 12-month trial.",
-        "zh": "维多利亚州州长Jess Wilson已公开承诺，将针对这起悲剧重新审视现有的摩托艇使用限制规定。其办公室指出，现有规则仅要求近岸区域设置速度限制，没有自动化执行机制在碰撞发生前拦截违规者。当地海岸管理团队已在小型区域海滩测试AI摄像头试点项目，在为期12个月的试验中，上报的水上载具安全违规事件减少了42%。"
+        "en": "Many highway departments have deployed salt trucks and plows to clear snow-covered road surfaces in northern coastal zones, while rail operators have also cut peak-hour train frequencies to account for low visibility and track flooding in low-lying areas. Local transport agencies have issued temporary guidance urging residents to avoid non-essential outdoor trips during the worst weather windows.",
+        "zh": "许多公路部门已调度盐车、派出扫雪车清理北部沿海区域的积雪路面，铁路运营方也降低了高峰时段的列车班次，以应对低洼区域能见度低、轨道积水的问题。当地交通部门已发布临时指引，提醒居民在天气最恶劣的时段避免非必要的户外出行。"
       },
       {
-        "en": "The upcoming policy review will likely weigh both enforcement efficiency and community access to recreational water sports. Automated alerts complement on-site ranger response, and cut the lag time between a rule violation and an intervention. This balance helps avoid over-restricting legitimate jetski use while cutting down preventable collisions. (Source: The Guardian)",
-        "zh": "即将开展的政策评估大概率会同时考量执法效率，以及公众参与水上休闲运动的渠道。自动化警报与巡逻员的现场处置形成互补，能缩短违规行为发生到干预落地的间隔时间。这种平衡既可以避免过度限制合法的摩托艇使用，也能减少本可预防的碰撞事故。（来源：卫报）"
+        "en": "Most local forecast models show the storm will move inland by Wednesday, bringing calmer conditions before the New Year holiday. Residents in affected zones are advised to keep basic emergency kits handy to cope with possible power outages. The disruptions highlight how closely winter weather ties to routine public life, even in heavily urbanized coastal regions.",
+        "zh": "当地多数预报模型显示，这场风暴将在周三前向内陆移动，在新年前夕带来更平稳的天气。受影响区域的居民被建议备好基础应急包，以应对可能出现的停电情况。这些干扰凸显了冬季天气与日常公共生活的紧密关联，即便在高度城市化的沿海区域也是如此。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "scrutiny",
-      "meaning": "n. 仔细审查，公众监督",
-      "phrase": "public scrutiny",
-      "phrase_zh": "公众监督",
-      "example": "New public transport projects always come under intense public scrutiny after launch.",
-      "example_zh": "新的公共交通项目投用后总会受到公众的严格监督。",
+      "word": "intensifying",
+      "meaning": "adj. 强度不断提升的，逐渐增强的",
+      "phrase": "fast-intensifying storm",
+      "phrase_zh": "快速增强的风暴",
+      "example": "The fast-intensifying heatwave pushed local authorities to open public cooling centers across the downtown area.",
+      "example_zh": "快速增强的热浪推动当地政府在市中心区域开设公共纳凉中心。",
       "synonyms": [
-        "inspection",
-        "examination"
+        "strengthening",
+        "escalating"
       ]
     },
     {
-      "word": "collision",
-      "meaning": "n. 碰撞，相撞",
-      "phrase": "fatal collision",
-      "phrase_zh": "致命相撞",
-      "example": "The railway authority launched an investigation after a fatal collision between a freight train and a road vehicle.",
-      "example_zh": "在货运列车与公路车辆发生致命相撞后，铁路部门启动了调查。",
+      "word": "gusts",
+      "meaning": "n. 阵发的强风，阵风",
+      "phrase": "strong gusts of wind",
+      "phrase_zh": "强阵风",
+      "example": "Strong gusts of wind knocked down several temporary exhibition stalls along the riverside walkway.",
+      "example_zh": "强阵风刮倒了河边步道旁的好几个临时展览摊位。",
       "synonyms": [
-        "crash",
-        "impact"
+        "wind squalls",
+        "wind blasts"
       ]
     },
     {
-      "word": "pledge",
-      "meaning": "v. 公开承诺，保证",
-      "phrase": "publicly pledge to do sth",
-      "phrase_zh": "公开承诺做某事",
-      "example": "The city council pledged to add more bike lanes across the downtown area next year.",
-      "example_zh": "市议会承诺明年在市中心区域增设更多自行车道。",
+      "word": "swathes",
+      "meaning": "n. 大片连续的区域",
+      "phrase": "wide swathes of land",
+      "phrase_zh": "大片陆地区域",
+      "example": "Persistent summer drought has affected wide swathes of cropland in the southern part of the province.",
+      "example_zh": "持续的夏季干旱影响了该省南部的大片农田。",
       "synonyms": [
-        "promise",
-        "vow"
+        "expanses",
+        "stretches"
       ]
     },
     {
-      "word": "exclusion",
-      "meaning": "n. 排除，禁入",
-      "phrase": "swimming exclusion zone",
-      "phrase_zh": "游泳禁入区",
-      "example": "Signs clearly mark the exclusion zone for large vessels near the port entrance.",
-      "example_zh": "港口入口处有清晰标识标注大型船舶的禁入区域。",
+      "word": "overlapping",
+      "meaning": "adj. 时间或空间上重叠的，交叉的",
+      "phrase": "overlapping disruptions",
+      "phrase_zh": "叠加的干扰",
+      "example": "The overlapping work deadlines left the summer intern with almost no time to rest over the weekend.",
+      "example_zh": "重叠的工作截止时间让暑期实习生周末几乎没有休息时间。",
       "synonyms": [
-        "barring",
-        "ban"
+        "coinciding",
+        "concurrent"
       ]
     },
     {
-      "word": "intermittent",
-      "meaning": "adj. 间歇的，断断续续的",
-      "phrase": "intermittent visual checks",
-      "phrase_zh": "间歇性目视检查",
-      "example": "Intermittent rain showers made the outdoor music festival less enjoyable for attendees.",
-      "example_zh": "断断续续的阵雨让参加户外音乐节的体验打了折扣。",
+      "word": "commuters",
+      "meaning": "n. 每日往返居住地和工作地的通勤者",
+      "phrase": "regular commuters",
+      "phrase_zh": "日常通勤者",
+      "example": "Regular commuters on the bus line have noticed shorter waiting times since the new schedule launched last month.",
+      "example_zh": "这条公交线路的日常通勤者发现，上月启用新时刻表后等待时间变短了。",
       "synonyms": [
-        "sporadic",
-        "occasional"
+        "daily riders",
+        "daily travelers"
       ]
     },
     {
-      "word": "enforcement",
-      "meaning": "n. 执行，实施",
-      "phrase": "rule enforcement",
-      "phrase_zh": "规则执行",
-      "example": "Consistent enforcement of noise rules helps make residential neighborhoods more livable.",
-      "example_zh": "持续落实噪音管控规则能提升居民社区的宜居性。",
+      "word": "deployed",
+      "meaning": "v. 调度，部署（人员、物资用于特定目的）",
+      "phrase": "deploy emergency resources",
+      "phrase_zh": "调度应急资源",
+      "example": "The city deployed extra maintenance crews to fix broken water pipes after the sharp winter frost.",
+      "example_zh": "骤降的冬霜过后，该市调度了额外的维修队伍抢修破裂的水管。",
       "synonyms": [
-        "implementation",
-        "application"
+        "dispatched",
+        "allocated"
       ]
     },
     {
-      "word": "lag",
-      "meaning": "n. 间隔，滞后",
-      "phrase": "lag time",
-      "phrase_zh": "干预间隔时长",
-      "example": "There is usually a two-week lag between ordering a custom furniture piece and receiving delivery.",
-      "example_zh": "定制家具从下单到收货通常有两周的间隔。",
+      "word": "plows",
+      "meaning": "n. 用于清除路面积雪的扫雪设备",
+      "phrase": "snow plows",
+      "phrase_zh": "扫雪车",
+      "example": "Snow plows worked through the night to clear the main roads leading to the mountain ski resort.",
+      "example_zh": "扫雪车彻夜作业，清理通往山地滑雪场的主干道。",
       "synonyms": [
-        "delay",
-        "gap"
+        "snow clearers"
       ]
     },
     {
-      "word": "violation",
-      "meaning": "n. 违反，违规",
-      "phrase": "safety violation",
-      "phrase_zh": "安全违规",
-      "example": "The warehouse was fined heavily after inspectors found multiple safety violations.",
-      "example_zh": "仓库被检查员发现多处安全违规后，受到了高额罚款。",
+      "word": "frequencies",
+      "meaning": "n. （交通、服务的）频次，班次密度",
+      "phrase": "peak-hour frequencies",
+      "phrase_zh": "高峰时段班次密度",
+      "example": "The bus line increased its peak-hour frequencies to reduce severe crowding during the morning rush.",
+      "example_zh": "这条公交线路提高了高峰时段的班次密度，缓解早高峰的严重拥挤状况。",
       "synonyms": [
-        "infraction",
-        "breach"
+        "service intervals",
+        "schedule rates"
       ]
     },
     {
-      "word": "recreational",
-      "meaning": "adj. 娱乐的，休闲的",
-      "phrase": "recreational water sports",
-      "phrase_zh": "休闲水上运动",
-      "example": "The lake is a popular spot for recreational fishing and family picnics.",
-      "example_zh": "这个湖泊是休闲垂钓和家庭野餐的热门地点。",
+      "word": "visibility",
+      "meaning": "n. （户外环境下的）能见度，可见范围",
+      "phrase": "low visibility conditions",
+      "phrase_zh": "低能见度状况",
+      "example": "Drivers are required to turn on low-beam headlights in low visibility conditions during heavy fog.",
+      "example_zh": "大雾天低能见度状况下，驾驶员需要开启近光灯。",
       "synonyms": [
-        "leisure"
+        "sight range",
+        "clear sight distance"
       ]
     },
     {
-      "word": "preventable",
-      "meaning": "adj. 可预防的",
-      "phrase": "preventable collisions",
-      "phrase_zh": "可预防的碰撞",
-      "example": "Most traffic accidents involving tired drivers are entirely preventable.",
-      "example_zh": "大多数涉及疲劳驾驶的交通事故完全是可以预防的。",
+      "word": "urbanized",
+      "meaning": "adj. 城市化程度高的，城镇密集的",
+      "phrase": "heavily urbanized regions",
+      "phrase_zh": "高度城市化区域",
+      "example": "Heavily urbanized regions often face higher summer heat buildup than adjacent rural areas.",
+      "example_zh": "高度城市化区域往往比相邻的乡村区域面临更严重的夏季热积聚问题。",
       "synonyms": [
-        "avoidable"
+        "built-up",
+        "developed"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "Victoria’s premier Jess Wilson has publicly pledged to review current jetski usage restrictions in response to the tragedy, as her office noted existing rules only require speed limits in near-shore areas, with no automated enforcement mechanism to catch violators before collisions occur.",
+    "sentence": "Many highway departments have deployed salt trucks and plows to clear snow-covered road surfaces in northern coastal zones, while rail operators have also cut peak-hour train frequencies to account for low visibility and track flooding in low-lying areas.",
     "breakdown": {
-      "subject": "Victoria’s premier Jess Wilson",
-      "verb": "has pledged",
-      "object": "to review current jetski usage restrictions",
-      "rest": "publicly; in response to the tragedy"
+      "subject": "Many highway departments",
+      "verb": "have deployed",
+      "object": "salt trucks and plows",
+      "rest": "to clear snow-covered road surfaces in northern coastal zones"
     },
     "secondClause": {
-      "subject": "her office",
-      "verb": "noted",
-      "adverbial": "宾语：existing rules only require speed limits in near-shore areas, with no automated enforcement mechanism to catch violators before collisions occur"
+      "subject": "rail operators",
+      "verb": "have cut",
+      "adverbial": "also peak-hour train frequencies to account for low visibility and track flooding in low-lying areas"
     },
-    "zh": "维多利亚州州长Jess Wilson已公开承诺，将针对这起悲剧重新审视现有的摩托艇使用限制规定，因为其办公室指出，现有规则仅要求近岸区域设置速度限制，没有自动化执行机制在碰撞发生前拦截违规者。"
+    "zh": "许多公路部门已调度盐车、派出扫雪车清理北部沿海区域的积雪路面，铁路运营方也降低了高峰时段的列车班次，以应对低洼区域能见度低、轨道积水的问题。"
   },
   "grammar": {
-    "point": "as引导的顺承原因状语从句",
-    "explanation": "句中as放在主句之后，引出州长做出政策承诺的直接现实背景，不需要强调极强的因果必然性，只是自然衔接表态和背后的现实依据，避免把因果关系说得过于生硬。",
-    "example": "The campus administration has announced extended library opening hours during final exam weeks, as student surveys show many groups struggle to find quiet study space on busy afternoons."
+    "point": "while 引导的并列平行状语从句",
+    "explanation": "这里while连接两个独立的现在完成时分句，前后分别讲公路部门和铁路运营方的应对行动，没有强烈的转折意味，只是并列展示不同主体围绕同一目标采取的措施，避免把两个独立的应对动作拆成零散句子。",
+    "example": "Many campus libraries have extended opening hours to support final exam preparation, while student associations have also distributed free hot drinks to reduce study-related pressure for tired students."
   },
   "detailQuestions": [
     {
       "type": "detail",
-      "question": "What did local police confirm about the Melbourne beach incident?",
+      "question": "What is the covered range of the eastern coastal storm forecast?",
       "options": [
-        "A. Two jetski operators sustained serious injuries in the collision",
-        "B. A jetski struck two swimmers who died at the scene after impact",
-        "C. The collision happened on a remote, rarely visited stretch of coast",
-        "D. The jetski driver was found to have broken local speed limits"
+        "A. From North Carolina to Maine",
+        "B. From Florida to New York",
+        "C. Across the entire Gulf of Mexico coast",
+        "D. Inland across the central Great Plains"
       ],
-      "answer": "B",
-      "explanation": "原文第一段明确说明警方证实一辆摩托艇撞击了两名游泳者（一男一女童），二人当场身亡，对应B选项。A选项错误，事故中受撞击的是游泳者，不是摩托艇操作员；C选项错误，事故发生在热门游泳区域，并非偏远少人到访的岸段；D选项错误，原文未提及驾驶员超速的相关认定，属于考生容易脑补的常见陷阱。"
+      "answer": "A",
+      "explanation": "原文第一段明确提到东海岸的预报范围从北卡罗来纳州延伸至缅因州，因此A正确。B选项的佛罗里达到纽约是常见的美国东海岸泛化认知，原文未提及相关范围，属于脑补错误；C选项对应墨西哥湾沿岸，和原文描述的东海岸范围不符；D选项对应内陆大平原区域，并非沿海预报的覆盖范围。"
     },
     {
       "type": "detail",
-      "question": "What outcome came from the 12-month AI camera pilot program at regional beaches?",
+      "question": "What measure have rail operators taken in response to the storm?",
       "options": [
-        "A. It reduced reported watercraft safety breaches by 42%",
-        "B. It completely eliminated all jetski-related collisions at trial sites",
-        "C. It caused a 42% drop in jetski usage near marked swimming zones",
-        "D. It cut maintenance costs for beach patrol towers by half"
+        "A. They have suspended all train services until the storm passes",
+        "B. They have cut peak-hour train frequencies to cope with track and visibility issues",
+        "C. They have added extra trains to move stranded holiday travelers",
+        "D. They have closed all low-lying coastal train stations"
       ],
-      "answer": "A",
-      "explanation": "原文第三段明确提到AI摄像头试点在12个月内将上报的水上载具安全违规事件减少了42%，对应A选项。B选项错误，原文未提及完全消除所有碰撞，表述过于绝对；C选项错误，减少的是违规事件而非摩托艇使用量；D选项错误，原文没有提到降低瞭望塔维护成本，属于无中生有的干扰项。"
+      "answer": "B",
+      "explanation": "原文第三段明确提到铁路运营方降低高峰时段列车班次，应对低能见度和轨道积水问题，因此B正确。A选项错在“全部停运”，原文仅提到减班而非完全停运；C选项错在“加开列车”，和原文减班的描述完全相反；D选项错在“关闭所有低洼车站”，原文未提及关闭车站的措施，属于无依据脑补。"
     },
     {
       "type": "main_idea",
-      "question": "What is the core message of the passage?",
+      "question": "What is the core topic of the passage?",
       "options": [
-        "A. Melbourne’s coastal patrol system should be fully replaced by automated AI cameras",
-        "B. Jetski use will be completely banned in all near-shore swimming zones in Victoria",
-        "C. The recent fatal beach incident has spurred policy reviews, with AI monitoring offering a practical balance between safety and recreational access",
-        "D. Recreational jetski users will face stricter licensing requirements after the tragedy"
+        "A. The long-term impact of climate change on US coastal winter weather patterns",
+        "B. The constant disruption of US holiday travel by recurring winter storms",
+        "C. The cross-coastal winter storm disruptions and corresponding local public responses",
+        "D. The newly released long-term emergency policies for extreme winter weather"
       ],
       "answer": "C",
-      "explanation": "全文核心围绕墨尔本海滩的致命事故展开，提到事件触发了维多利亚州的政策评估，AI监控作为兼顾水上安全和公众休闲需求的务实方案被讨论，对应C选项。A选项错误，原文提到AI系统是对人工巡逻的补充，并非要完全替代；B选项错误，原文仅提到要审视现有摩托艇使用限制，没有提到全面禁止的计划；D选项错误，原文未提及驾照要求的调整，属于把局部政策讨论延伸为全文主旨的陷阱。"
+      "explanation": "C选项完整概括了全文内容：风暴的影响范围、对两类出行群体的干扰、交通部门的临时应对措施、后续的预报提醒。A选项错在“气候变化长期影响”，原文全程未提及气候变化相关的长期趋势，属于无依据引申；B选项错在“假期旅行总受干扰”，原文仅描述本次特定风暴的影响，并未泛化到所有冬季风暴都会干扰假期出行；D选项错在“新的长期应急政策”，原文提到的都是临时应对动作，并非长期政策，属于把局部临时措施放大为全文主旨的干扰项。"
     }
   ],
   "translation": {
-    "zh": "这种平衡既可以避免过度限制合法的摩托艇使用，也能减少本可预防的碰撞事故。",
-    "en": "This balance helps avoid over-restricting legitimate jetski use while cutting down preventable collisions."
+    "zh": "此次风暴的发生时间，给两类不同的出行群体造成了叠加影响。",
+    "en": "The timing of the storm creates overlapping disruptions for two separate groups of travelers."
   },
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T14:56:24.124Z",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-28T16:55:34.343Z",
   "source": {
-    "title": "Arrest made as man and girl die after being hit by jetski at Melbourne beach",
-    "link": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+    "title": "Powerful storms bringing heavy rain and snow to east and west US coasts",
+    "link": "https://www.theguardian.com/us-news/2026/dec/28/us-weather-storm-rain-snow",
     "sourceName": "The Guardian · World",
-    "usedDate": "2026-12-28",
+    "usedDate": "2026-12-29",
     "usedRss": true
   }
 }

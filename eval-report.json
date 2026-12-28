@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T14:57:47.039Z",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-28T16:56:27.342Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -16,33 +16,33 @@
   ],
   "scores": {
     "vocabulary_match": 5,
-    "sentence_valid": 4,
+    "sentence_valid": 3,
     "exercise_accuracy": 5,
     "word_count": 5,
-    "difficulty_match": 5,
+    "difficulty_match": 4,
     "template_ratio": 5,
     "vocab_coverage": 4,
-    "human_tone": 3,
-    "exam_alignment": 5
+    "human_tone": 4,
+    "exam_alignment": 4
   },
-  "total": 41,
+  "total": 39,
   "max": 45,
   "low_score_threshold": 37,
-  "suggestions": "修正长难句拆解的成分标注字段，可补充词义猜测类题型丰富练习。",
-  "human_tone_evidence": "无明显结构性AI腔，表述客观平实",
+  "suggestions": "可补充风暴影响的具体数据，修正长难句第二分句的成分标注错误。",
+  "human_tone_evidence": "无指定AI腔表述，行文自然平实",
   "dimension_evidence": {
     "vocabulary_match": "10 个核心词全部命中",
-    "word_count": "全文 242 词（区间 230–270）",
-    "template_ratio": "模板句 0/13（0%）",
-    "vocab_coverage": "估算超纲长词 22 个（上限 22）",
-    "sentence_valid": "长难句翻译准确，成分标注有小疏漏",
-    "exercise_accuracy": "题目答案唯一，干扰项设置合理，解析清晰",
-    "difficulty_match": "语言难度适配四级，长短句结合节奏自然",
-    "human_tone": "无明显结构性AI腔，表述客观平实",
-    "exam_alignment": "属典型科技治理题材，含数据与政策视角"
+    "word_count": "全文 230 词（区间 230–270）",
+    "template_ratio": "模板句 0/12（0%）",
+    "vocab_coverage": "估算超纲长词 16 个（上限 22）",
+    "sentence_valid": "第二分句宾语误标为状语，翻译准确",
+    "exercise_accuracy": "题目答案唯一，解析合理，干扰项规范",
+    "difficulty_match": "难度适配四级，长短句结合节奏自然",
+    "human_tone": "无指定AI腔表述，行文自然平实",
+    "exam_alignment": "属四六级常考热点题材，内容偏浅无数据"
   },
   "evidence": {
-    "essayWordCount": 242,
+    "essayWordCount": 230,
     "wordCountRange": [
       230,
       270
@@ -52,30 +52,24 @@
     "missingWords": [],
     "basicVocabHits": [],
     "beyondSyllabusCandidates": [
-      "melbourne",
-      "confirmed",
-      "prompting",
-      "immediate",
-      "dedicated",
-      "separation",
-      "motorized",
-      "watercraft",
-      "stretches",
-      "shoreline",
-      "instantly",
-      "continuous",
-      "restrictions",
-      "automated",
-      "mechanism",
-      "violators",
-      "collisions",
-      "efficiency",
-      "complement",
-      "intervention",
-      "restricting",
-      "legitimate"
+      "drenching",
+      "forecasts",
+      "disruptions",
+      "travelers",
+      "returning",
+      "celebrations",
+      "predictable",
+      "departments",
+      "operators",
+      "transport",
+      "temporary",
+      "residents",
+      "essential",
+      "wednesday",
+      "emergency",
+      "highlight"
     ],
-    "beyondSyllabusCount": 22,
+    "beyondSyllabusCount": 16,
     "vocabHardLimit": 22,
     "vocabOverLimit": false,
     "detailQuestionCount": 3,
@@ -83,12 +77,12 @@
     "badAnswerIndexes": [],
     "wordCountOutOfRange": false,
     "sentenceStats": {
-      "sentenceCount": 13,
+      "sentenceCount": 12,
       "short15": 3,
-      "long30": 0,
-      "longRunMax": 0,
-      "shortRatio": 0.23,
-      "avgWords": 18.6,
+      "long30": 1,
+      "longRunMax": 1,
+      "shortRatio": 0.25,
+      "avgWords": 19.2,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -100,8 +94,8 @@
       "inflatedWords": [],
       "ingTail": [],
       "fillerPhrases": [],
-      "emDashCount": 2,
-      "emDashOverLimit": true,
+      "emDashCount": 0,
+      "emDashOverLimit": false,
       "calibrationHit": false
     }
   },
@@ -122,29 +116,29 @@
   },
   "usage": {
     "generate": {
-      "calls": 2,
-      "prompt_tokens": 6835,
-      "completion_tokens": 24341,
-      "total_tokens": 31176
+      "calls": 1,
+      "prompt_tokens": 3341,
+      "completion_tokens": 9879,
+      "total_tokens": 13220
     },
     "judge": {
       "calls": 1,
-      "prompt_tokens": 2968,
-      "completion_tokens": 6406,
-      "total_tokens": 9374
+      "prompt_tokens": 2997,
+      "completion_tokens": 3908,
+      "total_tokens": 6905
     },
     "total": {
-      "calls": 3,
-      "prompt_tokens": 9803,
-      "completion_tokens": 30747,
-      "total_tokens": 40550
+      "calls": 2,
+      "prompt_tokens": 6338,
+      "completion_tokens": 13787,
+      "total_tokens": 20125
     }
   },
   "low_quality": false,
   "style_violation": false,
   "forced": false,
-  "attempts": 2,
-  "retried": true,
+  "attempts": 1,
+  "retried": false,
   "draft_total": 39,
-  "final_total": 41
+  "final_total": 39
 }
