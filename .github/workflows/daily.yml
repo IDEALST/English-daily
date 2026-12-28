@@ -53,7 +53,7 @@ jobs:
 
       - name: Generate daily content
         # 单次生成约 2 分钟；校验失败会带原因回灌重试（最多 3 次），留足余量。
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
@@ -72,6 +72,7 @@ jobs:
             .daily-debug.json
             .daily.json.tmp
           if-no-files-found: ignore
+          include-hidden-files: true
           retention-days: 7
 
       - name: Commit and push if changed
@@ -125,7 +126,7 @@ jobs:
           echo "GET /models HTTP $code"
 
       - name: Generate daily content
-        timeout-minutes: 12
+        timeout-minutes: 25
         env:
           DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
           DOUBAO_MODEL: ${{ secrets.DOUBAO_MODEL }}
@@ -142,6 +143,7 @@ jobs:
             .daily-debug.json
             .daily.json.tmp
           if-no-files-found: ignore
+          include-hidden-files: true
           retention-days: 7
 
       - name: Commit and push if changed

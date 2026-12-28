@@ -20,7 +20,7 @@ const BASE_URL = 'https://ark.cn-beijing.volces.com/api/v3';
 // 生成与裁判默认统一用 lite；只有显式设置 DOUBAO_REWRITE_MODEL 时，重写兜底才换更强模型。
 const DEFAULT_MODEL = 'doubao-seed-2-1-lite-260915';
 /** 单次生成的输出上限：250 词文章 + 词汇/题目 JSON，2400 token 足够，减少无效 completion 计费。 */
-const GEN_MAX_TOKENS = 2400;
+const GEN_MAX_TOKENS = 5000;
 /** RSS 只取 title + contentSnippet，摘要截断到 360 字符，够给事实锚点又不把 prompt 撑大。 */
 const RSS_SNIPPET_MAX = 360;
 const OUT_FILE = path.join(__dirname, 'daily.json');
@@ -414,6 +414,12 @@ function extractContent(payload) {
   return msg && msg.content;
 }
 
+function extractFinishReason(payload) {
+  return payload && payload.choices && payload.choices[0]
+    ? String(payload.choices[0].finish_reason || '')
+    : '';
+}
+
 /**
  * 直连 curl 兜底：GitHub runner 上 node-fetch 的 POST 会间歇性被对端重置，
  * 而同一台机器上 curl 是通的（实测 HTTP 200），所以 SDK 失败时用 curl 再发一次。
@@ -427,12 +433,12 @@ function requestViaCurl(apiKey, model, messages) {
     messages: messages
   });
   const out = execFileSync('curl', [
-    '-sS', '--max-time', '150',
+    '-sS', '--max-time', '400',
     '-H', 'Authorization: Bearer ' + apiKey,
     '-H', 'Content-Type: application/json',
     '--data-binary', body,
     BASE_URL + '/chat/completions'
-  ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 160000 });
+  ], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 410000 });
 
   let json;
   try {
@@ -445,47 +451,37 @@ function requestViaCurl(apiKey, model, messages) {
   }
   const content = extractContent(json);
   if (!content) throw new Error('curl 返回中没有 content');
-  return { content: content, usage: json.usage || null };
+  return { content: content, usage: json.usage || null, finishReason: extractFinishReason(json) };
 }
 
-/** 重试 + curl 兜底：返回模型输出的原始文本，并把每次调用的 usage 累加进 usageAcc。 */
+/** SDK 失败时只做一次 curl 兜底；仍失败就交给 workflow 的 retry job 换 runner，避免同 runner 连续耗时过久。 */
 async function requestWithFallback(client, apiKey, model, messages, usageAcc) {
-  const delays = [0, 5000, 15000, 30000];
-  let lastErr = null;
-
-  for (let attempt = 0; attempt < delays.length; attempt += 1) {
-    if (delays[attempt]) {
-      await new Promise(function (resolve) { setTimeout(resolve, delays[attempt]); });
-    }
+  try {
+    const completion = await client.chat.completions.create({
+      model: model,
+      temperature: 0.9,
+      max_tokens: GEN_MAX_TOKENS,
+      messages: messages
+    });
+    const content = extractContent(completion);
+    if (!content) throw new Error('模型没有返回内容');
+    if (usageAcc) evalMod.addUsage(usageAcc, completion && completion.usage);
+    return { content: content, finishReason: extractFinishReason(completion) };
+  } catch (err) {
+    const msg = String((err && err.message) || err);
+    const isConnection = /Connection error|ECONNRESET|ECONNREFUSED|ETIMEDOUT|socket hang up|fetch failed|EAI_AGAIN/i.test(msg);
+    console.log('[daily] SDK 请求失败：' + msg.slice(0, 120));
+    if (!isConnection) throw err;
+    console.log('[daily] 改用 curl 兜底…');
     try {
-      const completion = await client.chat.completions.create({
-        model: model,
-        temperature: 0.9,
-        max_tokens: GEN_MAX_TOKENS,
-        messages: messages
-      });
-      const content = extractContent(completion);
-      if (!content) throw new Error('模型没有返回内容');
-      if (usageAcc) evalMod.addUsage(usageAcc, completion && completion.usage);
-      return content;
-    } catch (err) {
-      lastErr = err;
-      const msg = String((err && err.message) || err);
-      const isConnection = /Connection error|ECONNRESET|ECONNREFUSED|ETIMEDOUT|socket hang up|fetch failed|EAI_AGAIN/i.test(msg);
-      console.log('[daily] 第 ' + (attempt + 1) + ' 次 SDK 请求失败：' + msg.slice(0, 120));
-      if (!isConnection) throw err;
-      console.log('[daily] 改用 curl 兜底…');
-      try {
-        const fallback = requestViaCurl(apiKey, model, messages);
-        if (usageAcc) evalMod.addUsage(usageAcc, fallback.usage);
-        return fallback.content;
-      } catch (curlErr) {
-        lastErr = curlErr;
-        console.log('[daily] curl 兜底失败：' + String(curlErr.message).slice(0, 120));
-      }
+      const fallback = requestViaCurl(apiKey, model, messages);
+      if (usageAcc) evalMod.addUsage(usageAcc, fallback.usage);
+      return { content: fallback.content, finishReason: fallback.finishReason };
+    } catch (curlErr) {
+      console.log('[daily] curl 兜底失败：' + String(curlErr.message).slice(0, 120));
+      throw curlErr;
     }
   }
-  throw lastErr || new Error('请求模型失败');
 }
 
 // 20 天为一个话题周期：教育 7 / 社会 6 / 科技 4 / 文化 3（35/30/20/15），
@@ -596,8 +592,17 @@ function applyDeterministicFixes(data) {
 }
 
 async function requestData(client, apiKey, model, messages, usageAcc) {
-  const raw = await requestWithFallback(client, apiKey, model, messages, usageAcc);
+  const result = await requestWithFallback(client, apiKey, model, messages, usageAcc);
+  const raw = result && typeof result === 'object' ? result.content : result;
   if (!raw) throw new Error('模型没有返回内容');
+  if (result && result.finishReason === 'length') {
+    dumpRejected(raw, '模型输出被 max_tokens 截断（finish_reason=length）');
+    throw retryableError('模型输出被 max_tokens 截断（finish_reason=length）', null);
+  }
+  if (result && result.finishReason && result.finishReason !== 'stop') {
+    dumpRejected(raw, '模型输出未正常结束（finish_reason=' + result.finishReason + '）');
+    throw retryableError('模型输出未正常结束（finish_reason=' + result.finishReason + '）', null);
+  }
 
   let data;
   try {

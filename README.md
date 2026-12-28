@@ -98,7 +98,7 @@ flowchart LR
 裁判每维只给 1 句短证据（≤20 词），证据不足时给保守分；出现 not X but Y、pivotal / crucial / testament / underscores 等，或破折号超过 1 处，`human_tone` 不得高于 3 分（`eval.js` 里另有确定性兜底）。
 **边界**：套话句占比由 `template_ratio` 负责，`human_tone` 只看结构性 AI 腔，避免同一问题重复扣分。
 **裁判 Prompt**：紧凑评分卡，只列 5 个语义维度 + 1–5 整数分 + 每维一句短证据，不要求模型算总分（总分由 `eval.js` 确定性累加），temperature 固定 0.15、`max_tokens` 480；输出不合法时在同一对话里追加一句短 follow-up 要 JSON，不重发整段系统提示。
-**模型与成本**：生成与裁判默认模型统一为 lite（`doubao-seed-2-1-lite-260915`），`DOUBAO_MODEL` / `DOUBAO_JUDGE_MODEL` / `DOUBAO_REWRITE_MODEL` 可分别覆盖（重写兜底默认仍用 lite）；生成 `max_tokens` 2400、裁判 480，RSS `contentSnippet` 截断到 360 字符。每次调用的 `usage.prompt_tokens` / `completion_tokens` 累加写入 `eval-report.json` 的 `usage`（`generate` / `judge` / `total` 三段），并在日志打印总 token。
+**模型与成本**：生成与裁判默认模型统一为 lite（`doubao-seed-2-1-lite-260915`），`DOUBAO_MODEL` / `DOUBAO_JUDGE_MODEL` / `DOUBAO_REWRITE_MODEL` 可分别覆盖（重写兜底默认仍用 lite）；生成 `max_tokens` 5000、裁判 480，RSS `contentSnippet` 截断到 360 字符。每次调用的 `usage.prompt_tokens` / `completion_tokens` 累加写入 `eval-report.json` 的 `usage`（`generate` / `judge` / `total` 三段），并在日志打印总 token。
 生成端同步接入了 Humanizer 表达禁令（禁 not X but Y、禁强行三段式、禁句尾 -ing 堆叠、禁空洞拔高词、禁套话开头结尾、破折号 ≤1 处、禁 filler phrases、避免 copula avoidance），这些只约束表达层，不改变第 2 条二档结构：A 档辩论型保留辩证交锋，B 档解释型不硬凑反方或折中。**生成端的用户提示只放“今天特有”的信息（日期 / 昨天主题 / 话题类别 / 昨天开头 / 重写反馈），句长、模板、人味、题目结构等条款一律以系统提示为唯一事实源。**
 
 ## 项目结构
@@ -224,7 +224,7 @@ python -m http.server 8080
 - **纯静态、无后端**：没有账号系统、云同步或服务端数据库；换浏览器 / 清缓存会丢本地进度。
 - **第三方依赖**：移动端发音依赖有道 `dictvoice` 公共接口；反馈依赖 Web3Forms；访问量依赖 Abacus；任何第三方不可用都不影响核心阅读流程，但对应功能会降级。
 - **Web3Forms key**：前端使用的是 Web3Forms 公开表单 key，不是服务端密钥；本地 24 小时防刷只能挡住普通用户，不能替代服务端风控。
-- **CI 网络**：GitHub 托管 runner 到火山方舟中国区接口偶发不稳定；已有 fail-fast、12 分钟超时和一次自动补跑，但两次都失败时仍需人工补跑。
+- **CI 网络**：GitHub 托管 runner 到火山方舟中国区接口偶发不稳定；已有 fail-fast、25 分钟超时和一次自动补跑，但两次都失败时仍需人工补跑。
 - **没有自动化 UI 测试**：目前以 `check.js` + 浏览器冒烟 + 真机回归为主，移动端滑动 / 发音仍建议发版前手动过一遍。
 
 ## 提交规范

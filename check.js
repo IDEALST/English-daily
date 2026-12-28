@@ -159,7 +159,7 @@ try {
   }
 
   // token 预算：生成 2200–2500、裁判 400–500
-  if (generate.GEN_MAX_TOKENS >= 2200 && generate.GEN_MAX_TOKENS <= 2500
+  if (generate.GEN_MAX_TOKENS >= 4000 && generate.GEN_MAX_TOKENS <= 6000
     && evalMod.JUDGE_MAX_TOKENS >= 400 && evalMod.JUDGE_MAX_TOKENS <= 500) {
     ok('max_tokens 预算（生成 ' + generate.GEN_MAX_TOKENS + ' / 裁判 ' + evalMod.JUDGE_MAX_TOKENS + '）');
   } else {

@@ -4,6 +4,14 @@
 > 维护规则：每次完成大的 Feature / Bugfix / Refactor，在 `git commit` 之前先更新本文件，并与代码放在同一次 commit（见 `AGENTS.md` 硬性规则 7）。
 > 详细交接见 `HANDOFF.md`；踩坑见 `retro/LESSONS.md`；数据契约见 `HANDOFF.md` §3。
 
+## [v0.7.2] - 2026-12-28
+
+- Bugfix: 生成输出被 `max_tokens=2400` 截断导致 JSON 解析失败；`GEN_MAX_TOKENS` 提到 5000，并新增 `finish_reason=length` 检测，截断时落 `.daily-debug.json` 并带原因重试，日志不再把截断伪装成格式错。
+- Bugfix: curl 兜底 `--max-time` 150 → 400 秒（exec timeout 410 秒）；SDK 连接失败时只做一次 curl 兜底，仍失败交给 workflow 的 retry job 换 runner，避免同 runner 长时间空转。
+- CI: Generate 步骤 `timeout-minutes` 12 → 25；失败 artifact 上传加 `include-hidden-files: true`，`.daily-debug.json` / `.daily.json.tmp` 终于能带走。
+- Check: `check.js` 的生成 token 预算断言改为 4000–6000；README 同步 5000 tokens / 25 分钟。
+- Test: 手动 force 生成结果见本轮验证回执。
+
 ## [v0.7.1] - 2026-12-24
 
 - Contract: 词数区间统一为 230–270（目标 250）、生词上限 ≤22（`VOCAB_HARD_LIMIT`），`generate.js` / `eval.js` / `README.md` 三处一致；旧 150–170 只剩归档 PRD 与历史 DEVLOG 记录。
@@ -195,7 +203,9 @@
 | v0.6.7 | 评分 | Humanizer 约束 + human_tone 八维评分 |
 | v0.6.8 | 信源 | RSS 实时信源 + AI 加工双轨制 |
 | v0.6.9 | 信源/结构 | RSS 源修复 + source 元数据 + 两档结构 |
-| v0.7.0 | 本次变更 | 250 词 + 主旨题 + exam_alignment + 九维动态满分 |
+| v0.7.0 | 内容 | 250 词 + 主旨题 + exam_alignment + 九维动态满分 |
+| v0.7.1 | 评审整改 | 契约统一 + 裁判分工 + usage |
+| v0.7.2 | 本次变更 | 修复 max_tokens 截断 / curl 超时 / artifact |
 
 ## 已知边界（不阻塞）
 
