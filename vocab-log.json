@@ -1493,5 +1493,103 @@
       "difference",
       "comparison"
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "scrutiny",
+    "meaning": "n. 仔细审查，公众监督",
+    "phrase": "public scrutiny",
+    "synonyms": [
+      "inspection",
+      "examination"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "collision",
+    "meaning": "n. 碰撞，相撞",
+    "phrase": "fatal collision",
+    "synonyms": [
+      "crash",
+      "impact"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "pledge",
+    "meaning": "v. 公开承诺，保证",
+    "phrase": "publicly pledge to do sth",
+    "synonyms": [
+      "promise",
+      "vow"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "exclusion",
+    "meaning": "n. 排除，禁入",
+    "phrase": "swimming exclusion zone",
+    "synonyms": [
+      "barring",
+      "ban"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "intermittent",
+    "meaning": "adj. 间歇的，断断续续的",
+    "phrase": "intermittent visual checks",
+    "synonyms": [
+      "sporadic",
+      "occasional"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "enforcement",
+    "meaning": "n. 执行，实施",
+    "phrase": "rule enforcement",
+    "synonyms": [
+      "implementation",
+      "application"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "lag",
+    "meaning": "n. 间隔，滞后",
+    "phrase": "lag time",
+    "synonyms": [
+      "delay",
+      "gap"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "violation",
+    "meaning": "n. 违反，违规",
+    "phrase": "safety violation",
+    "synonyms": [
+      "infraction",
+      "breach"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "recreational",
+    "meaning": "adj. 娱乐的，休闲的",
+    "phrase": "recreational water sports",
+    "synonyms": [
+      "leisure"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "word": "preventable",
+    "meaning": "adj. 可预防的",
+    "phrase": "preventable collisions",
+    "synonyms": [
+      "avoidable"
+    ]
   }
 ]
