@@ -10,7 +10,7 @@
 - Bugfix: curl 兜底 `--max-time` 150 → 400 秒（exec timeout 410 秒）；SDK 连接失败时只做一次 curl 兜底，仍失败交给 workflow 的 retry job 换 runner，避免同 runner 长时间空转。
 - CI: Generate 步骤 `timeout-minutes` 12 → 25；失败 artifact 上传加 `include-hidden-files: true`，`.daily-debug.json` / `.daily.json.tmp` 终于能带走。
 - Check: `check.js` 的生成 token 预算断言改为 4000–6000；README 同步 5000 tokens / 25 分钟。
-- Test: 手动 force 生成结果见本轮验证回执。
+- Test: 手动 force run `52319105509` 成功；12-28 日报 242 词 / 4 段 / 3 题（含 main_idea），41/45；首轮 39/45 触发重写后 41/45；生成 460 秒，未触发截断或 curl 兜底；usage 总计 40,550 tokens。
 
 ## [v0.7.1] - 2026-12-24
 
