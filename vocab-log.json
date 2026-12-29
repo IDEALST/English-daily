@@ -1690,5 +1690,105 @@
       "built-up",
       "developed"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "curated",
+    "meaning": "adj. 经过精心筛选的，经专业策划的",
+    "phrase": "curated case studies",
+    "synonyms": [
+      "selected",
+      "vetted"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "frame",
+    "meaning": "v. 构建（叙事），调整表述",
+    "phrase": "frame a public narrative",
+    "synonyms": [
+      "shape",
+      "construct"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "verifiable",
+    "meaning": "adj. 可核实的，可证实的",
+    "phrase": "verifiable facts",
+    "synonyms": [
+      "confirmable",
+      "checkable"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "deploy",
+    "meaning": "v. 部署，动用（人员、装备等）",
+    "phrase": "deploy riot control equipment",
+    "synonyms": [
+      "mobilize",
+      "utilize"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "barricade",
+    "meaning": "n. 路障，障碍物",
+    "phrase": "break through barricades",
+    "synonyms": [
+      "barrier",
+      "obstruction"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "amplify",
+    "meaning": "v. 放大，增强（情绪、影响）",
+    "phrase": "amplify emotional responses",
+    "synonyms": [
+      "intensify",
+      "magnify"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "trim",
+    "meaning": "v. 删减，削减（内容、篇幅）",
+    "phrase": "trim redundant context",
+    "synonyms": [
+      "cut",
+      "condense"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "stakeholder",
+    "meaning": "n. 利益相关方",
+    "phrase": "core stakeholders",
+    "synonyms": [
+      "interested party",
+      "collaborator"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "viral",
+    "meaning": "adj. （网络内容）病毒式传播的",
+    "phrase": "viral social media clips",
+    "synonyms": [
+      "widely shared",
+      "trending"
+    ]
+  },
+  {
+    "date": "2026-12-30",
+    "word": "navigate",
+    "meaning": "v. 顺利应对，从容通过（复杂环境）",
+    "phrase": "navigate complex information environments",
+    "synonyms": [
+      "manage",
+      "traverse"
+    ]
   }
 ]

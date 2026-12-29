@@ -1,218 +1,219 @@
 {
   "article": {
     "topic": {
-      "zh": "美国东西海岸强风暴对年末通勤与假期出行的影响",
-      "en": "Powerful Coastal Storms Disrupt End-of-Year Commutes and Holiday Travel in the US"
+      "zh": "媒介素养教育：用国际冲突报道拆解公共事件叙事",
+      "en": "Media Literacy Education: Analyzing Public Event Narratives Through International Conflict Coverage"
     },
     "paragraphs": [
       {
-        "en": "Strong, fast-intensifying storm systems swept across both U.S. east and west coasts on the second-to-last Monday of 2026. The weather event brought heavy snow, drenching rain, strong gusts, and flash flood risks across wide swathes of land. Official forecasts cover a broad coastal stretch from North Carolina to Maine on the eastern side of the country.",
-        "zh": "2026年倒数第二个周一，强劲且快速增强的风暴系统同时横扫美国东西海岸。此次天气过程带来了强降雪、倾盆大雨、强阵风与山洪风险，影响范围覆盖大片陆地区域。官方预报显示，仅东海岸的受影响范围就从北卡罗来纳州一直延伸至缅因州。"
+        "en": "High school media literacy curricula often rely on curated, low-stakes case studies to teach students how news narratives take shape. Many textbooks prioritize examples from domestic campus events, missing chances to analyze how high-stakes public conflict is framed for global audiences. The recent BBC report on clashes between pro-Netanyahu protesters and Israeli police offers a raw, unfiltered real-world case for these lessons.",
+        "zh": "高中媒介素养课程常依靠经过筛选的低风险案例，教授学生新闻叙事的构建逻辑。很多教材优先选用国内校园活动的相关例子，错失了分析高风险公共冲突如何面向全球受众搭建框架的机会。BBC近期关于亲内塔尼亚胡抗议者与以色列警方冲突的报道，为这类课程提供了未经加工的真实教学案例。"
       },
       {
-        "en": "The timing of the storm creates overlapping disruptions for two separate groups of travelers. The first group consists of people returning home from long holiday weekend trips, who planned drives or train rides to wrap up year-end celebrations. The second group includes regular commuters heading to work during the year’s final week, who have grown used to predictable winter travel conditions.",
-        "zh": "此次风暴的发生时间，给两类不同的出行群体造成了叠加影响。第一类是结束长假旅程返程的人群，他们原本计划自驾或搭乘火车收尾年末的庆祝活动。第二类是当年最后一周日常通勤的上班族，他们早已习惯了冬季可预判的出行条件。"
+        "en": "Classroom exercises built around this clip can start with concrete, verifiable facts pulled directly from the report. Students first note the documented details: riot police deployed stun grenades, hundreds of demonstrators broke through barricades onto Tel Aviv’s main highway, and dozens of people sustained injuries during the clashes. This baseline list lets students spot when social media posts add unconfirmed claims to amplify emotional responses.",
+        "zh": "基于这篇报道设计的课堂练习，可以从直接取自报道的、可验证的具体事实切入。学生首先整理有明确记录的细节：防暴警察动用了震撼弹，数百名示威者突破路障冲上特拉维夫的主干道，冲突造成数十人受伤。这份基础事实清单能帮学生识别，哪些社交媒体帖子会添加未经证实的表述来放大情绪反应。"
       },
       {
-        "en": "Many highway departments have deployed salt trucks and plows to clear snow-covered road surfaces in northern coastal zones, while rail operators have also cut peak-hour train frequencies to account for low visibility and track flooding in low-lying areas. Local transport agencies have issued temporary guidance urging residents to avoid non-essential outdoor trips during the worst weather windows.",
-        "zh": "许多公路部门已调度盐车、派出扫雪车清理北部沿海区域的积雪路面，铁路运营方也降低了高峰时段的列车班次，以应对低洼区域能见度低、轨道积水的问题。当地交通部门已发布临时指引，提醒居民在天气最恶劣的时段避免非必要的户外出行。"
+        "en": "Many students first encounter clips of this conflict through short-form algorithmic feeds, which often trim context to maximize view counts. A 2025 survey from the National Association for Media Literacy Education found 62 percent of teens get most international news from such feeds, yet struggle to name core stakeholders in the clips they watch. Instructors can ask learners to track how much context is removed from viral clips compared to the original BBC report.",
+        "zh": "很多学生最初接触这类冲突的片段，是通过会精简内容以最大化播放量的算法推荐短视频。美国全国媒介素养教育协会2025年的调研显示，62%的青少年主要从这类信息流获取国际新闻，却很难说出他们观看的视频片段中涉及的核心利益相关方。教师可以引导学生对比病毒式传播的短视频和BBC原始报道，追踪被删掉的背景信息占比。"
       },
       {
-        "en": "Most local forecast models show the storm will move inland by Wednesday, bringing calmer conditions before the New Year holiday. Residents in affected zones are advised to keep basic emergency kits handy to cope with possible power outages. The disruptions highlight how closely winter weather ties to routine public life, even in heavily urbanized coastal regions.",
-        "zh": "当地多数预报模型显示，这场风暴将在周三前向内陆移动，在新年前夕带来更平稳的天气。受影响区域的居民被建议备好基础应急包，以应对可能出现的停电情况。这些干扰凸显了冬季天气与日常公共生活的紧密关联，即便在高度城市化的沿海区域也是如此。"
+        "en": "These exercises do not require students to take sides in complex geopolitical disputes. The skill being built is the ability to separate documented events from added commentary, regardless of a story’s apparent leaning. This case-based approach prepares learners to navigate crowded information environments long after they leave the classroom.",
+        "zh": "这些练习不要求学生在复杂的地缘政治争端中选择立场。课程要培养的能力，是不管报道倾向哪一方，都能区分有记录的事实和附加的评论。这种基于真实案例的实用方法，能帮学生在离开课堂后，从容应对信息过载的环境。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "intensifying",
-      "meaning": "adj. 强度不断提升的，逐渐增强的",
-      "phrase": "fast-intensifying storm",
-      "phrase_zh": "快速增强的风暴",
-      "example": "The fast-intensifying heatwave pushed local authorities to open public cooling centers across the downtown area.",
-      "example_zh": "快速增强的热浪推动当地政府在市中心区域开设公共纳凉中心。",
+      "word": "curated",
+      "meaning": "adj. 经过精心筛选的，经专业策划的",
+      "phrase": "curated case studies",
+      "phrase_zh": "经过筛选的案例研究",
+      "example": "The city museum’s curated exhibit on local intangible cultural heritage draws over 10,000 visitors monthly.",
+      "example_zh": "这家城市博物馆经过精心策展的本地非物质文化遗产展，每月吸引超过一万名游客。",
       "synonyms": [
-        "strengthening",
-        "escalating"
+        "selected",
+        "vetted"
       ]
     },
     {
-      "word": "gusts",
-      "meaning": "n. 阵发的强风，阵风",
-      "phrase": "strong gusts of wind",
-      "phrase_zh": "强阵风",
-      "example": "Strong gusts of wind knocked down several temporary exhibition stalls along the riverside walkway.",
-      "example_zh": "强阵风刮倒了河边步道旁的好几个临时展览摊位。",
+      "word": "frame",
+      "meaning": "v. 构建（叙事），调整表述",
+      "phrase": "frame a public narrative",
+      "phrase_zh": "搭建公共叙事框架",
+      "example": "Corporate communication teams often frame public statements to align with brand values.",
+      "example_zh": "企业传播团队常对公开声明的表述做调整，使其匹配品牌核心价值观。",
       "synonyms": [
-        "wind squalls",
-        "wind blasts"
+        "shape",
+        "construct"
       ]
     },
     {
-      "word": "swathes",
-      "meaning": "n. 大片连续的区域",
-      "phrase": "wide swathes of land",
-      "phrase_zh": "大片陆地区域",
-      "example": "Persistent summer drought has affected wide swathes of cropland in the southern part of the province.",
-      "example_zh": "持续的夏季干旱影响了该省南部的大片农田。",
+      "word": "verifiable",
+      "meaning": "adj. 可核实的，可证实的",
+      "phrase": "verifiable facts",
+      "phrase_zh": "可核实的事实",
+      "example": "Journalism codes of conduct require reporters to only publish claims backed by verifiable evidence.",
+      "example_zh": "新闻职业准则要求记者只发布有可核实证据支撑的信息。",
       "synonyms": [
-        "expanses",
-        "stretches"
+        "confirmable",
+        "checkable"
       ]
     },
     {
-      "word": "overlapping",
-      "meaning": "adj. 时间或空间上重叠的，交叉的",
-      "phrase": "overlapping disruptions",
-      "phrase_zh": "叠加的干扰",
-      "example": "The overlapping work deadlines left the summer intern with almost no time to rest over the weekend.",
-      "example_zh": "重叠的工作截止时间让暑期实习生周末几乎没有休息时间。",
+      "word": "deploy",
+      "meaning": "v. 部署，动用（人员、装备等）",
+      "phrase": "deploy riot control equipment",
+      "phrase_zh": "动用防暴装备",
+      "example": "Local traffic police deployed extra officers to ease congestion during the holiday travel peak.",
+      "example_zh": "当地交警在假期出行高峰增派警力，缓解交通拥堵。",
       "synonyms": [
-        "coinciding",
-        "concurrent"
+        "mobilize",
+        "utilize"
       ]
     },
     {
-      "word": "commuters",
-      "meaning": "n. 每日往返居住地和工作地的通勤者",
-      "phrase": "regular commuters",
-      "phrase_zh": "日常通勤者",
-      "example": "Regular commuters on the bus line have noticed shorter waiting times since the new schedule launched last month.",
-      "example_zh": "这条公交线路的日常通勤者发现，上月启用新时刻表后等待时间变短了。",
+      "word": "barricade",
+      "meaning": "n. 路障，障碍物",
+      "phrase": "break through barricades",
+      "phrase_zh": "突破路障",
+      "example": "Emergency responders removed temporary barricades to clear a path for ambulances.",
+      "example_zh": "应急救援人员移除临时路障，为救护车打通通行通道。",
       "synonyms": [
-        "daily riders",
-        "daily travelers"
+        "barrier",
+        "obstruction"
       ]
     },
     {
-      "word": "deployed",
-      "meaning": "v. 调度，部署（人员、物资用于特定目的）",
-      "phrase": "deploy emergency resources",
-      "phrase_zh": "调度应急资源",
-      "example": "The city deployed extra maintenance crews to fix broken water pipes after the sharp winter frost.",
-      "example_zh": "骤降的冬霜过后，该市调度了额外的维修队伍抢修破裂的水管。",
+      "word": "amplify",
+      "meaning": "v. 放大，增强（情绪、影响）",
+      "phrase": "amplify emotional responses",
+      "phrase_zh": "放大情绪反应",
+      "example": "Misleading headlines often amplify public anxiety about public health issues.",
+      "example_zh": "误导性标题常会放大公众对公共卫生问题的焦虑。",
       "synonyms": [
-        "dispatched",
-        "allocated"
+        "intensify",
+        "magnify"
       ]
     },
     {
-      "word": "plows",
-      "meaning": "n. 用于清除路面积雪的扫雪设备",
-      "phrase": "snow plows",
-      "phrase_zh": "扫雪车",
-      "example": "Snow plows worked through the night to clear the main roads leading to the mountain ski resort.",
-      "example_zh": "扫雪车彻夜作业，清理通往山地滑雪场的主干道。",
+      "word": "trim",
+      "meaning": "v. 删减，削减（内容、篇幅）",
+      "phrase": "trim redundant context",
+      "phrase_zh": "删减冗余的背景信息",
+      "example": "Television news editors trim long interview clips to fit the fixed daily broadcast slot.",
+      "example_zh": "电视新闻编辑会删减过长的采访片段，适配固定的每日播出时段。",
       "synonyms": [
-        "snow clearers"
+        "cut",
+        "condense"
       ]
     },
     {
-      "word": "frequencies",
-      "meaning": "n. （交通、服务的）频次，班次密度",
-      "phrase": "peak-hour frequencies",
-      "phrase_zh": "高峰时段班次密度",
-      "example": "The bus line increased its peak-hour frequencies to reduce severe crowding during the morning rush.",
-      "example_zh": "这条公交线路提高了高峰时段的班次密度，缓解早高峰的严重拥挤状况。",
+      "word": "stakeholder",
+      "meaning": "n. 利益相关方",
+      "phrase": "core stakeholders",
+      "phrase_zh": "核心利益相关方",
+      "example": "All core stakeholders in the campus renovation project attended the student feedback meeting.",
+      "example_zh": "校园改造项目的所有核心利益相关方都参加了学生意见征求会。",
       "synonyms": [
-        "service intervals",
-        "schedule rates"
+        "interested party",
+        "collaborator"
       ]
     },
     {
-      "word": "visibility",
-      "meaning": "n. （户外环境下的）能见度，可见范围",
-      "phrase": "low visibility conditions",
-      "phrase_zh": "低能见度状况",
-      "example": "Drivers are required to turn on low-beam headlights in low visibility conditions during heavy fog.",
-      "example_zh": "大雾天低能见度状况下，驾驶员需要开启近光灯。",
+      "word": "viral",
+      "meaning": "adj. （网络内容）病毒式传播的",
+      "phrase": "viral social media clips",
+      "phrase_zh": "病毒式传播的社交媒体片段",
+      "example": "The short clip of a barista helping an elderly customer went viral within two days of being posted.",
+      "example_zh": "这段咖啡师帮助老年顾客的短视频，在发布两天内就获得了病毒式传播。",
       "synonyms": [
-        "sight range",
-        "clear sight distance"
+        "widely shared",
+        "trending"
       ]
     },
     {
-      "word": "urbanized",
-      "meaning": "adj. 城市化程度高的，城镇密集的",
-      "phrase": "heavily urbanized regions",
-      "phrase_zh": "高度城市化区域",
-      "example": "Heavily urbanized regions often face higher summer heat buildup than adjacent rural areas.",
-      "example_zh": "高度城市化区域往往比相邻的乡村区域面临更严重的夏季热积聚问题。",
+      "word": "navigate",
+      "meaning": "v. 顺利应对，从容通过（复杂环境）",
+      "phrase": "navigate complex information environments",
+      "phrase_zh": "应对复杂的信息环境",
+      "example": "New employees need clear guidance to navigate the internal workflow of a large company.",
+      "example_zh": "新员工需要清晰的指导，才能顺利适应大公司的内部工作流程。",
       "synonyms": [
-        "built-up",
-        "developed"
+        "manage",
+        "traverse"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "Many highway departments have deployed salt trucks and plows to clear snow-covered road surfaces in northern coastal zones, while rail operators have also cut peak-hour train frequencies to account for low visibility and track flooding in low-lying areas.",
+    "sentence": "A 2025 survey from the National Association for Media Literacy Education found 62 percent of teens get most international news from such feeds, yet struggle to name core stakeholders in the clips they watch.",
     "breakdown": {
-      "subject": "Many highway departments",
-      "verb": "have deployed",
-      "object": "salt trucks and plows",
-      "rest": "to clear snow-covered road surfaces in northern coastal zones"
+      "subject": "A 2025 survey from the National Association for Media Literacy Education",
+      "verb": "found",
+      "object": "宾语：62 percent of teens get most international news from such feeds",
+      "rest": "无额外状语成分，后续分句由并列连词yet连接"
     },
     "secondClause": {
-      "subject": "rail operators",
-      "verb": "have cut",
-      "adverbial": "also peak-hour train frequencies to account for low visibility and track flooding in low-lying areas"
+      "subject": "62 percent of teens",
+      "verb": "struggle",
+      "adverbial": "状语：to name core stakeholders in the clips they watch"
     },
-    "zh": "许多公路部门已调度盐车、派出扫雪车清理北部沿海区域的积雪路面，铁路运营方也降低了高峰时段的列车班次，以应对低洼区域能见度低、轨道积水的问题。"
+    "zh": "美国全国媒介素养教育协会2025年的调研显示，62%的青少年主要从这类信息流获取国际新闻，却很难说出他们观看的视频片段中涉及的核心利益相关方。"
   },
   "grammar": {
-    "point": "while 引导的并列平行状语从句",
-    "explanation": "这里while连接两个独立的现在完成时分句，前后分别讲公路部门和铁路运营方的应对行动，没有强烈的转折意味，只是并列展示不同主体围绕同一目标采取的措施，避免把两个独立的应对动作拆成零散句子。",
-    "example": "Many campus libraries have extended opening hours to support final exam preparation, while student associations have also distributed free hot drinks to reduce study-related pressure for tired students."
+    "point": "限制性定语从句中关系代词作宾语时的省略结构",
+    "explanation": "句子末尾的“the clips they watch”原本完整结构是“the clips that they watch”，关系代词that在从句中充当watch的宾语，因此可以直接省略，避免句子冗余、节奏拖沓。",
+    "example": "Most first-year college students still remember the orientation activities they joined during their initial week on campus."
   },
   "detailQuestions": [
     {
       "type": "detail",
-      "question": "What is the covered range of the eastern coastal storm forecast?",
+      "question": "What is the first step of the classroom exercise designed around the BBC report?",
       "options": [
-        "A. From North Carolina to Maine",
-        "B. From Florida to New York",
-        "C. Across the entire Gulf of Mexico coast",
-        "D. Inland across the central Great Plains"
+        "A. Ask students to take sides in the ongoing geopolitical dispute",
+        "B. Let students list documented, verifiable facts from the original report",
+        "C. Compare viral social media clips with official government statements",
+        "D. Teach students about the basic political system of Israel"
       ],
-      "answer": "A",
-      "explanation": "原文第一段明确提到东海岸的预报范围从北卡罗来纳州延伸至缅因州，因此A正确。B选项的佛罗里达到纽约是常见的美国东海岸泛化认知，原文未提及相关范围，属于脑补错误；C选项对应墨西哥湾沿岸，和原文描述的东海岸范围不符；D选项对应内陆大平原区域，并非沿海预报的覆盖范围。"
+      "answer": "B",
+      "explanation": "根据第二段内容，课堂练习的第一步是让学生从原始报道中提取有明确记录、可核实的事实，因此B正确。A选项的选边站是练习明确不要求的内容，C选项的对比社媒和政府声明、D选项的以色列政治体系介绍都不是第一步的环节，属于脱离原文的脑补陷阱。"
     },
     {
       "type": "detail",
-      "question": "What measure have rail operators taken in response to the storm?",
+      "question": "According to the 2025 survey cited in the text, what common challenge do teens face when consuming international news?",
       "options": [
-        "A. They have suspended all train services until the storm passes",
-        "B. They have cut peak-hour train frequencies to cope with track and visibility issues",
-        "C. They have added extra trains to move stranded holiday travelers",
-        "D. They have closed all low-lying coastal train stations"
+        "A. They cannot tell real news from fabricated content on short-form feeds",
+        "B. They spend excessive time on short-form clips at the cost of study",
+        "C. They often fail to identify core stakeholders featured in the news clips they watch",
+        "D. They are more likely to join online protests after watching conflict footage"
       ],
-      "answer": "B",
-      "explanation": "原文第三段明确提到铁路运营方降低高峰时段列车班次，应对低能见度和轨道积水问题，因此B正确。A选项错在“全部停运”，原文仅提到减班而非完全停运；C选项错在“加开列车”，和原文减班的描述完全相反；D选项错在“关闭所有低洼车站”，原文未提及关闭车站的措施，属于无依据脑补。"
+      "answer": "C",
+      "explanation": "根据第三段的调研内容，62%的青少年主要从算法短视频获取国际新闻，却很难说出观看片段中涉及的核心利益相关方，因此C正确。A选项的辨别假新闻能力、B选项的时间分配问题、D选项的参与线上抗议都没有在调研结果中提及，属于学生容易凭借日常经验误选的干扰项。"
     },
     {
       "type": "main_idea",
-      "question": "What is the core topic of the passage?",
+      "question": "What is the core argument of the passage?",
       "options": [
-        "A. The long-term impact of climate change on US coastal winter weather patterns",
-        "B. The constant disruption of US holiday travel by recurring winter storms",
-        "C. The cross-coastal winter storm disruptions and corresponding local public responses",
-        "D. The newly released long-term emergency policies for extreme winter weather"
+        "A. Short-form algorithmic feeds often distort public understanding of global conflicts",
+        "B. The Tel Aviv clash between protesters and police is a high-stakes international news event",
+        "C. Real conflict reports like the BBC’s Tel Aviv piece can serve as practical media literacy teaching materials",
+        "D. High school media literacy curricula should abandon domestic campus case studies entirely"
       ],
       "answer": "C",
-      "explanation": "C选项完整概括了全文内容：风暴的影响范围、对两类出行群体的干扰、交通部门的临时应对措施、后续的预报提醒。A选项错在“气候变化长期影响”，原文全程未提及气候变化相关的长期趋势，属于无依据引申；B选项错在“假期旅行总受干扰”，原文仅描述本次特定风暴的影响，并未泛化到所有冬季风暴都会干扰假期出行；D选项错在“新的长期应急政策”，原文提到的都是临时应对动作，并非长期政策，属于把局部临时措施放大为全文主旨的干扰项。"
+      "explanation": "全文围绕“用BBC报道的特拉维夫冲突作为媒介素养教学的真实案例”展开，核心是说明这类真实的冲突报道能帮学生建立识别新闻叙事的实用能力，因此C是对全文主旨的准确概括。A选项只提到短视频传播的问题，是第三段的局部细节；B选项只强调特拉维夫事件的新闻价值，没有关联媒介素养教学的核心话题；D选项是对第一段“教材优先选用校园案例”的过度极端解读，属于把局部细节放大成全文主张的陷阱。"
     }
   ],
   "translation": {
-    "zh": "此次风暴的发生时间，给两类不同的出行群体造成了叠加影响。",
-    "en": "The timing of the storm creates overlapping disruptions for two separate groups of travelers."
+    "zh": "BBC近期关于亲内塔尼亚胡抗议者与以色列警方冲突的报道，为这类媒介素养课程提供了未经加工的真实教学案例。",
+    "en": "The recent BBC report on clashes between pro-Netanyahu protesters and Israeli police offers a raw, unfiltered real-world case for these lessons."
   },
-  "date": "2026-12-29",
-  "generatedAt": "2026-12-28T16:55:34.343Z",
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-29T16:57:13.099Z",
   "source": {
-    "title": "Powerful storms bringing heavy rain and snow to east and west US coasts",
-    "link": "https://www.theguardian.com/us-news/2026/dec/28/us-weather-storm-rain-snow",
-    "sourceName": "The Guardian · World",
-    "usedDate": "2026-12-29",
+    "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+    "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+    "sourceName": "BBC News · World",
+    "usedDate": "2026-12-30",
     "usedRss": true
   }
 }
