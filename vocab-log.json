@@ -1790,5 +1790,105 @@
       "manage",
       "traverse"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "justify",
+    "meaning": "v. 证明……正当，为……辩护",
+    "phrase": "justify one’s action",
+    "synonyms": [
+      "defend",
+      "validate"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "uniformly",
+    "meaning": "adv. 一致地，统一地",
+    "phrase": "uniformly challenge a claim",
+    "synonyms": [
+      "consistently",
+      "unanimously"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "align",
+    "meaning": "v. 使一致，使匹配",
+    "phrase": "align A with B",
+    "synonyms": [
+      "match",
+      "coordinate"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "erode",
+    "meaning": "v. 侵蚀，逐步削弱",
+    "phrase": "erode public trust",
+    "synonyms": [
+      "weaken",
+      "diminish"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "arbitrary",
+    "meaning": "adj. 任意的，专断的",
+    "phrase": "arbitrary use of power",
+    "synonyms": [
+      "random",
+      "capricious"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "narrative",
+    "meaning": "n. 叙事，官方陈述的说法",
+    "phrase": "official narrative",
+    "synonyms": [
+      "account",
+      "storyline"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "sovereign",
+    "meaning": "adj. 主权的，独立的",
+    "phrase": "sovereign state",
+    "synonyms": [
+      "independent",
+      "autonomous"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "rhetorical",
+    "meaning": "adj. 修辞的，言辞上的",
+    "phrase": "rhetorical framing",
+    "synonyms": [
+      "verbal",
+      "figurative"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "transparency",
+    "meaning": "n. 透明度，公开性",
+    "phrase": "public transparency",
+    "synonyms": [
+      "openness",
+      "clarity"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "word": "binding",
+    "meaning": "adj. 有约束力的，必须遵守的",
+    "phrase": "binding rule",
+    "synonyms": [
+      "mandatory",
+      "compulsory"
+    ]
   }
 ]

@@ -1,219 +1,219 @@
 {
   "article": {
     "topic": {
-      "zh": "媒介素养教育：用国际冲突报道拆解公共事件叙事",
-      "en": "Media Literacy Education: Analyzing Public Event Narratives Through International Conflict Coverage"
+      "zh": "国际事件中的公共传播伦理与事实核查",
+      "en": "Public Communication Ethics and Fact-Checking in International Events"
     },
     "paragraphs": [
       {
-        "en": "High school media literacy curricula often rely on curated, low-stakes case studies to teach students how news narratives take shape. Many textbooks prioritize examples from domestic campus events, missing chances to analyze how high-stakes public conflict is framed for global audiences. The recent BBC report on clashes between pro-Netanyahu protesters and Israeli police offers a raw, unfiltered real-world case for these lessons.",
-        "zh": "高中媒介素养课程常依靠经过筛选的低风险案例，教授学生新闻叙事的构建逻辑。很多教材优先选用国内校园活动的相关例子，错失了分析高风险公共冲突如何面向全球受众搭建框架的机会。BBC近期关于亲内塔尼亚胡抗议者与以色列警方冲突的报道，为这类课程提供了未经加工的真实教学案例。"
+        "en": "Official statements from the Trump administration frame the recent strike on Cuban military sites as a necessary defensive move. The administration’s core evidence points to its description of a rapidly evolving Cuban drone program capable of targeting regional U.S. interests. No independent, publicly released technical data accompanied the initial justification for the operation.",
+        "zh": "特朗普政府的官方声明将近期对古巴军事目标的打击定义为必要的防御行动。政府的核心依据是其描述的快速发展的古巴无人机项目，称该项目有能力对美国在区域内的利益实施定点打击。行动最初的正当性说明并未附带任何独立公开的技术数据。"
       },
       {
-        "en": "Classroom exercises built around this clip can start with concrete, verifiable facts pulled directly from the report. Students first note the documented details: riot police deployed stun grenades, hundreds of demonstrators broke through barricades onto Tel Aviv’s main highway, and dozens of people sustained injuries during the clashes. This baseline list lets students spot when social media posts add unconfirmed claims to amplify emotional responses.",
-        "zh": "基于这篇报道设计的课堂练习，可以从直接取自报道的、可验证的具体事实切入。学生首先整理有明确记录的细节：防暴警察动用了震撼弹，数百名示威者突破路障冲上特拉维夫的主干道，冲突造成数十人受伤。这份基础事实清单能帮学生识别，哪些社交媒体帖子会添加未经证实的表述来放大情绪反应。"
+        "en": "NPR News’s reporting confirms that the administration publicly released no supporting data for its recent strike justification, and experts across multiple national security research centers have widely challenged the core claim. Would a government launch cross-border military action solely on unsubstantiated claims to advance unrelated domestic political goals? Many experts cite the administration’s prior pattern of exaggerating foreign security threats to justify aggressive foreign policy.",
+        "zh": "NPR新闻的报道证实，政府并未公开近期打击行动正当性说明的相关支撑数据，来自多个国家安全研究中心的专家也对核心主张提出了广泛质疑。政府会仅凭毫无实据的说法发动跨境军事行动，来推进不相关的国内政治目标吗？许多专家都提到，该政府此前就有夸大外部安全威胁、为激进对外政策找理由的先例。"
       },
       {
-        "en": "Many students first encounter clips of this conflict through short-form algorithmic feeds, which often trim context to maximize view counts. A 2025 survey from the National Association for Media Literacy Education found 62 percent of teens get most international news from such feeds, yet struggle to name core stakeholders in the clips they watch. Instructors can ask learners to track how much context is removed from viral clips compared to the original BBC report.",
-        "zh": "很多学生最初接触这类冲突的片段，是通过会精简内容以最大化播放量的算法推荐短视频。美国全国媒介素养教育协会2025年的调研显示，62%的青少年主要从这类信息流获取国际新闻，却很难说出他们观看的视频片段中涉及的核心利益相关方。教师可以引导学生对比病毒式传播的短视频和BBC原始报道，追踪被删掉的背景信息占比。"
+        "en": "This gap between official narrative and verifiable fact raises clear questions about global public communication ethics. When state actors use unproven claims to justify lethal action, they erode the public’s ability to distinguish between legitimate security concerns and rhetorical framing. No global binding rule currently requires governments to release supporting technical evidence before launching cross-border strikes on sovereign states.",
+        "zh": "官方叙事与可核实事实之间的这种差距，直指全球公共传播伦理的核心问题。当国家行为体靠未经验证的说法为致命行动找理由时，就会削弱公众区分正当安全关切与修辞包装的能力。目前没有具有全球约束力的规则要求各国政府在对主权国家发动跨境打击前，公开相关的支撑技术证据。"
       },
       {
-        "en": "These exercises do not require students to take sides in complex geopolitical disputes. The skill being built is the ability to separate documented events from added commentary, regardless of a story’s apparent leaning. This case-based approach prepares learners to navigate crowded information environments long after they leave the classroom.",
-        "zh": "这些练习不要求学生在复杂的地缘政治争端中选择立场。课程要培养的能力，是不管报道倾向哪一方，都能区分有记录的事实和附加的评论。这种基于真实案例的实用方法，能帮学生在离开课堂后，从容应对信息过载的环境。"
+        "en": "Cross-border transparency standards do not need to impose rigid, time-consuming review for urgent defensive actions. They only require basic, publicly shareable evidence to accompany initial strike announcements, to prevent arbitrary use of military force. This small adjustment aligns state communication practices with the basic public trust needed for stable international relations.",
+        "zh": "跨境透明度标准无需为紧急防御行动设置僵化、耗时的审核流程。这些标准只要求在首次发布打击声明时附上可公开的基础证据，避免任意动用军事力量。这一微小调整就能让国家的传播行为匹配稳定国际关系所需的基本公众信任。"
       }
     ]
   },
   "vocabulary": [
     {
-      "word": "curated",
-      "meaning": "adj. 经过精心筛选的，经专业策划的",
-      "phrase": "curated case studies",
-      "phrase_zh": "经过筛选的案例研究",
-      "example": "The city museum’s curated exhibit on local intangible cultural heritage draws over 10,000 visitors monthly.",
-      "example_zh": "这家城市博物馆经过精心策展的本地非物质文化遗产展，每月吸引超过一万名游客。",
+      "word": "justify",
+      "meaning": "v. 证明……正当，为……辩护",
+      "phrase": "justify one’s action",
+      "phrase_zh": "证明某人的行为正当",
+      "example": "The committee cannot justify cutting the public library budget this fiscal year.",
+      "example_zh": "委员会无法证明本财年削减公共图书馆预算的合理性。",
       "synonyms": [
-        "selected",
-        "vetted"
+        "defend",
+        "validate"
       ]
     },
     {
-      "word": "frame",
-      "meaning": "v. 构建（叙事），调整表述",
-      "phrase": "frame a public narrative",
-      "phrase_zh": "搭建公共叙事框架",
-      "example": "Corporate communication teams often frame public statements to align with brand values.",
-      "example_zh": "企业传播团队常对公开声明的表述做调整，使其匹配品牌核心价值观。",
+      "word": "uniformly",
+      "meaning": "adv. 一致地，统一地",
+      "phrase": "uniformly challenge a claim",
+      "phrase_zh": "一致对某主张提出质疑",
+      "example": "Local residents uniformly oppose the plan to build a waste treatment plant near the residential area.",
+      "example_zh": "当地居民一致反对在居民区附近建设垃圾处理厂的计划。",
       "synonyms": [
-        "shape",
-        "construct"
+        "consistently",
+        "unanimously"
       ]
     },
     {
-      "word": "verifiable",
-      "meaning": "adj. 可核实的，可证实的",
-      "phrase": "verifiable facts",
-      "phrase_zh": "可核实的事实",
-      "example": "Journalism codes of conduct require reporters to only publish claims backed by verifiable evidence.",
-      "example_zh": "新闻职业准则要求记者只发布有可核实证据支撑的信息。",
+      "word": "align",
+      "meaning": "v. 使一致，使匹配",
+      "phrase": "align A with B",
+      "phrase_zh": "使A与B保持一致",
+      "example": "The new campus policy aligns student mental health support with existing counseling resources.",
+      "example_zh": "新的校园政策将学生心理健康支持与现有咨询资源做了匹配。",
       "synonyms": [
-        "confirmable",
-        "checkable"
+        "match",
+        "coordinate"
       ]
     },
     {
-      "word": "deploy",
-      "meaning": "v. 部署，动用（人员、装备等）",
-      "phrase": "deploy riot control equipment",
-      "phrase_zh": "动用防暴装备",
-      "example": "Local traffic police deployed extra officers to ease congestion during the holiday travel peak.",
-      "example_zh": "当地交警在假期出行高峰增派警力，缓解交通拥堵。",
+      "word": "erode",
+      "meaning": "v. 侵蚀，逐步削弱",
+      "phrase": "erode public trust",
+      "phrase_zh": "削弱公众信任",
+      "example": "Repeated false announcements from the local government erode trust in its public service delivery.",
+      "example_zh": "当地政府反复发布的不实公告削弱了公众对其公共服务交付的信任。",
       "synonyms": [
-        "mobilize",
-        "utilize"
+        "weaken",
+        "diminish"
       ]
     },
     {
-      "word": "barricade",
-      "meaning": "n. 路障，障碍物",
-      "phrase": "break through barricades",
-      "phrase_zh": "突破路障",
-      "example": "Emergency responders removed temporary barricades to clear a path for ambulances.",
-      "example_zh": "应急救援人员移除临时路障，为救护车打通通行通道。",
+      "word": "arbitrary",
+      "meaning": "adj. 任意的，专断的",
+      "phrase": "arbitrary use of power",
+      "phrase_zh": "任意动用权力",
+      "example": "The new rule bans arbitrary adjustment of student grades without formal review.",
+      "example_zh": "新规定禁止未经正式审核任意调整学生成绩。",
       "synonyms": [
-        "barrier",
-        "obstruction"
+        "random",
+        "capricious"
       ]
     },
     {
-      "word": "amplify",
-      "meaning": "v. 放大，增强（情绪、影响）",
-      "phrase": "amplify emotional responses",
-      "phrase_zh": "放大情绪反应",
-      "example": "Misleading headlines often amplify public anxiety about public health issues.",
-      "example_zh": "误导性标题常会放大公众对公共卫生问题的焦虑。",
+      "word": "narrative",
+      "meaning": "n. 叙事，官方陈述的说法",
+      "phrase": "official narrative",
+      "phrase_zh": "官方叙事",
+      "example": "The artist’s work challenges the dominant cultural narrative about rural life in the region.",
+      "example_zh": "这位艺术家的作品挑战了该地区关于乡村生活的主流文化叙事。",
       "synonyms": [
-        "intensify",
-        "magnify"
+        "account",
+        "storyline"
       ]
     },
     {
-      "word": "trim",
-      "meaning": "v. 删减，削减（内容、篇幅）",
-      "phrase": "trim redundant context",
-      "phrase_zh": "删减冗余的背景信息",
-      "example": "Television news editors trim long interview clips to fit the fixed daily broadcast slot.",
-      "example_zh": "电视新闻编辑会删减过长的采访片段，适配固定的每日播出时段。",
+      "word": "sovereign",
+      "meaning": "adj. 主权的，独立的",
+      "phrase": "sovereign state",
+      "phrase_zh": "主权国家",
+      "example": "Every sovereign state has the right to set its own immigration policy without external interference.",
+      "example_zh": "每个主权国家都有权在不受外部干涉的情况下制定自身的移民政策。",
       "synonyms": [
-        "cut",
-        "condense"
+        "independent",
+        "autonomous"
       ]
     },
     {
-      "word": "stakeholder",
-      "meaning": "n. 利益相关方",
-      "phrase": "core stakeholders",
-      "phrase_zh": "核心利益相关方",
-      "example": "All core stakeholders in the campus renovation project attended the student feedback meeting.",
-      "example_zh": "校园改造项目的所有核心利益相关方都参加了学生意见征求会。",
+      "word": "rhetorical",
+      "meaning": "adj. 修辞的，言辞上的",
+      "phrase": "rhetorical framing",
+      "phrase_zh": "修辞包装",
+      "example": "The speech’s rhetorical framing drew large public attention but included no concrete policy plans.",
+      "example_zh": "这场演讲的修辞包装吸引了大量公众关注，但没有包含具体的政策计划。",
       "synonyms": [
-        "interested party",
-        "collaborator"
+        "verbal",
+        "figurative"
       ]
     },
     {
-      "word": "viral",
-      "meaning": "adj. （网络内容）病毒式传播的",
-      "phrase": "viral social media clips",
-      "phrase_zh": "病毒式传播的社交媒体片段",
-      "example": "The short clip of a barista helping an elderly customer went viral within two days of being posted.",
-      "example_zh": "这段咖啡师帮助老年顾客的短视频，在发布两天内就获得了病毒式传播。",
+      "word": "transparency",
+      "meaning": "n. 透明度，公开性",
+      "phrase": "public transparency",
+      "phrase_zh": "公共公开性",
+      "example": "The city council promised to improve transparency in its public spending decisions.",
+      "example_zh": "市议会承诺提高公共支出决策的公开透明度。",
       "synonyms": [
-        "widely shared",
-        "trending"
+        "openness",
+        "clarity"
       ]
     },
     {
-      "word": "navigate",
-      "meaning": "v. 顺利应对，从容通过（复杂环境）",
-      "phrase": "navigate complex information environments",
-      "phrase_zh": "应对复杂的信息环境",
-      "example": "New employees need clear guidance to navigate the internal workflow of a large company.",
-      "example_zh": "新员工需要清晰的指导，才能顺利适应大公司的内部工作流程。",
+      "word": "binding",
+      "meaning": "adj. 有约束力的，必须遵守的",
+      "phrase": "binding rule",
+      "phrase_zh": "具有约束力的规则",
+      "example": "The two countries signed a binding agreement to reduce cross-border industrial pollution.",
+      "example_zh": "两国签署了一份具有约束力的协议，以减少跨境工业污染。",
       "synonyms": [
-        "manage",
-        "traverse"
+        "mandatory",
+        "compulsory"
       ]
     }
   ],
   "longSentence": {
-    "sentence": "A 2025 survey from the National Association for Media Literacy Education found 62 percent of teens get most international news from such feeds, yet struggle to name core stakeholders in the clips they watch.",
+    "sentence": "NPR News’s reporting confirms that the administration publicly released no supporting data for its recent strike justification, and experts across multiple national security research centers have widely challenged the core claim.",
     "breakdown": {
-      "subject": "A 2025 survey from the National Association for Media Literacy Education",
-      "verb": "found",
-      "object": "宾语：62 percent of teens get most international news from such feeds",
-      "rest": "无额外状语成分，后续分句由并列连词yet连接"
+      "subject": "NPR News’s reporting",
+      "verb": "confirms",
+      "object": "that引导的宾语从句：the administration publicly released no supporting data for its recent strike justification, and experts across multiple national security research centers have widely challenged the core claim",
+      "rest": "无"
     },
     "secondClause": {
-      "subject": "62 percent of teens",
-      "verb": "struggle",
-      "adverbial": "状语：to name core stakeholders in the clips they watch"
+      "subject": "experts across multiple national security research centers",
+      "verb": "have challenged",
+      "adverbial": "状语：widely；宾语：the core claim"
     },
-    "zh": "美国全国媒介素养教育协会2025年的调研显示，62%的青少年主要从这类信息流获取国际新闻，却很难说出他们观看的视频片段中涉及的核心利益相关方。"
+    "zh": "NPR新闻的报道证实，政府并未公开近期打击行动正当性说明的相关支撑数据，来自多个国家安全研究中心的专家也对核心主张提出了广泛质疑。"
   },
   "grammar": {
-    "point": "限制性定语从句中关系代词作宾语时的省略结构",
-    "explanation": "句子末尾的“the clips they watch”原本完整结构是“the clips that they watch”，关系代词that在从句中充当watch的宾语，因此可以直接省略，避免句子冗余、节奏拖沓。",
-    "example": "Most first-year college students still remember the orientation activities they joined during their initial week on campus."
+    "point": "that引导的宾语从句作及物动词confirms的宾语，从句内部由并列连词and连接两个语义关联的独立分句",
+    "explanation": "在这句话里，及物动词confirms后面接that引导的宾语从句，用来交代报道的具体内容；从句内部用and连接两个独立分句，分别说明政府的做法和专家的反应，不需要额外连接词就能体现两层信息的直接关联。",
+    "example": "The recent campus survey confirms that the university has not updated its cafeteria menu in three years, and student representatives across departments have widely raised complaints about the limited food options."
   },
   "detailQuestions": [
     {
       "type": "detail",
-      "question": "What is the first step of the classroom exercise designed around the BBC report?",
+      "question": "What is the core justification the Trump administration offered for the recent strike on Cuban targets?",
       "options": [
-        "A. Ask students to take sides in the ongoing geopolitical dispute",
-        "B. Let students list documented, verifiable facts from the original report",
-        "C. Compare viral social media clips with official government statements",
-        "D. Teach students about the basic political system of Israel"
+        "A. Cuba’s alleged advanced drone program threatening regional U.S. interests",
+        "B. Cuba’s active support for anti-government movements in neighboring states",
+        "C. Cuba’s repeated military incursions into U.S. territorial waters",
+        "D. Cuba’s refusal to sign a regional nuclear non-proliferation treaty"
       ],
-      "answer": "B",
-      "explanation": "根据第二段内容，课堂练习的第一步是让学生从原始报道中提取有明确记录、可核实的事实，因此B正确。A选项的选边站是练习明确不要求的内容，C选项的对比社媒和政府声明、D选项的以色列政治体系介绍都不是第一步的环节，属于脱离原文的脑补陷阱。"
+      "answer": "A",
+      "explanation": "细节题，第一段明确提到政府的核心依据是其所谓的快速发展的古巴无人机项目，称其对美国区域利益构成威胁。B、C、D选项都是原文未提及的内容，属于考生容易脑补的其他常见军事打击理由，需要注意区分原文给出的证据和脱离文本的惯性联想。"
     },
     {
       "type": "detail",
-      "question": "According to the 2025 survey cited in the text, what common challenge do teens face when consuming international news?",
+      "question": "What does the word “erode” in Paragraph 3 most probably mean?",
       "options": [
-        "A. They cannot tell real news from fabricated content on short-form feeds",
-        "B. They spend excessive time on short-form clips at the cost of study",
-        "C. They often fail to identify core stakeholders featured in the news clips they watch",
-        "D. They are more likely to join online protests after watching conflict footage"
+        "A. gradually weaken",
+        "B. fully protect",
+        "C. clearly distinguish",
+        "D. rapidly expand"
       ],
-      "answer": "C",
-      "explanation": "根据第三段的调研内容，62%的青少年主要从算法短视频获取国际新闻，却很难说出观看片段中涉及的核心利益相关方，因此C正确。A选项的辨别假新闻能力、B选项的时间分配问题、D选项的参与线上抗议都没有在调研结果中提及，属于学生容易凭借日常经验误选的干扰项。"
+      "answer": "A",
+      "explanation": "词义猜测题，根据上下文，当国家行为体靠未经验证的说法为致命行动找理由时，会逐步削弱公众的辨别能力，因此erode的意思是逐步削弱。B选项“完全保护”和D选项“快速扩张”与原文语义完全相反，C选项“清晰区分”是后文搭配的动词含义，属于利用上下文相邻词汇设置的干扰项。"
     },
     {
       "type": "main_idea",
-      "question": "What is the core argument of the passage?",
+      "question": "What is the main idea of the passage?",
       "options": [
-        "A. Short-form algorithmic feeds often distort public understanding of global conflicts",
-        "B. The Tel Aviv clash between protesters and police is a high-stakes international news event",
-        "C. Real conflict reports like the BBC’s Tel Aviv piece can serve as practical media literacy teaching materials",
-        "D. High school media literacy curricula should abandon domestic campus case studies entirely"
+        "A. The Cuban drone program poses a severe threat to regional U.S. security interests",
+        "B. Global public communication ethics require transparency for justifying cross-border military action",
+        "C. NPR is the most reliable news source for reporting international military conflicts",
+        "D. Experts across national security research centers generally oppose all U.S. foreign policy"
       ],
-      "answer": "C",
-      "explanation": "全文围绕“用BBC报道的特拉维夫冲突作为媒介素养教学的真实案例”展开，核心是说明这类真实的冲突报道能帮学生建立识别新闻叙事的实用能力，因此C是对全文主旨的准确概括。A选项只提到短视频传播的问题，是第三段的局部细节；B选项只强调特拉维夫事件的新闻价值，没有关联媒介素养教学的核心话题；D选项是对第一段“教材优先选用校园案例”的过度极端解读，属于把局部细节放大成全文主张的陷阱。"
+      "answer": "B",
+      "explanation": "主旨题，全文围绕国际事件中的公共传播伦理展开，讨论了政府打击行动理由缺乏透明度的问题，提出跨境行动需要配套基础证据公开的标准，匹配公众信任的需求。A选项是政府的片面主张，属于局部对立观点，不是全文主旨；C选项过度拔高NPR的作用，原文只是引用NPR的报道作为事实来源，没有评价其是否为最可靠的新闻来源，属于无依据脑补；D选项扩大了专家的立场，原文专家只是质疑这次打击的事实依据，并非反对所有美国对外政策，属于过度推导。"
     }
   ],
   "translation": {
-    "zh": "BBC近期关于亲内塔尼亚胡抗议者与以色列警方冲突的报道，为这类媒介素养课程提供了未经加工的真实教学案例。",
-    "en": "The recent BBC report on clashes between pro-Netanyahu protesters and Israeli police offers a raw, unfiltered real-world case for these lessons."
+    "zh": "跨境透明度标准无需为紧急防御行动设置僵化、耗时的审核流程。",
+    "en": "Cross-border transparency standards do not need to impose rigid, time-consuming review for urgent defensive actions."
   },
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-29T16:57:13.099Z",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-30T19:34:25.944Z",
   "source": {
-    "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
-    "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-    "sourceName": "BBC News · World",
-    "usedDate": "2026-12-30",
+    "title": "Experts challenge Trump's claims about Cuba's drone program after U.S. strike",
+    "link": "https://www.npr.org/2026/12/30/nx-s1-6095287/experts-challenge-trumps-claims-about-cubas-drone-program-after-u-s-strike",
+    "sourceName": "NPR News · World",
+    "usedDate": "2026-12-31",
     "usedRss": true
   }
 }
