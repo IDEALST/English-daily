@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-30T19:35:51.111Z",
+  "date": "2027-01-01",
+  "generatedAt": "2026-12-31T16:59:13.998Z",
   "model": "doubao-seed-2-1-lite-260915",
   "dimensions": [
     "vocabulary_match",
@@ -15,77 +15,68 @@
     "exam_alignment"
   ],
   "scores": {
-    "vocabulary_match": 4,
+    "vocabulary_match": 5,
     "sentence_valid": 5,
     "exercise_accuracy": 5,
     "word_count": 4,
     "difficulty_match": 4,
     "template_ratio": 5,
     "vocab_coverage": 3,
-    "human_tone": 4,
-    "exam_alignment": 5
+    "human_tone": 5,
+    "exam_alignment": 4
   },
-  "total": 39,
+  "total": 40,
   "max": 45,
   "low_score_threshold": 37,
-  "suggestions": "可适当增加1-2个长难句提升难度，补充推理类细节题丰富题型。",
-  "human_tone_evidence": "无典型AI套话，表述自然符合书面规范",
+  "suggestions": "可补充该布局传播效果的具体实证数据，提升真题适配性。",
+  "human_tone_evidence": "无指定AI腔表达，行文自然平实",
   "dimension_evidence": {
-    "vocabulary_match": "缺失 1 词：uniformly",
-    "word_count": "全文 228 词（区间 230–270）",
-    "template_ratio": "模板句 0/13（0%）",
-    "vocab_coverage": "估算超纲长词 30 个（上限 22）",
-    "sentence_valid": "长难句拆解逻辑清晰，中英翻译匹配准确",
-    "exercise_accuracy": "题目答案唯一，各题解析逻辑严谨无漏洞",
-    "difficulty_match": "语言难度适配四级偏上，句长错落节奏自然",
-    "human_tone": "无典型AI套话，表述自然符合书面规范",
-    "exam_alignment": "选题为国际公共政策类，契合四六级真题特征"
+    "vocabulary_match": "10 个核心词全部命中",
+    "word_count": "全文 277 词（区间 230–270）",
+    "template_ratio": "模板句 0/14（0%）",
+    "vocab_coverage": "估算超纲长词 23 个（上限 22）",
+    "sentence_valid": "长难句拆解与中文翻译均准确无误",
+    "exercise_accuracy": "题目答案唯一，解析成立，干扰项设置合理",
+    "difficulty_match": "难度适配四级偏上，句式长短结合节奏自然",
+    "human_tone": "无指定AI腔表达，行文自然平实",
+    "exam_alignment": "属传媒类社会议题，契合四六级方向但略浅"
   },
   "evidence": {
-    "essayWordCount": 228,
+    "essayWordCount": 277,
     "wordCountRange": [
       230,
       270
     ],
-    "wordCountDelta": 2,
+    "wordCountDelta": 7,
     "vocabularyCount": 10,
-    "missingWords": [
-      "uniformly"
-    ],
+    "missingWords": [],
     "basicVocabHits": [],
     "beyondSyllabusCandidates": [
-      "statements",
-      "administration",
-      "necessary",
-      "defensive",
-      "description",
-      "targeting",
+      "mainstream",
+      "structural",
+      "distribution",
+      "broadcast",
+      "thematically",
+      "california",
+      "highlighting",
+      "placement",
+      "editorial",
+      "audiences",
       "interests",
-      "independent",
-      "technical",
-      "accompanied",
-      "justification",
-      "operation",
-      "challenged",
-      "unsubstantiated",
       "unrelated",
-      "exaggerating",
-      "aggressive",
-      "verifiable",
-      "distinguish",
-      "legitimate",
-      "currently",
-      "launching",
-      "standards",
-      "consuming",
-      "shareable",
-      "accompany",
-      "announcements",
-      "adjustment",
-      "practices",
-      "relations"
+      "headlines",
+      "intentional",
+      "prompting",
+      "unplanned",
+      "disasters",
+      "oversight",
+      "fragmented",
+      "discussion",
+      "emergency",
+      "institutional",
+      "behaviors"
     ],
-    "beyondSyllabusCount": 30,
+    "beyondSyllabusCount": 23,
     "vocabHardLimit": 22,
     "vocabOverLimit": true,
     "detailQuestionCount": 3,
@@ -93,12 +84,12 @@
     "badAnswerIndexes": [],
     "wordCountOutOfRange": true,
     "sentenceStats": {
-      "sentenceCount": 13,
-      "short15": 3,
+      "sentenceCount": 14,
+      "short15": 4,
       "long30": 1,
       "longRunMax": 1,
-      "shortRatio": 0.23,
-      "avgWords": 17.5,
+      "shortRatio": 0.29,
+      "avgWords": 19.8,
       "templateSentences": 0,
       "templateRatio": 0,
       "bannedOpenings": [],
@@ -108,7 +99,9 @@
     "humanTone": {
       "notXButY": [],
       "inflatedWords": [],
-      "ingTail": [],
+      "ingTail": [
+        "highlighting"
+      ],
       "fillerPhrases": [],
       "emDashCount": 0,
       "emDashOverLimit": false,
@@ -133,21 +126,21 @@
   "usage": {
     "generate": {
       "calls": 2,
-      "prompt_tokens": 6704,
-      "completion_tokens": 29965,
-      "total_tokens": 36669
+      "prompt_tokens": 6722,
+      "completion_tokens": 25721,
+      "total_tokens": 32443
     },
     "judge": {
       "calls": 1,
-      "prompt_tokens": 2900,
-      "completion_tokens": 5130,
-      "total_tokens": 8030
+      "prompt_tokens": 3201,
+      "completion_tokens": 5420,
+      "total_tokens": 8621
     },
     "total": {
       "calls": 3,
-      "prompt_tokens": 9604,
-      "completion_tokens": 35095,
-      "total_tokens": 44699
+      "prompt_tokens": 9923,
+      "completion_tokens": 31141,
+      "total_tokens": 41064
     }
   },
   "low_quality": false,
@@ -155,6 +148,6 @@
   "forced": false,
   "attempts": 2,
   "retried": true,
-  "draft_total": 39,
-  "final_total": 39
+  "draft_total": 38,
+  "final_total": 40
 }

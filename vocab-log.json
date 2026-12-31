@@ -1890,5 +1890,105 @@
       "mandatory",
       "compulsory"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "quirk",
+    "meaning": "n. 意料之外的特殊设计",
+    "phrase": "structural quirk",
+    "synonyms": [
+      "oddity",
+      "idiosyncrasy"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "disconnected",
+    "meaning": "adj. 主题无关联的",
+    "phrase": "thematically disconnected",
+    "synonyms": [
+      "unrelated",
+      "unlinked"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "upend",
+    "meaning": "v. 打乱，颠覆",
+    "phrase": "upend routine plans",
+    "synonyms": [
+      "disrupt",
+      "derail"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "unchecked",
+    "meaning": "adj. 长期放任未被干预的",
+    "phrase": "go unchecked",
+    "synonyms": [
+      "uncontrolled",
+      "unregulated"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "algorithmic",
+    "meaning": "adj. 基于算法运算的",
+    "phrase": "algorithmic feed",
+    "synonyms": [
+      "computational",
+      "formulaic"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "deliberate",
+    "meaning": "adj. 经过深思熟虑的",
+    "phrase": "deliberate choice",
+    "synonyms": [
+      "intentional",
+      "planned"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "toggle",
+    "meaning": "v. 切换，跳转",
+    "phrase": "toggle between content",
+    "synonyms": [
+      "switch",
+      "shift"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "measurable",
+    "meaning": "adj. 可观测的",
+    "phrase": "measurable side effect",
+    "synonyms": [
+      "noticeable",
+      "observable"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "spillover",
+    "meaning": "n. 溢出效应，附带影响",
+    "phrase": "cross-topic spillover",
+    "synonyms": [
+      "ripple effect",
+      "secondary impact"
+    ]
+  },
+  {
+    "date": "2027-01-01",
+    "word": "evaluation",
+    "meaning": "n. 评估，评价",
+    "phrase": "performance evaluation",
+    "synonyms": [
+      "assessment",
+      "appraisal"
+    ]
   }
 ]
