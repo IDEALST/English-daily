@@ -1990,5 +1990,105 @@
       "assessment",
       "appraisal"
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "rampage",
+    "meaning": "n. （人群的）狂暴骚乱，失控暴走",
+    "phrase": "trigger a rampage",
+    "synonyms": [
+      "riot",
+      "unrest"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "curricula",
+    "meaning": "n. 课程体系（curriculum的复数形式）",
+    "phrase": "integrate into mandatory curricula",
+    "synonyms": [
+      "syllabi",
+      "course frameworks"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "evacuation",
+    "meaning": "n. 疏散，撤离",
+    "phrase": "emergency evacuation routes",
+    "synonyms": [
+      "withdrawal",
+      "clearing"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "stampede",
+    "meaning": "n. 人群踩踏，蜂拥",
+    "phrase": "life-threatening stampede",
+    "synonyms": [
+      "crush",
+      "surge"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "disruption",
+    "meaning": "n. 中断，扰乱",
+    "phrase": "unexpected disruptions",
+    "synonyms": [
+      "interruption",
+      "disturbance"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "transparent",
+    "meaning": "adj. 透明的，公开的",
+    "phrase": "transparent communication",
+    "synonyms": [
+      "open",
+      "clear"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "mandatory",
+    "meaning": "adj. 强制的，必修的",
+    "phrase": "mandatory curricula",
+    "synonyms": [
+      "compulsory",
+      "required"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "inconvenience",
+    "meaning": "n. 不便，麻烦",
+    "phrase": "minor inconvenience",
+    "synonyms": [
+      "nuisance",
+      "hassle"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "drill",
+    "meaning": "n. 演练，训练",
+    "phrase": "emergency drills",
+    "synonyms": [
+      "practice",
+      "exercise"
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "word": "targeted",
+    "meaning": "adj. 有针对性的，定向的",
+    "phrase": "targeted education",
+    "synonyms": [
+      "focused",
+      "specific"
+    ]
   }
 ]
