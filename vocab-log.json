@@ -2090,5 +2090,105 @@
       "focused",
       "specific"
     ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "logistical",
+    "meaning": "adj. 后勤协调层面的，实务保障的",
+    "phrase": "logistical barriers",
+    "synonyms": [
+      "operational",
+      "practical"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "subzero",
+    "meaning": "adj. 零下的，极寒的",
+    "phrase": "subzero temperatures",
+    "synonyms": [
+      "freezing",
+      "frigid"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "fatality",
+    "meaning": "n. （事故造成的）死亡",
+    "phrase": "avalanche-related fatality",
+    "synonyms": [
+      "casualty",
+      "death toll count"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "terrain",
+    "meaning": "n. 地形，地势",
+    "phrase": "mountainous terrain",
+    "synonyms": [
+      "topography",
+      "landscape"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "elevation",
+    "meaning": "n. 海拔，高度",
+    "phrase": "at high elevation",
+    "synonyms": [
+      "altitude",
+      "height"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "sparse",
+    "meaning": "adj. 稀疏的，稀少的",
+    "phrase": "sparse warning systems",
+    "synonyms": [
+      "scanty",
+      "scarce"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "hamlet",
+    "meaning": "n. 小村庄，村落",
+    "phrase": "mountain hamlet",
+    "synonyms": [
+      "village",
+      "settlement"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "drift",
+    "meaning": "n. （风吹积形成的）雪堆",
+    "phrase": "deep snow drift",
+    "synonyms": [
+      "snowbank",
+      "snow pile"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "deploy",
+    "meaning": "v. 部署，调动",
+    "phrase": "deploy rescue teams",
+    "synonyms": [
+      "dispatch",
+      "station"
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "word": "pre-position",
+    "meaning": "v. 预先放置，预置",
+    "phrase": "pre-position emergency supplies",
+    "synonyms": [
+      "stock",
+      "pre-store"
+    ]
   }
 ]
